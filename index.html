@@ -1,854 +1,479 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-		<meta charset="UTF-8">
-		<meta http-equiv="X-UA-Compatible" content="IE=edge"> 
-		<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shubham Giri | Senior Technical Consultant, ETRM &amp; Salesforce</title>
+  <meta name="description" content="Shubham Giri is a Technical Consultant specialising in Energy Trading and Risk Management (ETRM), Allegro, RightAngle and Salesforce development, and C#/.NET integrations.">
+  <meta name="author" content="Shubham Giri">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="canonical" href="https://iamshubhamg.github.io/">
 
-		<title>Shubham Giri</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shubham Giri | Senior Technical Consultant, ETRM &amp; Salesforce">
+  <meta property="og:description" content="I design and build ETRM and Salesforce solutions that help energy companies automate workflows, manage risk and trade with confidence.">
+  <meta property="og:url" content="https://iamshubhamg.github.io/">
+  <meta property="og:image" content="https://iamshubhamg.github.io/assets/img/profile.jpg">
+  <meta name="twitter:card" content="summary">
 
-		<meta name="description" content="My personal website" />
-		<meta name="keywords" content="responsive, template, portfolio, html, css, javascript" />
-		<meta name="author" content="Shubham Giri" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
 
-		<!-- Open Sans Google font -->
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,400">
-		<!-- Raleway Google font -->
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway:700">
-		<!-- Favicons -->
-		<link rel="shortcut icon" href="img/tlogo.jpeg">
-		<link rel="apple-touch-icon" sizes="60x60" href="img/user.png">
-		<!-- Fontawesome fonts css file -->
-		<link rel="stylesheet" href="css/font-awesome.min.css">
-		<!-- Animate.css file -->
-		<link rel="stylesheet" href="css/animate.css">
-		<!-- Owl carousel css file -->
-		<link rel="stylesheet" href="css/owl.carousel.css">
-		<!-- Bootstrap file -->
-		<link rel="stylesheet" href="css/bootstrap.min.css">
-		<!-- Custom styles css file -->
-		<link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Shubham Giri",
+    "jobTitle": "Senior Consultant (Technical)",
+    "worksFor": { "@type": "Organization", "name": "Value Creed" },
+    "url": "https://iamshubhamg.github.io/",
+    "address": { "@type": "PostalAddress", "addressLocality": "Hyderabad", "addressCountry": "IN" },
+    "alumniOf": "SRM Institute of Science and Technology",
+    "sameAs": ["https://www.linkedin.com/in/shubham-giri-linked/", "https://github.com/iamshubhamg", "https://www.hackerrank.com/iamshubhamg"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-		<!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-		<!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-		<!--[if lt IE 9]>
-			<script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-			<script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-		<![endif]-->
-	</head>
-	<body>	
-		<!-- Start Preloader Page --> 
-		<div class="preloader">
-			<div class="pulse"></div>
-			<div class="pulse"></div>
-		</div>
-		<!-- End Preloader Page -->	
+  <!-- SVG icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0V8zM12 18v4"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M7 18a5 5 0 0 1-.6-9.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7z"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v4a3 3 0 0 0 3 3H14"/></g></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></g></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm7 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.8-1.7-2.8-1.71 0-1.97 1.33-1.97 2.7V21h-4V9.5z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  </svg>
 
-		<!-- Start Header Section -->
-		<div class="header" id="header">
-			<div id="large-header" class="large-header">
-				<canvas id="demo-canvas"></canvas>
-				<div class="content center">
-					<div class="container">
-						<p>Hello, It's me</p>
-						<h1>Shubham Giri</h1>
-						<p>I am a programmer / web developer / .Net Developer / Ethical Hacker
-						</p>
-						<a href="#about-me">More about me</a>
-						<a  href="#portfolio">my portfolio</a>
-					</div> <!-- End container -->
-				</div>
-				<div class="mouse" id="mouse"></div>  <!-- Mouse Icon -->
-			</div>
-		</div>
-		<!-- End Header Section -->
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="Shubham Giri, home">
+        <span class="brand-mark">SG</span>
+        <span class="brand-name">Shubham Giri</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact" class="nav-cta">Let's talk</a></li>
+      </ul>
+      <button class="theme-toggle" aria-label="Toggle dark mode">
+        <svg class="icon icon-sun"><use href="#i-sun"/></svg>
+        <svg class="icon icon-moon"><use href="#i-moon"/></svg>
+      </button>
+    </nav>
+  </header>
 
-		<!-- Start Side Menu -->
-		<nav id="top-nav" style="min-height:7%">
-						<div class="menu" id="menu" >
-				<span class="bar b1"></span>
-				<span class="bar b2"></span>
-				<span class="bar b3"></span>
-			</div>
-			<div class="side-menu" id="side-menu"> <!-- Menu items -->
-				<a href="#header">Home</a>
-				<a href="#about-me">about me</a>
-				<a href="#services">services</a>
-				<a href="#skills">skills</a>
-				<a href="#experiences">experiences</a>
-				<a href="#testmonials">Projects</a>
-				<a href="#portfolio">Portfolio</a>
-				<a href="#contact-me">Contact Me</a>
-			</div>
-		</nav>
-		<!-- End Side Menu -->
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal"><span class="pulse"></span>Senior Consultant (Technical) · Value Creed</p>
+          <h1 class="reveal">I build the systems behind <span class="gradient-text">smarter energy trading.</span></h1>
+          <p class="lead reveal">
+            I'm Shubham, a senior technical consultant in Value Creed's ETRM practice. I design, customise
+            and integrate Allegro, RightAngle and Salesforce solutions that help energy companies automate
+            their workflows, manage risk and make faster, data-driven trading decisions.
+          </p>
+          <div class="hero-actions reveal">
+            <a href="#experience" class="btn btn-primary">See my work <svg class="icon"><use href="#i-arrow"/></svg></a>
+            <a href="assets/Shubham-Giri-Resume-2026.pdf" class="btn btn-ghost" download><svg class="icon"><use href="#i-download"/></svg> Download résumé</a>
+          </div>
+          <ul class="hero-stats reveal" aria-label="Highlights">
+            <li><strong>5+</strong><span>years in ETRM and enterprise software</span></li>
+            <li><strong>80+</strong><span>solutions shipped for a single CTRM client</span></li>
+            <li><strong>3×</strong><span>company awards, 2024 to 2026</span></li>
+          </ul>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="portrait">
+            <img src="assets/img/profile.jpg" alt="Portrait of Shubham Giri" width="640" height="640">
+          </div>
+          <div class="float-card float-card--top">
+            <svg class="icon"><use href="#i-award"/></svg>
+            <div><strong>Best Performance of the Year</strong><span>Value Creed, 2025 &amp; 2026</span></div>
+          </div>
+          <div class="float-card float-card--bottom">
+            <svg class="icon"><use href="#i-code"/></svg>
+            <div><strong>Allegro · RightAngle · Salesforce</strong><span>C# · .NET · Apex · SQL</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-		<!-- Start About Me Section -->
-		<div class="about-me clearfix" id="about-me">
-			<div class="container">
-				<div class="row">
-					<!-- Profile Pic -->
-					<div class="my-pic center col-sm-4 col-xs-12 wow fadeInUp" data-wow-duration="0.5s" data-wow-offset="200">
-						<img style="height: 240px; width: 240px;" src="img/myface.png" alt="my profile">
-					</div>
-					<div class="introduction col-sm-8 col-xs-12 wow fadeInUp" data-wow-duration="0.5s" data-wow-offset="200">
-						<h2 class="h2">Shubham Giri</h2>
-						<div class="heading-line"></div>
-						<p class="introduce">Technical Consultant | CTRM/ETRM / .Net Developer / Web Developer </p>
-					
-<p class="intro">
-    Shubham Giri is a Technical Consultant specializing in Energy Trading and Risk Management (ETRM) at Value Creed’s ETRM Practice. He designs and implements Allegro-based software solutions that empower energy companies to automate workflows, mitigate risks, and make data-driven trading decisions. Recognized as the Best Emerging Player of 2024 for his outstanding contributions, he excels in customizing Allegro modules (Trade Execution, Logistics, Credit) and integrating third-party tools like ShipTech and Lloyd’s Intelligence into the Horizon system. With expertise in C#, .NET, REST API, MySQL, Oracle DBMS, and Power Platform tools, he bridges complex technical requirements with business goals to deliver impactful results.
-</p>
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="section-head reveal">
+          <p class="kicker">About</p>
+          <h2>Where trading meets technology</h2>
+        </div>
+        <div class="about-body reveal">
+          <p>
+            Energy trading runs on accurate, timely systems. My job is to make sure those systems fit the
+            business, not the other way round. Since joining Value Creed in 2022, I've grown from Associate
+            Consultant to Senior Consultant, turning complex trading, scheduling, credit and compliance
+            requirements into software that traders and operations teams rely on every day.
+          </p>
+          <p>
+            Most of my work is on Allegro Horizon for physical liquids, natural gas and power clients: customising
+            Trade Execution, Logistics and Credit, writing advanced SQL against the Horizon data model, and building
+            C#/.NET integrations with platforms such as ShipTech, Lloyd's List Intelligence, ICE and counterparty SFTP
+            feeds. I also deliver on RightAngle and Salesforce, where I build with Apex, SOQL/SOSL, Lightning
+            components, Flow and REST APIs, and handle administration from profiles and permission sets to approval
+            processes.
+          </p>
+          <p>
+            I own delivery end to end: gathering requirements with traders and stakeholders, designing the solution,
+            building and testing it, supporting end-of-day runs, and writing documentation the next engineer will
+            thank me for. That approach has earned me Best Performance of the Year in 2025 and 2026, and Best
+            Emerging Player in 2024.
+          </p>
+          <dl class="facts">
+            <div><dt>Focus</dt><dd>ETRM / CTRM, Allegro, Salesforce</dd></div>
+            <div><dt>Education</dt><dd>B.Tech CSE, SRMIST (2022)</dd></div>
+            <div><dt>Based in</dt><dd>Hyderabad, India</dd></div>
+            <div><dt>Languages</dt><dd>English, Hindi, French (working)</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
 
-<p class="intro">
-    Shubham holds a Bachelor’s degree in Computer Science Engineering and 3+ years of hands-on experience. He combines deep knowledge of the energy trade lifecycle with a passion for innovation. From business requirement gathering and solution design to development, testing, and EOD monitoring, he ensures seamless end-to-end delivery of ETRM projects. He also creates detailed technical documentation to support integrations and system enhancements, fostering clarity and scalability. Connect with him to explore how technology can transform energy trading! 🚀
-</p>
-				</div>
-				<div class="row">
-					<div class="profile col-sm-4 col-xs-12 wow fadeInUp text-center" data-wow-duration="0.5s" data-wow-offset="200">
-						<h3>personal info</h3>
-						<div class="heading-line"></div>
-						<div class="personal-wrapper">
-							<span><strong>Name: </strong>Shubham Giri</span>
-							<span><strong>E-mail:</strong>shubhamgiri2000office@gmail.com</span>
-							<span><strong>phone number: </strong>+91 8588968846</span>
-													</div>
-					</div>
-					<div class="why-me col-sm-8 col-xs-12 wow fadeInUp" data-wow-duration="0.5s" data-wow-offset="200">
-						<!-- Start Accordion -->
-						<div class="accordion">
-							<div class="acc-item">
-								<div class="acc-title"><i class="fa fa-plus"></i> My career objective.</div>
-								<div class="acc-content">With a strong foundation in technical expertise and a proven track record in delivering effective tech solutions, I am eager to contribute my skills as a Software Engineer. My aim is to excel in a dynamic, startup-like atmosphere, where I can further enhance my knowledge and propel both personal and professional development.</div>
-							</div>
-							<div class="acc-item">
-								<div class="acc-title"><i class="fa fa-plus"></i> My area of Strength.</div>
-								<div class="acc-content">I am proficient in C# , C++ , SQL & Network Security. I am also good at Web development and Hacking.</div>
-							</div>
-							<div class="acc-item">
-								<div class="acc-title"><i class="fa fa-plus"></i> My future goals</div>
-								<div class="acc-content">To secure a challenging position in a reputable organization to expand my learnings, knowledge, and skills.</div>
-							</div>
-							<div class="acc-item">
-								<div class="acc-title"><i class="fa fa-plus"></i>my hobbies.</div>
-								<div class="acc-content">In my leisure hours, I find joy in listening to music, nurturing gardens, and embarking on bike road trips.</div>
-							</div>
-						</div> <!-- End Accordion -->
-					</div>
-				</div>
-			</div>
-		</div>
-		<!-- End About Me Section -->
+    <!-- EXPERTISE -->
+    <section class="section section-alt" id="expertise">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="kicker">Expertise</p>
+          <h2>What I bring to a team</h2>
+          <p class="section-sub">A blend of domain knowledge and hands-on engineering, so business goals and technical design stay in step.</p>
+        </div>
+        <div class="cards">
+          <article class="card reveal">
+            <div class="card-icon"><svg class="icon"><use href="#i-bolt"/></svg></div>
+            <h3>ETRM / CTRM consulting</h3>
+            <p>Customising Allegro and RightAngle to match how a trading desk really works, across trade capture, scheduling, valuation, credit and settlement.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon"><svg class="icon"><use href="#i-cloud"/></svg></div>
+            <h3>Salesforce development</h3>
+            <p>Apex classes and triggers, SOQL/SOSL, asynchronous processing and Flow automation, with clean data models, approval processes and Gearset CI/CD releases.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon"><svg class="icon"><use href="#i-plug"/></svg></div>
+            <h3>Systems integration</h3>
+            <p>Connecting Horizon with ERP/SAP, ShipTech, Lloyd's List Intelligence, ICE pricing, Salesforce APIs and SFTP feeds, including data migration and reconciliation.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon"><svg class="icon"><use href="#i-code"/></svg></div>
+            <h3>.NET engineering</h3>
+            <p>Allegro extensions, batch jobs and Horizon Event Framework logic in C#, .NET and ASP.NET MVC, built to be tested and maintained.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon"><svg class="icon"><use href="#i-db"/></svg></div>
+            <h3>Data &amp; reporting</h3>
+            <p>Advanced SQL, stored procedures and query tuning on SQL Server and Oracle, with SSRS and Crystal Reports for settlement, invoicing and trading teams.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon"><svg class="icon"><use href="#i-flow"/></svg></div>
+            <h3>Quality &amp; delivery</h3>
+            <p>Agile delivery with UAT/SIT, regression testing and Azure DevOps test management, backed by ServiceNow support within a 24-hour SLA.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-		<!-- Start Fun Facts Section -->
-		<div class="fun-facts center" id="facts" style="padding-left:18%">
-			<div class="pattern"></div>
-			<div class="container" >
-					<div class="row" >
-					<!-- Fact No. 1 -->
-					<div class="col-md-3 col-sm-6">
-						<div class="fact">
-							<i class="fa fa-address-book-o"></i>
-							<p id="number_1">0</p>
-							<span style="font-size:25px"><b>MATRICULATION %(CBSE)</b></span>
-						</div>
-					</div>
-					<!-- Fact No. 2 -->
-					<div class="col-md-3 col-sm-6">
-						<div class="fact">
-							<i class="fa fa-suitcase"></i>
-							<p id="number_2">0</p>
-							<span style="font-size:25px"><b>INTERMEDIATE %(CBSE)</b></span>
-						</div>
-					</div>
-					<!-- Fact No. 3 -->
-					<div class="col-md-3 col-sm-6">
-						<div class="fact">
-							<i class="fa fa-graduation-cap"></i>
-							<p id="number_3">0</p>
-							<span style="font-size:25px"><b>B.TECH (CSE)%</b></span>
-						</div>
-					</div>
-					<!-- Fact No. 4 -->
-					
-				</div>
-			</div>
-		</div>
-		<!-- End Fun Facts Section -->
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Experience</p>
+          <h2>Career journey</h2>
+        </div>
+        <div class="company reveal">
+          <div class="company-head">
+            <h3>Value Creed</h3>
+            <p>Hyderabad, India · Jan 2022 to present · ETRM Practice</p>
+          </div>
+          <div class="awards">
+            <span class="award"><svg class="icon"><use href="#i-award"/></svg>Best Performance of the Year 2026</span>
+            <span class="award"><svg class="icon"><use href="#i-award"/></svg>Best Performance of the Year 2025</span>
+            <span class="award"><svg class="icon"><use href="#i-award"/></svg>Best Emerging Player 2024</span>
+          </div>
+        </div>
+        <ol class="timeline">
+          <li class="timeline-item reveal">
+            <div class="timeline-meta">
+              <span class="badge badge-live">Current</span>
+              <span>Jan 2026 to present</span>
+            </div>
+            <div class="timeline-body">
+              <h3>Senior Consultant (Technical)</h3>
+              <p class="org">Value Creed</p>
+              <p>Delivering Allegro ETRM and Salesforce solutions for global energy trading clients, from requirements through design, build, release and support.</p>
+              <ul>
+                <li><strong>Salesforce:</strong> design and build custom objects, record types, flows, validation rules and approval processes, with Apex classes, triggers, SOQL/SOSL and asynchronous jobs for complex logic.</li>
+                <li>Set up Gearset CI/CD pipelines for Salesforce releases and manage end-to-end test scenarios in Azure DevOps.</li>
+                <li>Manage access and security through profiles, permission sets and sharing rules.</li>
+                <li><strong>Allegro:</strong> deliver production enhancements, integrations and fixes in Horizon using C#, .NET, SQL Server, Oracle and the Horizon Event Framework.</li>
+                <li>Build reporting for settlement, invoicing, compliance and logistics teams, and lead root-cause analysis on critical ServiceNow incidents.</li>
+                <li>Own technical design documents, test and deployment plans, and support through UAT, SIT and go-live.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline-item reveal">
+            <div class="timeline-meta"><span>Jul 2023 to Jan 2026</span></div>
+            <div class="timeline-body">
+              <h3>Consultant (Technical)</h3>
+              <p class="org">Value Creed</p>
+              <ul>
+                <li>Delivered early Salesforce work, including custom objects, approval processes, Lightning pages and Apex/SOQL automation.</li>
+                <li>Delivered more than 80 solutions for a physical liquids Allegro CTRM client, from external trade feeds and Shiptech fixes to trade-book assignment and shipment fee warnings.</li>
+                <li>Built a REST integration between Horizon and Lloyd's List Intelligence to automate vessel screening for the compliance team.</li>
+                <li>Extended Trade Execution with live vessel-rating downloads and a double-entry Shiptech interface, and automated shipment creation and trade-book updates from it.</li>
+                <li>Created a trade importer from Excel into Allegro, a Société Générale trade loader from SFTP, and an ICE price-index import for Minute Marker trades.</li>
+                <li>Developed a zero-out remaining quantity tool-click that fixed critical scheduling issues in complex NGL scenarios.</li>
+                <li>Reworked a key trade report so results return 75% faster.</li>
+                <li>Helped a power client upgrade to the latest Allegro version, customising the credit exposure and credit analysis modules.</li>
+                <li>Worked directly with traders and users on the ServiceNow front desk, closing tickets within 24 hours.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline-item reveal">
+            <div class="timeline-meta"><span>Jan 2022 to Jun 2023</span></div>
+            <div class="timeline-body">
+              <h3>Associate Consultant</h3>
+              <p class="org">Value Creed</p>
+              <ul>
+                <li>Built class UI events, views, data and visual models in .NET, including a New Deal Report and a custom natural gas valuation.</li>
+                <li>Configured and maintained SSRS Report Manager and Report Server, and automated the generation of invoice documents with SSRS and Crystal Reports.</li>
+                <li>Wrote SQL for sales reporting and reworked due-date adjustment logic for the ERCOT settlement report.</li>
+                <li>Added controls such as freezing trade entry once an invoice exists, and a web service event that exports updated data to CSV.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline-item reveal">
+            <div class="timeline-meta"><span>Jun 2020 to Dec 2020</span></div>
+            <div class="timeline-body">
+              <h3>Internships</h3>
+              <p class="org">CodeSpeedy · Technocolabs · Microsoft</p>
+              <ul>
+                <li><strong>C++ Programmer Intern</strong>, CodeSpeedy Technology (Jul to Dec 2020): built C++ solutions on core data structures and algorithms, and published technical articles on the CodeSpeedy site.</li>
+                <li><strong>Web Developer</strong>, Technocolabs (Aug to Sep 2020)</li>
+                <li><strong>Engineering Virtual Internship</strong>, Microsoft (Jun 2020)</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
 
-		<!-- Start Services Section -->
-		<div class="services center" id="services">
-			<div class="container">
-				<!-- Title -->
-				<div class="title">
-					<h2 class="h2">what i'm doing</h2>
-					<div class="heading-line"></div>
-					<p class="main-para">Here is the overview of what all i am doing for my career.</p>
-				</div>	
-				<div class="row">
-					<!-- Service No. 1 -->
-					<div class="col-md-4 col-sm-4">
-						<div class="service">
-							<i class="fa fa-laptop"></i>
-							<h3>Programming</h3>
-							<p>The foundation for a computer science student is competitive programming with efficiency in algorithms.</p>
-						</div>
-					</div>
-					<!-- Service No. 2 -->
-					<div class="col-md-4 col-sm-4">
-						<div class="service">
-							<i class="fa fa-file-code-o"></i>
-							<h3>Web development</h3>
-							<p>I'm equipped with the latest MERN Stack for creating high end website design and business solutions.</p>
-						</div>
-					</div>
-				
-					<!-- Service No. 4 
-					<div class="col-md-4 col-sm-4">
-						<div class="service">
-							<i class="fa fa-shield"></i>
-							<h3>Network Security</h3>
-							<p>I love to make things Crack,so from childhood I have liked to learn Hacking & Pactching Tricks !!</p>
-						</div>
-					</div>
-					 Service No. 5 -->
-					<div class="col-md-4 col-sm-4">
-						<div class="service">
-							<i class="fa fa-laptop"></i>
-							<h3>ETRM\CTRM Consultancy</h3>
-							<p>Technical expert to develop customizations in CTRM applications. Having a deep understanding of the Energy trade life cycle!!</p>
-						</div>
-					</div>
+        <div class="subgrid">
+          <div class="reveal">
+            <h3 class="subhead">Education</h3>
+            <ul class="pill-list">
+              <li><strong>B.Tech, Computer Science Engineering</strong><span>SRM Institute of Science and Technology · 2018 to 2022 · CGPA 9.2</span></li>
+              <li><strong>Intermediate, Mathematics &amp; Computer Science</strong><span>Assisi Convent School, Noida · 2018 · GPA 8.8</span></li>
+            </ul>
+            <h3 class="subhead subhead--spaced">Certifications</h3>
+            <ul class="pill-list">
+              <li><strong>EC-Council Certified Security Analyst (ECSA)</strong><span>Penetration testing</span></li>
+              <li><strong>Data Structures &amp; Algorithmic Toolbox</strong><span>Plus Python Data Structures</span></li>
+              <li><strong>Learn C# Programming from Scratch</strong><span>Eduonix · 2022</span></li>
+              <li><strong>Software development track</strong><span>LinkedIn Learning · Python, Java, CSS · 2020</span></li>
+              <li><strong>Artificial Intelligence</strong><span>Accenture · 2020 · plus AI in Digital Marketing</span></li>
+              <li><strong>Google Analytics Academy</strong><span>Google · 2020</span></li>
+            </ul>
+          </div>
+          <div class="reveal">
+            <h3 class="subhead">Leadership &amp; volunteering</h3>
+            <ul class="pill-list">
+              <li><strong>Technical Lead, Web &amp; PR</strong><span>Developer Student Clubs, SRM Ramapuram · 2020 to 2022 · led hackathons, study jams and outreach for social-impact projects</span></li>
+              <li><strong>Technical Lead</strong><span>CHiPSET technical club · 2019 to 2023</span></li>
+              <li><strong>Speaker, TEXUS '19</strong><span>National-level techfest with 50+ events and 7,000+ students from 10+ institutions</span></li>
+              <li><strong>Student Volunteer</strong><span>National Service Scheme · 2018 to 2022 · ran 5+ tree-planting drives and voter-awareness campaigns</span></li>
+              <li><strong>Quiz Club President</strong><span>Led the college quiz club and its events</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
-				</div>
-			</div>
-		</div>
-		<!-- End Services Section -->
+    <!-- PROJECTS -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="kicker">Projects</p>
+          <h2>Selected work</h2>
+          <p class="section-sub">From enterprise integrations to side projects that real people use.</p>
+        </div>
+        <div class="projects">
+          <article class="project project--feature reveal">
+            <div class="project-tag">Compliance · Integration</div>
+            <h3>Automated vessel screening</h3>
+            <p>Connected Allegro Horizon to Lloyd's List Intelligence through a REST integration, so the compliance team can screen vessels from inside the trading system instead of switching tools.</p>
+            <ul class="tags"><li>Allegro Horizon</li><li>C#</li><li>REST API</li><li>SQL</li></ul>
+          </article>
+          <article class="project reveal">
+            <div class="project-tag">Trade capture</div>
+            <h3>Trade import pipeline</h3>
+            <p>Excel-to-Allegro trade importer, an SFTP loader for Société Générale trades, and ICE price-index imports for Minute Marker deals.</p>
+            <ul class="tags"><li>.NET</li><li>SFTP</li><li>ICE</li></ul>
+          </article>
+          <article class="project reveal">
+            <div class="project-tag">Logistics</div>
+            <h3>Shiptech interface</h3>
+            <p>Live vessel-rating downloads, a double-entry interface for external data, and automated shipment and trade-book updates.</p>
+            <ul class="tags"><li>Trade Execution</li><li>Scheduling</li></ul>
+          </article>
+          <article class="project reveal">
+            <div class="project-tag">Performance</div>
+            <h3>75% faster trade report</h3>
+            <p>Rewrote the query logic behind a heavily used trade report, cutting retrieval time by three quarters for daily users.</p>
+            <ul class="tags"><li>SQL</li><li>Oracle</li><li>Reporting</li></ul>
+          </article>
+          <article class="project reveal">
+            <div class="project-tag">Side project</div>
+            <h3>Shubho Trivia</h3>
+            <p>A general-knowledge quiz game for Google Assistant, published and played by an active monthly audience.</p>
+            <ul class="tags"><li>Google Assistant</li><li>Conversational UI</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
 
-		<!-- Start Technical Skills Section -->
-		<div class="technical-skills center" id="skills">
-			<div class="pattern"></div>
-			<div class="container">
-				<!-- Title -->
-				<div class="title">
-					<h2 class="h2">technical skills</h2>
-					<div class="heading-line"></div>
-					<p class="title">Technical skills are the most important thing companies are looking at and I have a great knowledge and I am ready to take over. </p>
-				</div>	
-				<!-- Start main skills -->
-				<div class="skills-wrapper row">
-					<!-- main skill No. 1 -->
-					<div class="skill col-md-3 col-sm-6">
-						<div class="chart center" data-percent="65">
-							<span><span id="chart_num_1">0</span> %</span>
-						</div>
-						<h2>Ethical Hacking</h2>
-					</div>
-					<!-- main skill No. 2 -->					
-					<div class="skill col-md-3 col-sm-6">
-						<div class="chart center" data-percent="75">
-							<span><span id="chart_num_2">0</span> %</span>
-						</div>
-						<h2>ETRM</h2>
-					</div>
-					<!-- main skill No. 3 -->
-					<div class="skill col-md-3 col-sm-6">
-						<div class="chart center" data-percent="90">
-							<span><span id="chart_num_3">0</span> %</span>
-						</div>
-						<h2>C# .NET</h2>
-					</div>
-					<!-- main skill No. 4 -->
-					<div class="skill col-md-3 col-sm-6">
-						<div class="chart center" data-percent="85">
-							<span><span id="chart_num_4">0</span> %</span>
-						</div>
-						<h2>DBMS</h2>
-					</div>
-				</div> <!-- End main skills -->
-				<div class="other-skills">
-					<h2 class="h2">other skills</h2>
-					<div class="heading-line"></div>
-					<p class="title">To get a better position in corporate world only technical skills are not enough so i also have various other skills which will help me.</p>
-					<!-- Start other skills -->
-					<div class="skills-wrapper row">
-						<!-- Skill No. 1 -->
-						<div class='bar_group col-md-6 col-xs-12' data-max="100">
-							<div class=" bar_group__bar thick elastic" data-value="85" data-tooltip="true" data-label="Communication" data-show-values="true" data-unit="%"></div>
-						</div>
-						<!-- Skill No. 2 -->
-						<div class='bar_group col-md-6 col-xs-12' data-max="100">
-							<div class=" bar_group__bar thick elastic" data-value="80" data-tooltip="true" data-label="Team Management" data-show-values="true" data-unit="%"></div>
-						</div>
-						<!-- Skill No. 3 -->
-						<div class='bar_group col-md-6 col-xs-12' data-max="100">
-							<div class=" bar_group__bar thick elastic" data-value="90" data-tooltip="true" data-label="CI/CD" data-show-values="true" data-unit="%"></div>
-						</div>
-						<!-- Skill No. 4 -->
-						<div class='bar_group col-md-6 col-xs-12' data-max="100">
-							<div class=" bar_group__bar thick elastic" data-value="85" data-tooltip="true" data-label="Leadership" data-show-values="true" data-unit="%"></div>
-						</div>
-						<!-- Skill No. 5 -->
-						<div class='bar_group col-md-6 col-xs-12' data-max="100">
-							<div class=" bar_group__bar thick elastic" data-value="85" data-tooltip="true" data-label="MySQL/PSQL/Oracle" data-show-values="true" data-unit="%"></div>
-						</div>
-						<!-- Skill No. 6 -->
-						<div class='bar_group col-md-6 col-xs-12' data-max="100">
-							<div class=" bar_group__bar thick elastic" data-value="90" data-tooltip="true" data-label="RestAPI" data-show-values="true" data-unit="%"></div>
-						</div>
-						<!-- Skill No. 7 -->
-						<div class='bar_group col-md-6 col-xs-12' data-max="100">
-							<div class=" bar_group__bar thick elastic" data-value="55" data-tooltip="true" data-label="SSRS Crystal Reports" data-show-values="true" data-unit="%"></div>
-						</div>
-						<!-- Skill No. 8 -->
-						<div class='bar_group col-md-6 col-xs-12' data-max="100">
-							<div class=" bar_group__bar thick elastic" data-value="80" data-tooltip="true" data-label="Microsoft Gembox" data-show-values="true" data-unit="%"></div>
-						</div>
-					</div>	<!-- End other skills -->
-				</div>	
-			</div>
-		</div>
-		<!-- End Technical Skills Section -->
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Skills</p>
+          <h2>Toolkit</h2>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-group reveal">
+            <h3>Allegro ETRM</h3>
+            <ul class="chips"><li>Allegro Horizon</li><li>Trade Execution</li><li>Logistics &amp; Scheduling</li><li>Credit</li><li>Horizon Event Framework</li><li>Extensions &amp; batch jobs</li><li>RightAngle</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Salesforce</h3>
+            <ul class="chips"><li>Apex classes &amp; triggers</li><li>SOQL / SOSL</li><li>Asynchronous Apex</li><li>Flow Builder</li><li>Lightning App Builder</li><li>Approval processes</li><li>Profiles &amp; permission sets</li><li>Reports &amp; dashboards</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Engineering</h3>
+            <ul class="chips"><li>C#</li><li>.NET Framework</li><li>ASP.NET MVC</li><li>REST APIs</li><li>C++</li><li>Python</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Data &amp; reporting</h3>
+            <ul class="chips"><li>Advanced SQL</li><li>Stored procedures</li><li>Query optimisation</li><li>SQL Server</li><li>Oracle</li><li>MySQL</li><li>SSRS</li><li>Crystal Reports</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Integrations</h3>
+            <ul class="chips"><li>ERP / SAP</li><li>ShipTech</li><li>Lloyd's List Intelligence</li><li>ICE pricing</li><li>SFTP</li><li>Salesforce APIs</li><li>Data migration</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Delivery</h3>
+            <ul class="chips"><li>Agile SDLC</li><li>UAT / SIT</li><li>Regression testing</li><li>Gearset CI/CD</li><li>Azure DevOps</li><li>ServiceNow</li><li>Technical design docs</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
-		<!-- Start Experience Section -->
-		<div class="experiences center" id="experiences">
-			<div class="container">
-				<!-- Title -->
-				<div class="title wow fadeIn" data-wow-duration="0.5s" data-wow-offset="200">
-					<h2 class="h2">Experiences</h2>
-					<div class="heading-line"></div>
-					<p class="main-para">I have got training from various reputed company and institues where i learnt different skiil sets. </p>
-				</div>	
-				<!-- start timeline -->
-				<div class="timeline wow fadeIn" data-wow-duration="0.5s" data-wow-offset="200">
-					<!-- Event No. 1 -->
-					<div class="timeline-block clearfix wow fadeInLeft" data-wow-duration="0.5s" data-wow-offset="200">
-						<div class="icon">
-							<i class="fa fa-graduation-cap"></i>
-						</div>
-						<div class="content left round-corners">
-							<h3>Verzeo(Microsoft Certified)</h3>
-							<span class="duration">( Dec 01 2019 : Jan 30 2020 )</span>
-							<span class="job-title">Internship</span>
-							<p>I have done 2 month of specialization Internship offered by Verzeo. The course was all about web development where a basic introduction to HTML5, CSS3, JavaScript, Bootstrap 4, and Responsive Web Design.</p>
-						</div>
-					</div>
-					<!-- Event No. 2 -->
-					<div class="timeline-block clearfix wow fadeInRight" data-wow-duration="0.5s" data-wow-offset="200">
-						<div class="icon">
-							<i class="fa fa-briefcase"></i>
-						</div>
-						<div class="content right round-corners">
-							<h3>UNIVERSITY OF COLORADO</h3>
-							<span class="duration">( 05/2019 - 08/19 )</span>
-							<span class="job-title">COURSE</span>
-							<p>I have done 3 month of specialization course from coursera offered by IBM.The course was all about Network Security </p>
-						</div>
-					</div>
-					<!-- Event No. 3 -->
-					<div class="timeline-block clearfix wow fadeInLeft" data-wow-duration="0.5s" data-wow-offset="200">
-						<div class="icon">
-							<i class="fa fa-archive"></i>
-						</div>
-						<div class="content left round-corners">
-							<h3>SRM TEXUS</h3>
-							<span class="duration">(March 2019 )</span>
-							<span class="job-title"> Event Organizer</span>
-							<p>Organizing a National level event is not an easy task. My college has been organizing a national level techfest TEXUS'19 and in that I had organised an event named "Tech-A-byte" which was a grand success.</p>
-						</div>
-					</div>
-					<!-- Event No. 4 -->
-					<div class="timeline-block clearfix wow fadeInRight" data-wow-duration="0.5s" data-wow-offset="200">
-						<div class="icon">
-							<i class="fa fa-star"></i>
-						</div>
-						<div class="content right round-corners">
-							<h3>Security Analyst</h3>
-							<span class="duration">( September 2019)</span>
-							<span class="job-title">Certified By Cybrary</span>
-							<p>I cleared as the Certified Security Analyst from EC-council.This test was basicaly on Penetration Testing </p>
-						</div>
-					</div>
-				</div> <!-- End Timeline -->
-			</div>
-		</div>
-		<!-- End Experience Section -->
-		
-		
-		<!-- Start project Section -->
-		<div class="testmonials center" id="testmonials">
-		
-			<div class="overlay"></div>
-			<div style="color:white;font-size:60px;margin-top:-5%; opacity:0.9;">Various projects</div>
-			<div class="pattern"></div>
-			<div class="container">
-				<div class="test-owl">
-					<!-- Clinent No.1 -->
-					<div class="client text-center">
-						<h3>Project-1</h3>
-						<p>Bank Management System</p>
-						
-						<div class="opinion">
-							<i class="fa fa-quote-left"></i>
-							<p>I did this project in my 3rd Semester, where we can do automation of our Daily Bank Transaction. Its a Small version of our Banking Software</p>
-							<i class="fa fa-quote-right reversed"></i>
-						</div>
-					</div>
-					<!-- Clinent No.2 -->
-					<div class="client text-center">
-						<h3>Project-2</h3>
-						<p>Shubho Trivia</p>
-						
-						<div class="opinion">
-							<i class="fa fa-quote-left"></i>
-							<p>Created a Google Assistant Game , in which you can test your General Knowledge.It is deployed in Google Playstore .It's a active game with 25 monthly user</p>
-							<i class="fa fa-quote-right reversed"></i>
-						</div>
-					</div>
-						
-				</div>
-			</div>
-		</div>
-		<!-- End project Section -->		
-		<!-- Start Portfolio Section -->
-		<div class="portfolio" id="portfolio">
-			<div class="container">
-				<!-- Title -->
-				<div class="center">
-					<h2 class="h2">Portfolio</h2>
-					<div class="heading-line"></div>
-					<p class="main-para">Here are some amazing moments of my life from different places and different categories.</p>
-				</div>	
-				<!-- Mixitup controls -->
-				<div class="controls center">  
-					<button class="filter round-corners" data-filter="all" data-content="All">All</button>
-					<button class="filter round-corners" data-filter=".photos" data-content="Event">CHiPSET</button>
-					<button class="filter round-corners" data-filter=".branding" data-content="my speech">During Session</button>
-					<button class="filter round-corners" data-filter=".illustration" data-content="images">Personal</button>
-				</div>	
-				<div id="Container">
-					<!-- Project No. 1 -->
-					<div class="mix branding col-md-3 col-sm-6 col-xs-6" data-my-order="1">
-						<div class="img-wrapper overlay-slide-right center">
-							<!-- Project Image -->
-							<img src="img/7.jpg" class="center-block img-responsive" alt="project 1">
-							<div class="overlay-content">
-								<span>Click on this button to know more about this image</span>
-								<i class="fa fa-hand-pointer-o" data-toggle="modal" data-target="#modal-1"></i>
-							</div>
-					    </div>
-					    <!-- Modal -->
-						<div class="modal fade" id="modal-1" tabindex="-1" role="dialog" aria-labelledby="label_1">
-							<div class="modal-dialog" role="document">
-								<div class="modal-content">
-									<!-- Modal Header -->
-									<div class="modal-header center">
-										<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-										<h3 class="modal-title" id="label_1">CHiPSET Event Day</h3>
-										<div class="heading-line"></div>
-									</div>
-									<!-- Modal Body -->
-									<div class="modal-body">
-										<!-- Project Image In Modal -->
-										<img class="center-block img-responsive" src="img/7.jpg" alt="project-1">
-										<p>
-										</p>
-									</div>
-								</div>
-							</div>
-						</div>  <!-- End Modal -->
-					</div>
+    <!-- MOMENTS -->
+    <section class="section section-alt" id="moments">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="kicker">Beyond work</p>
+          <h2>Moments along the way</h2>
+          <p class="section-sub">Clubs, conferences and the people who made the journey memorable.</p>
+        </div>
+        <div class="gallery">
+          <button class="gallery-item reveal" data-full="assets/img/gallery/chipset-event.jpg"><img loading="lazy" src="assets/img/gallery/chipset-event.jpg" alt="CHiPSET event day"><span>CHiPSET event day</span></button>
+          <button class="gallery-item reveal" data-full="assets/img/gallery/quiz-club-president.jpg"><img loading="lazy" src="assets/img/gallery/quiz-club-president.jpg" alt="As Quiz Club President"><span>Quiz Club President</span></button>
+          <button class="gallery-item reveal" data-full="assets/img/gallery/technical-director.jpg"><img loading="lazy" src="assets/img/gallery/technical-director.jpg" alt="Felicitated as Technical Director"><span>Felicitated as Technical Director</span></button>
+          <button class="gallery-item reveal" data-full="assets/img/gallery/devfest-attendee.jpg"><img loading="lazy" src="assets/img/gallery/devfest-attendee.jpg" alt="At DevFest Bangalore 2019"><span>DevFest Bangalore 2019</span></button>
+          <button class="gallery-item reveal" data-full="assets/img/gallery/club-speech.jpg"><img loading="lazy" src="assets/img/gallery/club-speech.jpg" alt="Speaking at a club event"><span>Club address</span></button>
+          <button class="gallery-item reveal" data-full="assets/img/gallery/quiz-club-speech.jpg"><img loading="lazy" src="assets/img/gallery/quiz-club-speech.jpg" alt="Speaking at a Quiz Club event"><span>Quiz Club event</span></button>
+          <button class="gallery-item reveal" data-full="assets/img/gallery/devfest-bangalore.jpg"><img loading="lazy" src="assets/img/gallery/devfest-bangalore.jpg" alt="DevFest Bangalore venue"><span>DevFest Bangalore</span></button>
+          <button class="gallery-item reveal" data-full="assets/img/gallery/campus-editorial.jpg"><img loading="lazy" src="assets/img/gallery/campus-editorial.jpg" alt="Campus life editorial shoot"><span>Campus life editorial</span></button>
+        </div>
+      </div>
+    </section>
 
-					<!-- Project No. 2 -->
-					<div class="mix photos col-md-3 col-sm-6 col-xs-6" data-my-order="2">
-						<div class="img-wrapper overlay-slide-right center">
-							<!-- Project Image -->
-							<img src="img/2.jpg" class="center-block img-responsive" alt="project 2">
-							<div class="overlay-content">
-								<span>Click on this button to know more about this image</span>
-								<i class="fa fa-hand-pointer-o" data-toggle="modal" data-target="#modal-2"></i>
-							</div>
-					    </div>
-					    <!-- Modal -->
-						<div class="modal fade" id="modal-2" tabindex="-1" role="dialog" aria-labelledby="label_2">
-							<div class="modal-dialog" role="document">
-								<div class="modal-content">
-									<!-- Modal Header -->
-									<div class="modal-header center">
-										<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-										<h3 class="modal-title" id="label_2">Quiz Club President</h3>
-										<div class="heading-line"></div>
-										
-									</div>
-									<!-- Modal Body -->
-									<div class="modal-body">
-										<!-- Project Image In Modal -->
-										<img class="center-block img-responsive" src="img/2.jpg" alt="project-2">
-										<p></p>
-									</div>
-								</div>
-							</div>
-						</div>  <!-- End Modal -->
-					</div>
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div>
+            <p class="kicker">Contact</p>
+            <h2>Let's build something reliable together.</h2>
+            <p class="section-sub">Whether it's an Allegro rollout, a Salesforce build, an integration that needs untangling, or a role on your team, I'd be glad to hear from you.</p>
+          </div>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:shubhamgiri2000office@gmail.com">
+              <svg class="icon"><use href="#i-mail"/></svg>
+              <span><small>Email</small>shubhamgiri2000office@gmail.com</span>
+            </a>
+            <a class="contact-link" href="https://www.linkedin.com/in/shubham-giri-linked/" target="_blank" rel="noopener">
+              <svg class="icon"><use href="#i-linkedin"/></svg>
+              <span><small>LinkedIn</small>in/shubham-giri-linked</span>
+            </a>
+            <a class="contact-link" href="https://github.com/iamshubhamg" target="_blank" rel="noopener">
+              <svg class="icon"><use href="#i-github"/></svg>
+              <span><small>GitHub</small>@iamshubhamg</span>
+            </a>
+            <a class="contact-link" href="assets/Shubham-Giri-Resume-2026.pdf" download>
+              <svg class="icon"><use href="#i-download"/></svg>
+              <span><small>Résumé</small>Download PDF (2026)</span>
+            </a>
+            <a class="contact-link" href="https://www.hackerrank.com/iamshubhamg" target="_blank" rel="noopener">
+              <svg class="icon"><use href="#i-code"/></svg>
+              <span><small>HackerRank</small>@iamshubhamg</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-					<!-- Project No. 3 -->
-					<div class="mix illustration col-md-3 col-sm-6 col-xs-6" data-my-order="3">
-						<div class="img-wrapper overlay-slide-right center">
-							<!-- Project Image -->
-							<img src="img/5.jpg" class="center-block img-responsive" alt="project 3">
-							<div class="overlay-content">
-								<span>Click on this button to know more about this image</span>
-								<i class="fa fa-hand-pointer-o" data-toggle="modal" data-target="#modal-3"></i>
-							</div>
-					    </div>
-					    <!-- Modal -->
-						<div class="modal fade" id="modal-3" tabindex="-1" role="dialog" aria-labelledby="label_3">
-							<div class="modal-dialog" role="document">
-								<div class="modal-content">
-									<!-- Modal Header -->
-									<div class="modal-header center">
-										<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-										<h3 class="modal-title" id="label_3">Felicitation as a Technical Director</h3>
-										<div class="heading-line"></div>
-										
-									</div>
-									<!-- Modal Body -->
-									<div class="modal-body">
-										<!-- Project Image In Modal -->
-										<img class="center-block img-responsive" src="img/5.jpg" alt="project-3">
-										<p></p>
-									</div>
-								</div>
-							</div>
-						</div>  <!-- End Modal -->
-					</div>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Shubham Giri</p>
+      <a href="#top" class="to-top">Back to top ↑</a>
+    </div>
+  </footer>
 
-					<!-- Project No. 4 -->
-					<div class="mix photos col-md-3 col-sm-6 col-xs-6" data-my-order="4">
-						<div class="img-wrapper overlay-slide-right center">
-							<!-- Project Image -->
-							<img src="img/4.jpg" class="center-block img-responsive" alt="project 4">
-							<div class="overlay-content">
-								<span>Click on this button to know more about this image</span>
-								<i class="fa fa-hand-pointer-o" data-toggle="modal" data-target="#modal-4"></i>
-							</div>
-					    </div>
-					    <!-- Modal -->
-						<div class="modal fade" id="modal-4" tabindex="-1" role="dialog" aria-labelledby="label_4">
-							<div class="modal-dialog" role="document">
-								<div class="modal-content">
-									<!-- Modal Header -->
-									<div class="modal-header center">
-										<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-										<h3 class="modal-title" id="label_4">Attendee of DevFest Banglore 19</h3>
-										<div class="heading-line"></div>
-										
-									</div>
-									<!-- Modal Body -->
-									<div class="modal-body">
-										<!-- Project Image In Modal -->
-										<img class="center-block img-responsive" src="img/4.jpg" alt="project-4">
-										<p></p>
-									</div>
-								</div>
-							</div>
-						</div>  <!-- End Modal -->
-					</div>
+  <dialog class="lightbox" aria-label="Image viewer">
+    <button class="lightbox-close" aria-label="Close">×</button>
+    <img src="" alt="">
+    <p class="lightbox-caption"></p>
+  </dialog>
 
-					<!-- Project No. 5 -->
-					<div class="mix branding col-md-3 col-sm-6 col-xs-6" data-my-order="5">
-						<div class="img-wrapper overlay-slide-right center">
-							<!-- Project Image -->
-							<img src="img/3.jpg" class="center-block img-responsive" alt="project 5">
-							<div class="overlay-content">
-								<span>Click on this button to know more about this image</span>
-								<i class="fa fa-hand-pointer-o" data-toggle="modal" data-target="#modal-5"></i>
-							</div>
-					    </div>
-					    <!-- Modal -->
-						<div class="modal fade" id="modal-5" tabindex="-1" role="dialog" aria-labelledby="label_5">
-							<div class="modal-dialog" role="document">
-								<div class="modal-content">
-									<!-- Modal Header -->
-									<div class="modal-header center">
-										<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-										<h3 class="modal-title" id="label_5">Club Speech</h3>
-										<div class="heading-line"></div>
-										
-									</div>
-									<!-- Modal Body -->
-									<div class="modal-body">
-										<!-- Project Image In Modal -->
-										<img class="center-block img-responsive" src="img/3.jpg" alt="project-5">
-										<p></p>
-									</div>
-								</div>
-							</div>
-						</div>  <!-- End Modal -->
-					</div>
-
-					<!-- Project No. 6 -->
-					<div class="mix illustration col-md-3 col-sm-6 col-xs-6" data-my-order="6">
-						<div class="img-wrapper overlay-slide-right center">
-							<!-- Project Image -->
-							<img src="img/6.jpg" class="center-block img-responsive" alt="project 6">
-							<div class="overlay-content">
-								<span>Click on this button to know more about this image</span>
-								<i class="fa fa-hand-pointer-o" data-toggle="modal" data-target="#modal-6"></i>
-							</div>
-					    </div>
-					    <!-- Modal -->
-						<div class="modal fade" id="modal-6" tabindex="-1" role="dialog" aria-labelledby="label_6">
-							<div class="modal-dialog" role="document">
-								<div class="modal-content">
-									<!-- Modal Header -->
-									<div class="modal-header center">
-										<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-										<h3 class="modal-title" id="label_6">Quiz Club Event Speech</h3>
-										<div class="heading-line"></div>
-								
-									</div>
-									<!-- Modal Body -->
-									<div class="modal-body">
-										<!-- Project Image In Modal -->
-										<img class="center-block img-responsive" src="img/6.jpg" alt="project-6">
-										<p></p>
-									</div>
-								</div>
-							</div>
-						</div>  <!-- End Modal -->
-					</div>
-
-					<!-- Project No. 7 -->
-					<div class="mix photos col-md-3 col-sm-6 col-xs-6" data-my-order="7">
-						<div class="img-wrapper overlay-slide-right center">
-							<!-- Project Image -->
-							<img src="img/8.jpg" class="center-block img-responsive" alt="project 7">
-							<div class="overlay-content">
-								<span>Click on this button to know more about this image</span>
-								<i class="fa fa-hand-pointer-o" data-toggle="modal" data-target="#modal-7"></i>
-							</div>
-					    </div>
-					    <!-- Modal -->
-						<div class="modal fade" id="modal-7" tabindex="-1" role="dialog" aria-labelledby="label_7">
-							<div class="modal-dialog" role="document">
-								<div class="modal-content">
-									<!-- Modal Header -->
-									<div class="modal-header center">
-										<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-										<h3 class="modal-title" id="label_7">DEVFEST BANGLORE</h3>
-										<div class="heading-line"></div>
-										
-									</div>
-									<!-- Modal Body -->
-									<div class="modal-body">
-										<!-- Project Image In Modal -->
-										<img class="center-block img-responsive" src="img/8.jpg" alt="project-7">
-										<p></p>
-									</div>
-								</div>
-							</div>
-						</div>  <!-- End Modal -->
-					</div>
-
-					<!-- Project No. 8 -->
-					<div class="mix illustration col-md-3 col-sm-6 col-xs-6" data-my-order="8">
-						<div class="img-wrapper overlay-slide-right center">
-							<!-- Project Image -->
-							<img src="img/10.jpg" class="center-block img-responsive" alt="project 8">
-							<div class="overlay-content">
-								<span>Click on this button to know more about this image</span>
-								<i class="fa fa-hand-pointer-o" data-toggle="modal" data-target="#modal-8"></i>
-							</div>
-					    </div>
-					    <!-- Modal -->
-						<div class="modal fade" id="modal-8" tabindex="-1" role="dialog" aria-labelledby="label_8">
-							<div class="modal-dialog" role="document">
-								<div class="modal-content">
-									<!-- Modal Header -->
-									<div class="modal-header center">
-										<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-										<h3 class="modal-title" id="label_8">Campus Life Editorial</h3>
-										<div class="heading-line"></div>
-									</div>
-									<!-- Modal Body -->
-									<div class="modal-body">
-										<!-- Project Image In Modal -->
-										<img class="center-block img-responsive" src="img/10.jpg" alt="project-8">
-										<p></p>
-									</div>
-								</div>
-							</div>
-						</div>  <!-- End Modal -->
-					</div>
-					
-					<!-- Project No. 7 -->
-					<div class="mix photos col-md-3 col-sm-6 col-xs-6" data-my-order="9">
-							<div class="img-wrapper overlay-slide-right center">
-								<!-- Project Image -->
-								<img src="img/1.jpg" class="center-block img-responsive" alt="project 9">
-								<div class="overlay-content">
-									<span>Click on this button to know more about this image</span>
-									<i class="fa fa-hand-pointer-o" data-toggle="modal" data-target="#modal-9"></i>
-								</div>
-							</div>
-							<!-- Modal -->
-							<div class="modal fade" id="modal-9" tabindex="-1" role="dialog" aria-labelledby="label_9">
-								<div class="modal-dialog" role="document">
-									<div class="modal-content">
-										<!-- Modal Header -->
-										<div class="modal-header center">
-											<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-											<h3 class="modal-title" id="label_9">School Buddies</h3>
-											<div class="heading-line"></div>
-											
-										</div>
-										<!-- Modal Body -->
-										<div class="modal-body">
-											<!-- Project Image In Modal -->
-											<img class="center-block img-responsive" src="img/1.jpg" alt="project-9">
-											<p></p>
-										</div>
-									</div>
-								</div>
-							</div>  <!-- End Modal --></div>
-				</div>
-			</div>	
-		</div>
-		<!-- End Portfolio Section -->
-
-
-		<!-- Start Contact Section -->
-		<div class="contact center" id="contact-me">
-			<div class="container">
-				<!-- Title -->
-				<div class="title wow fadeInUp" data-wow-duration="0.5s" data-wow-offset="200">
-					<h2 class="h2">Get in touch</h2>
-					<div class="heading-line"></div>
-					<p class="main-para"></p>
-				</div>
-				
-				<!-- Contact Details -->
-				<div class="row contact-info">
-					<div class="col-md-3 col-sm-6 col-xs-12 info">
-						<i class="fa fa-phone center"></i>
-						<div class="info-content">
-							<h3>call me</h3>
-							<span>+91*****</span>
-						</div>
-					</div>
-					<div class="col-md-3 col-sm-6 col-xs-12 info">
-						<i class="fa fa-envelope center"></i>
-						<div class="info-content">
-							<h3>Send a message</h3>
-							<span>shubhamgiri2000office@gmail.com</span>
-		
-						</div>
-					</div>
-					<div class="col-md-3 col-sm-6 col-xs-12 info">
-						<i class="fa fa-home center"></i>
-						<div class="info-content">
-							<h3>Visit me</h3>
-							<span>Chennai, India</span>
-						</div>
-					</div>
-					<div class="col-md-3 col-sm-6 col-xs-12 info">
-						<i class="fa fa-clock-o center"></i>
-						<div class="info-content">
-							<h3>Work time</h3>
-							<span>Mon-fri : 04.00pm - 01.00Am </span>
-						</div>
-					</div>
-				</div>				
-			</div>
-			
-		<!-- End Contact Section -->
-
-	
-			<!-- hitwebcounter Code START -->
-                           <!-- hitwebcounter Code START --> 
-			<div>
-<a href="https://www.hitwebcounter.com" target="_blank">
-<img src="https://hitwebcounter.com/counter/counter.php?page=9229471&style=0024&nbdigits=5&type=page&initCount=0" title="Counter Widget" Alt="Visit counter For Websites"   border="0" /></a>                                    
-                             </div>       
-		<!-- Start Footer Section -->
-		<div class="footer center">
-			<div class="container">
-				<div class="row">
-					<div class="follow-me">follow me</div>
-					<div class="col-md-12 col-xs-12 links">
-						<!-- Social links -->
-						<div class="icon-wrapper center">
-							<!-- Facebook Link -->
-							<a href="https://www.facebook.com/brokenwingbird" class="icon fb" target="_blank">
-								<i class="fa fa-facebook"></i>
-								<i class="fa fa-facebook"></i>
-							</a>
-							<!-- instagram Link -->
-							<a href="https://www.instagram.com/shuubhaammm/" class="icon in" target="_blank">
-								<i class="fa fa-instagram"></i>
-								<i class="fa fa-instagram"></i>
-							</a>
-			
-							<!-- Linkedin Link -->
-							<a href="https://www.linkedin.com/in/iamshubhamg/" class="icon lin" target="_blank">
-								<i class="fa fa-linkedin"></i>
-								<i class="fa fa-linkedin"></i>
-							</a>
-						</div>
-					</div>
-					<div class="col-md12 col-xs-12 copyright">
-						<h6>&copy; Made with &hearts; by Shubham Giri in 2020. All Rights Reserved.</h6>
-					</div>
-				</div>	
-			</div>
-		</div>
-
-		<!-- End Footer Section -->			
-
-		<!-- Start To Top button -->
-		<div class="back-to-top center">
-			<i class="fa fa-long-arrow-up"></i>
-		</div>
-		<!-- End To Top button -->	
-
-		<!-- Start scroll percentage -->
-		<div id="scroll"></div>
-		<!-- End scroll percentage -->		
-		
-
-
-		<!-- Including jQuery file -->
-		<script src="js/jquery-1.12.1.min.js"></script>
-		<!-- Including jQuery.appear file -->
-		<script src="js/jquery.appear.js"></script>
-		<!-- Bootstrap js file -->
-		<script src="js/bootstrap.min.js"></script>
-		<!-- easy pie chart -->
-		<script src="js/jquery.easypiechart.min.js"></script>
-		<!-- NiceScroll plugin -->
-		<script src="js/jquery.nicescroll.min.js"></script>
-		<!-- animate numbers plugin -->
-		<script src="js/jquery.animatenumber.min.js"></script>
-		<!-- Horizontal bar chart -->
-		<script src="js/bars.js"></script>
-		<!-- mixitup plugin -->
-		<script src="js/jquery.mixitup.min.js"></script>
-		<!-- animated background header -->
-		<script src="js/tweenlite.min.js"></script>
-		<!-- form validation file -->
-		<script src="js/validator.min.js"></script>
-		<!-- Owl carousel js file -->
-		<script src="js/owl.carousel.min.js"></script>
-		<!-- Google Map -->
-		<script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBJOx2cEs3x3dTSubqABijclN_3uEmL7f8"></script>
-		<!-- <script src="https://maps.googleapis.com/maps/api/js?v=3.exp"></script> -->
-		<!-- Custom file  -->
-		<script src="js/plugins.js"></script>
-		<!-- Wow.js file -->
-		<script src="js/wow.min.js"></script>
-		<script>
-			new WOW().init();
-		</script>
-	</body>
+  <script src="assets/js/main.js" defer></script>
+</body>
 </html>
