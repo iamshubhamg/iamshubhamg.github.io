@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shubham Giri | Senior Technical Consultant, ETRM &amp; Salesforce</title>
-  <meta name="description" content="Shubham Giri is a Technical Consultant specialising in Energy Trading and Risk Management (ETRM), Allegro, RightAngle and Salesforce development, and C#/.NET integrations.">
+  <meta name="description" content="Shubham Giri is a Senior Technical Consultant building Allegro ETRM, RightAngle and Salesforce solutions, C#/.NET integrations and data systems for global energy trading companies.">
   <meta name="author" content="Shubham Giri">
-  <meta name="theme-color" content="#0b0d14">
+  <meta name="theme-color" content="#05060a">
+  <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://iamshubhamg.github.io/">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Shubham Giri | Senior Technical Consultant, ETRM &amp; Salesforce">
-  <meta property="og:description" content="I design and build ETRM and Salesforce solutions that help energy companies automate workflows, manage risk and trade with confidence.">
+  <meta property="og:description" content="I engineer the systems behind smarter energy trading: Allegro ETRM, Salesforce, .NET and the integrations that tie them together.">
   <meta property="og:url" content="https://iamshubhamg.github.io/">
   <meta property="og:image" content="https://iamshubhamg.github.io/assets/img/profile.jpg">
   <meta name="twitter:card" content="summary">
@@ -19,14 +20,15 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/main.css">
   <script>
     (function () {
-      try {
-        var t = localStorage.getItem('theme');
-        if (t) document.documentElement.setAttribute('data-theme', t);
-      } catch (e) {}
+      var h = document.documentElement;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      h.classList.add('js', reduce ? 'no-motion' : 'motion');
+      // Safety net: never leave the preloader up if scripts fail to load.
+      setTimeout(function () { var p = document.querySelector('.preloader'); if (p && !h.classList.contains('loaded')) { p.style.display = 'none'; } }, 7000);
     })();
   </script>
 
@@ -37,9 +39,9 @@
     "name": "Shubham Giri",
     "jobTitle": "Senior Consultant (Technical)",
     "worksFor": { "@type": "Organization", "name": "Value Creed" },
-    "url": "https://iamshubhamg.github.io/",
     "address": { "@type": "PostalAddress", "addressLocality": "Hyderabad", "addressCountry": "IN" },
     "alumniOf": "SRM Institute of Science and Technology",
+    "url": "https://iamshubhamg.github.io/",
     "sameAs": ["https://www.linkedin.com/in/shubham-giri-linked/", "https://github.com/iamshubhamg", "https://www.hackerrank.com/iamshubhamg"]
   }
   </script>
@@ -47,423 +49,519 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- SVG icon sprite -->
+  <!-- Preloader -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <span class="preloader-mark">SG</span>
+      <span class="preloader-count"><span class="preloader-num">0</span>%</span>
+    </div>
+    <div class="preloader-bar"><span></span></div>
+  </div>
+
+  <!-- Cursor -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Icons -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
-    <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
-    <symbol id="i-plug" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0V8zM12 18v4"/></symbol>
-    <symbol id="i-cloud" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M7 18a5 5 0 0 1-.6-9.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7z"/></symbol>
-    <symbol id="i-db" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/></symbol>
-    <symbol id="i-flow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v4a3 3 0 0 0 3 3H14"/></g></symbol>
-    <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></g></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0V8zM12 18v4"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M7 18a5 5 0 0 1-.6-9.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/></g></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></g></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
     <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm7 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.8-1.7-2.8-1.71 0-1.97 1.33-1.97 2.7V21h-4V9.5z"/></symbol>
     <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-ne" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
   </svg>
 
+  <!-- Header -->
   <header class="site-header" id="top">
-    <nav class="nav container" aria-label="Primary">
-      <a class="brand" href="#top" aria-label="Shubham Giri, home">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="Shubham Giri, back to top">
         <span class="brand-mark">SG</span>
-        <span class="brand-name">Shubham Giri</span>
+        <span class="brand-text">Shubham Giri<small>ETRM · Salesforce · .NET</small></span>
       </a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
-        <span></span><span></span>
-      </button>
       <ul class="nav-links" id="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#expertise">Expertise</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact" class="nav-cta">Let's talk</a></li>
+        <li><a href="#about"><span>01</span>About</a></li>
+        <li><a href="#expertise"><span>02</span>Expertise</a></li>
+        <li><a href="#journey"><span>03</span>Journey</a></li>
+        <li><a href="#work"><span>04</span>Work</a></li>
+        <li><a href="#toolkit"><span>05</span>Toolkit</a></li>
       </ul>
-      <button class="theme-toggle" aria-label="Toggle dark mode">
-        <svg class="icon icon-sun"><use href="#i-sun"/></svg>
-        <svg class="icon icon-moon"><use href="#i-moon"/></svg>
-      </button>
+      <a href="#contact" class="nav-cta" data-magnetic>Let's connect</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
     </nav>
   </header>
 
   <main id="main">
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow reveal"><span class="pulse"></span>Senior Consultant (Technical) · Value Creed</p>
-          <h1 class="reveal">I build the systems behind <span class="gradient-text">smarter energy trading.</span></h1>
-          <p class="lead reveal">
-            I'm Shubham, a senior technical consultant in Value Creed's ETRM practice. I design, customise
-            and integrate Allegro, RightAngle and Salesforce solutions that help energy companies automate
-            their workflows, manage risk and make faster, data-driven trading decisions.
-          </p>
-          <div class="hero-actions reveal">
-            <a href="#experience" class="btn btn-primary">See my work <svg class="icon"><use href="#i-arrow"/></svg></a>
-            <a href="assets/Shubham-Giri-Resume-2026.pdf" class="btn btn-ghost" download><svg class="icon"><use href="#i-download"/></svg> Download résumé</a>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div id="particles" class="hero-particles" aria-hidden="true"></div>
+      <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="hero-spot" aria-hidden="true"></div>
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="core" aria-hidden="true" data-hero-fade>
+        <div class="core-scene">
+          <div class="core-sphere">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
           </div>
-          <ul class="hero-stats reveal" aria-label="Highlights">
-            <li><strong>5+</strong><span>years in ETRM and enterprise software</span></li>
-            <li><strong>80+</strong><span>solutions shipped for a single CTRM client</span></li>
-            <li><strong>3×</strong><span>company awards, 2024 to 2026</span></li>
-          </ul>
+          <div class="core-glow"></div>
         </div>
-        <div class="hero-visual reveal">
-          <div class="portrait">
-            <img src="assets/img/profile.jpg" alt="Portrait of Shubham Giri" width="640" height="640">
+        <div class="orbit orbit-1"><span>Allegro</span></div>
+        <div class="orbit orbit-2"><span>Salesforce</span></div>
+        <div class="orbit orbit-3"><span>C# · .NET</span></div>
+        <div class="orbit orbit-4"><span>SQL</span></div>
+      </div>
+
+      <div class="hero-inner">
+        <p class="hero-tag mono" data-hero-fade><span class="live-dot"></span>Senior Consultant (Technical)<span class="tag-org"> at Value Creed</span></p>
+
+        <h1 class="hero-name" aria-label="Shubham Giri">
+          <span class="line" aria-hidden="true"><span class="split">Shubham</span></span>
+          <span class="line" aria-hidden="true"><span class="split outline">Giri</span><span class="name-dot">.</span></span>
+        </h1>
+
+        <div class="hero-bottom">
+          <div class="hero-copy">
+            <p class="hero-role" data-hero-fade>
+              I engineer
+              <span class="role-rotator" aria-live="polite">
+                <span class="role is-active">Allegro ETRM solutions</span>
+                <span class="role">Salesforce platforms</span>
+                <span class="role">.NET integrations</span>
+                <span class="role">data traders can trust</span>
+              </span>
+            </p>
+            <p class="hero-intro" data-hero-fade>
+              Five years at the intersection of energy trading and software. I design, build and integrate
+              the systems that help global energy companies automate workflows, manage risk and trade with confidence.
+            </p>
+            <div class="hero-ctas" data-hero-fade>
+              <a href="#work" class="btn btn-primary" data-magnetic><span>View projects</span><svg class="icon"><use href="#i-arrow"/></svg></a>
+              <a href="#contact" class="btn btn-ghost" data-magnetic><span>Let's connect</span></a>
+            </div>
           </div>
-          <div class="float-card float-card--top">
-            <svg class="icon"><use href="#i-award"/></svg>
-            <div><strong>Best Performance of the Year</strong><span>Value Creed, 2025 &amp; 2026</span></div>
-          </div>
-          <div class="float-card float-card--bottom">
-            <svg class="icon"><use href="#i-code"/></svg>
-            <div><strong>Allegro · RightAngle · Salesforce</strong><span>C# · .NET · Apex · SQL</span></div>
+
+        </div>
+
+        <div class="hero-meta mono" data-hero-fade>
+          <span>Hyderabad, IN · <time class="local-time">--:--</time> IST</span>
+          <a href="#about" class="scroll-cue">Scroll <span class="scroll-line"></span></a>
+          <span>Open to ETRM &amp; Salesforce work</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Allegro Horizon</span><b>✦</b><span>Salesforce</span><b>✦</b><span>RightAngle</span><b>✦</b><span>C# / .NET</span><b>✦</b><span>Apex · SOQL</span><b>✦</b><span>Advanced SQL</span><b>✦</b><span>REST APIs</span><b>✦</b><span>ShipTech</span><b>✦</b><span>Lloyd's Intelligence</span><b>✦</b><span>ICE Pricing</span><b>✦</b>
+        <span>Allegro Horizon</span><b>✦</b><span>Salesforce</span><b>✦</b><span>RightAngle</span><b>✦</b><span>C# / .NET</span><b>✦</b><span>Apex · SOQL</span><b>✦</b><span>Advanced SQL</span><b>✦</b><span>REST APIs</span><b>✦</b><span>ShipTech</span><b>✦</b><span>Lloyd's Intelligence</span><b>✦</b><span>ICE Pricing</span><b>✦</b>
+      </div>
+    </div>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about">
+      <div class="wrap">
+        <p class="eyebrow mono reveal"><span>01</span> About</p>
+        <p class="statement" data-scrub-words>
+          I sit where energy trading meets software. For five years I've turned complex trading, scheduling and
+          compliance requirements into systems that traders and operations teams rely on every single day.
+        </p>
+
+        <div class="about-grid">
+          <figure class="portrait reveal" data-tilt>
+            <div class="portrait-frame">
+              <img src="assets/img/profile.jpg" alt="Portrait of Shubham Giri" width="640" height="640" loading="lazy">
+            </div>
+            <figcaption class="mono">Shubham Giri<br><span>Senior Consultant (Technical)</span></figcaption>
+          </figure>
+
+          <div class="about-text">
+            <p class="reveal">
+              Since joining Value Creed's ETRM practice in 2022, I've grown from Associate Consultant to Senior Consultant.
+              Most of my work lives inside <strong>Allegro Horizon</strong> for physical liquids, natural gas and power
+              clients: customising Trade Execution, Logistics and Credit, writing advanced SQL against the Horizon data
+              model, and building C#/.NET integrations with ShipTech, Lloyd's List Intelligence, ICE and SFTP feeds.
+            </p>
+            <p class="reveal">
+              I also deliver on <strong>Salesforce</strong> and <strong>RightAngle</strong>: Apex classes and triggers,
+              SOQL/SOSL, Flow automation, approval processes and Gearset CI/CD releases, with security handled through
+              profiles, permission sets and sharing rules.
+            </p>
+            <p class="reveal">
+              I like owning the whole journey, from the first requirements conversation with a trader to the end-of-day
+              run that proves it works. Away from the keyboard, you'll find me with music on, tending my garden, or out
+              on a long road trip by bike.
+            </p>
+
+            <dl class="stats">
+              <div class="stat reveal"><dt>Years building<br>enterprise systems</dt><dd><span data-count="5">0</span>+</dd></div>
+              <div class="stat reveal"><dt>Solutions shipped for<br>one CTRM client</dt><dd><span data-count="80">0</span>+</dd></div>
+              <div class="stat reveal"><dt>Faster trade report<br>after a SQL redesign</dt><dd><span data-count="75">0</span>%</dd></div>
+              <div class="stat reveal"><dt>Company awards<br>in three years</dt><dd><span data-count="3">0</span></dd></div>
+            </dl>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section class="section" id="about">
-      <div class="container about-grid">
-        <div class="section-head reveal">
-          <p class="kicker">About</p>
-          <h2>Where trading meets technology</h2>
+    <!-- ============ EXPERTISE ============ -->
+    <section class="section expertise" id="expertise">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow mono reveal"><span>02</span> Expertise</p>
+          <h2 class="title">Domain depth.<br><em>Engineering range.</em></h2>
         </div>
-        <div class="about-body reveal">
-          <p>
-            Energy trading runs on accurate, timely systems. My job is to make sure those systems fit the
-            business, not the other way round. Since joining Value Creed in 2022, I've grown from Associate
-            Consultant to Senior Consultant, turning complex trading, scheduling, credit and compliance
-            requirements into software that traders and operations teams rely on every day.
-          </p>
-          <p>
-            Most of my work is on Allegro Horizon for physical liquids, natural gas and power clients: customising
-            Trade Execution, Logistics and Credit, writing advanced SQL against the Horizon data model, and building
-            C#/.NET integrations with platforms such as ShipTech, Lloyd's List Intelligence, ICE and counterparty SFTP
-            feeds. I also deliver on RightAngle and Salesforce, where I build with Apex, SOQL/SOSL, Lightning
-            components, Flow and REST APIs, and handle administration from profiles and permission sets to approval
-            processes.
-          </p>
-          <p>
-            I own delivery end to end: gathering requirements with traders and stakeholders, designing the solution,
-            building and testing it, supporting end-of-day runs, and writing documentation the next engineer will
-            thank me for. That approach has earned me Best Performance of the Year in 2025 and 2026, and Best
-            Emerging Player in 2024.
-          </p>
-          <dl class="facts">
-            <div><dt>Focus</dt><dd>ETRM / CTRM, Allegro, Salesforce</dd></div>
-            <div><dt>Education</dt><dd>B.Tech CSE, SRMIST (2022)</dd></div>
-            <div><dt>Based in</dt><dd>Hyderabad, India</dd></div>
-            <div><dt>Languages</dt><dd>English, Hindi, French (working)</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
 
-    <!-- EXPERTISE -->
-    <section class="section section-alt" id="expertise">
-      <div class="container">
-        <div class="section-head center reveal">
-          <p class="kicker">Expertise</p>
-          <h2>What I bring to a team</h2>
-          <p class="section-sub">A blend of domain knowledge and hands-on engineering, so business goals and technical design stay in step.</p>
-        </div>
-        <div class="cards">
-          <article class="card reveal">
-            <div class="card-icon"><svg class="icon"><use href="#i-bolt"/></svg></div>
+        <div class="bento">
+          <article class="tile tile--lg reveal" data-spotlight>
+            <div class="tile-icon"><svg class="icon"><use href="#i-bolt"/></svg></div>
             <h3>ETRM / CTRM consulting</h3>
             <p>Customising Allegro and RightAngle to match how a trading desk really works, across trade capture, scheduling, valuation, credit and settlement.</p>
+            <ul class="tile-tags mono"><li>Trade Execution</li><li>Logistics</li><li>Credit</li><li>Valuation</li></ul>
           </article>
-          <article class="card reveal">
-            <div class="card-icon"><svg class="icon"><use href="#i-cloud"/></svg></div>
+          <article class="tile reveal" data-spotlight>
+            <div class="tile-icon"><svg class="icon"><use href="#i-cloud"/></svg></div>
             <h3>Salesforce development</h3>
-            <p>Apex classes and triggers, SOQL/SOSL, asynchronous processing and Flow automation, with clean data models, approval processes and Gearset CI/CD releases.</p>
+            <p>Apex, SOQL/SOSL, asynchronous processing and Flow automation, shipped through Gearset CI/CD.</p>
           </article>
-          <article class="card reveal">
-            <div class="card-icon"><svg class="icon"><use href="#i-plug"/></svg></div>
+          <article class="tile reveal" data-spotlight>
+            <div class="tile-icon"><svg class="icon"><use href="#i-plug"/></svg></div>
             <h3>Systems integration</h3>
-            <p>Connecting Horizon with ERP/SAP, ShipTech, Lloyd's List Intelligence, ICE pricing, Salesforce APIs and SFTP feeds, including data migration and reconciliation.</p>
+            <p>ERP/SAP, ShipTech, Lloyd's List Intelligence, ICE pricing, Salesforce APIs and SFTP feeds.</p>
           </article>
-          <article class="card reveal">
-            <div class="card-icon"><svg class="icon"><use href="#i-code"/></svg></div>
+          <article class="tile reveal" data-spotlight>
+            <div class="tile-icon"><svg class="icon"><use href="#i-code"/></svg></div>
             <h3>.NET engineering</h3>
-            <p>Allegro extensions, batch jobs and Horizon Event Framework logic in C#, .NET and ASP.NET MVC, built to be tested and maintained.</p>
+            <p>Allegro extensions, batch jobs and Horizon Event Framework logic in C#, .NET and ASP.NET MVC.</p>
           </article>
-          <article class="card reveal">
-            <div class="card-icon"><svg class="icon"><use href="#i-db"/></svg></div>
+          <article class="tile reveal" data-spotlight>
+            <div class="tile-icon"><svg class="icon"><use href="#i-db"/></svg></div>
             <h3>Data &amp; reporting</h3>
-            <p>Advanced SQL, stored procedures and query tuning on SQL Server and Oracle, with SSRS and Crystal Reports for settlement, invoicing and trading teams.</p>
+            <p>Advanced SQL, stored procedures and tuning on SQL Server and Oracle, with SSRS and Crystal Reports.</p>
           </article>
-          <article class="card reveal">
-            <div class="card-icon"><svg class="icon"><use href="#i-flow"/></svg></div>
+          <article class="tile tile--wide reveal" data-spotlight>
+            <div class="tile-icon"><svg class="icon"><use href="#i-check"/></svg></div>
             <h3>Quality &amp; delivery</h3>
-            <p>Agile delivery with UAT/SIT, regression testing and Azure DevOps test management, backed by ServiceNow support within a 24-hour SLA.</p>
+            <p>Agile delivery with UAT/SIT and regression testing, Azure DevOps test management, technical design docs, and ServiceNow support within a 24-hour SLA.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section class="section" id="experience">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="kicker">Experience</p>
-          <h2>Career journey</h2>
+    <!-- ============ JOURNEY ============ -->
+    <section class="section journey" id="journey">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow mono reveal"><span>03</span> Journey</p>
+          <h2 class="title">From first commit<br><em>to senior consultant.</em></h2>
         </div>
-        <div class="company reveal">
-          <div class="company-head">
-            <h3>Value Creed</h3>
-            <p>Hyderabad, India · Jan 2022 to present · ETRM Practice</p>
-          </div>
-          <div class="awards">
-            <span class="award"><svg class="icon"><use href="#i-award"/></svg>Best Performance of the Year 2026</span>
-            <span class="award"><svg class="icon"><use href="#i-award"/></svg>Best Performance of the Year 2025</span>
-            <span class="award"><svg class="icon"><use href="#i-award"/></svg>Best Emerging Player 2024</span>
-          </div>
-        </div>
-        <ol class="timeline">
-          <li class="timeline-item reveal">
-            <div class="timeline-meta">
-              <span class="badge badge-live">Current</span>
-              <span>Jan 2026 to present</span>
-            </div>
-            <div class="timeline-body">
+
+        <div class="timeline">
+          <div class="timeline-rail" aria-hidden="true"><span class="timeline-progress"></span></div>
+
+          <article class="tl-item reveal">
+            <div class="tl-date mono"><span class="chip-live">Now</span>Jan 2026 to present</div>
+            <div class="tl-card">
               <h3>Senior Consultant (Technical)</h3>
-              <p class="org">Value Creed</p>
+              <p class="tl-org">Value Creed · Hyderabad</p>
               <p>Delivering Allegro ETRM and Salesforce solutions for global energy trading clients, from requirements through design, build, release and support.</p>
               <ul>
-                <li><strong>Salesforce:</strong> design and build custom objects, record types, flows, validation rules and approval processes, with Apex classes, triggers, SOQL/SOSL and asynchronous jobs for complex logic.</li>
+                <li>Design and build Salesforce custom objects, record types, flows, validation rules and approval processes, with Apex, SOQL/SOSL and asynchronous jobs for complex logic.</li>
                 <li>Set up Gearset CI/CD pipelines for Salesforce releases and manage end-to-end test scenarios in Azure DevOps.</li>
-                <li>Manage access and security through profiles, permission sets and sharing rules.</li>
-                <li><strong>Allegro:</strong> deliver production enhancements, integrations and fixes in Horizon using C#, .NET, SQL Server, Oracle and the Horizon Event Framework.</li>
-                <li>Build reporting for settlement, invoicing, compliance and logistics teams, and lead root-cause analysis on critical ServiceNow incidents.</li>
-                <li>Own technical design documents, test and deployment plans, and support through UAT, SIT and go-live.</li>
+                <li>Deliver Allegro Horizon enhancements, integrations and fixes in C#, .NET, SQL Server, Oracle and the Horizon Event Framework.</li>
+                <li>Build reporting for settlement, invoicing, compliance and logistics, and lead root-cause analysis on critical incidents.</li>
               </ul>
             </div>
-          </li>
-          <li class="timeline-item reveal">
-            <div class="timeline-meta"><span>Jul 2023 to Jan 2026</span></div>
-            <div class="timeline-body">
-              <h3>Consultant (Technical)</h3>
-              <p class="org">Value Creed</p>
-              <ul>
-                <li>Delivered early Salesforce work, including custom objects, approval processes, Lightning pages and Apex/SOQL automation.</li>
-                <li>Delivered more than 80 solutions for a physical liquids Allegro CTRM client, from external trade feeds and Shiptech fixes to trade-book assignment and shipment fee warnings.</li>
-                <li>Built a REST integration between Horizon and Lloyd's List Intelligence to automate vessel screening for the compliance team.</li>
-                <li>Extended Trade Execution with live vessel-rating downloads and a double-entry Shiptech interface, and automated shipment creation and trade-book updates from it.</li>
-                <li>Created a trade importer from Excel into Allegro, a Société Générale trade loader from SFTP, and an ICE price-index import for Minute Marker trades.</li>
-                <li>Developed a zero-out remaining quantity tool-click that fixed critical scheduling issues in complex NGL scenarios.</li>
-                <li>Reworked a key trade report so results return 75% faster.</li>
-                <li>Helped a power client upgrade to the latest Allegro version, customising the credit exposure and credit analysis modules.</li>
-                <li>Worked directly with traders and users on the ServiceNow front desk, closing tickets within 24 hours.</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline-item reveal">
-            <div class="timeline-meta"><span>Jan 2022 to Jun 2023</span></div>
-            <div class="timeline-body">
-              <h3>Associate Consultant</h3>
-              <p class="org">Value Creed</p>
-              <ul>
-                <li>Built class UI events, views, data and visual models in .NET, including a New Deal Report and a custom natural gas valuation.</li>
-                <li>Configured and maintained SSRS Report Manager and Report Server, and automated the generation of invoice documents with SSRS and Crystal Reports.</li>
-                <li>Wrote SQL for sales reporting and reworked due-date adjustment logic for the ERCOT settlement report.</li>
-                <li>Added controls such as freezing trade entry once an invoice exists, and a web service event that exports updated data to CSV.</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline-item reveal">
-            <div class="timeline-meta"><span>Jun 2020 to Dec 2020</span></div>
-            <div class="timeline-body">
-              <h3>Internships</h3>
-              <p class="org">CodeSpeedy · Technocolabs · Microsoft</p>
-              <ul>
-                <li><strong>C++ Programmer Intern</strong>, CodeSpeedy Technology (Jul to Dec 2020): built C++ solutions on core data structures and algorithms, and published technical articles on the CodeSpeedy site.</li>
-                <li><strong>Web Developer</strong>, Technocolabs (Aug to Sep 2020)</li>
-                <li><strong>Engineering Virtual Internship</strong>, Microsoft (Jun 2020)</li>
-              </ul>
-            </div>
-          </li>
-        </ol>
+          </article>
 
-        <div class="subgrid">
-          <div class="reveal">
-            <h3 class="subhead">Education</h3>
-            <ul class="pill-list">
-              <li><strong>B.Tech, Computer Science Engineering</strong><span>SRM Institute of Science and Technology · 2018 to 2022 · CGPA 9.2</span></li>
-              <li><strong>Intermediate, Mathematics &amp; Computer Science</strong><span>Assisi Convent School, Noida · 2018 · GPA 8.8</span></li>
-            </ul>
-            <h3 class="subhead subhead--spaced">Certifications</h3>
-            <ul class="pill-list">
-              <li><strong>EC-Council Certified Security Analyst (ECSA)</strong><span>Penetration testing</span></li>
-              <li><strong>Data Structures &amp; Algorithmic Toolbox</strong><span>Plus Python Data Structures</span></li>
-              <li><strong>Learn C# Programming from Scratch</strong><span>Eduonix · 2022</span></li>
-              <li><strong>Software development track</strong><span>LinkedIn Learning · Python, Java, CSS · 2020</span></li>
-              <li><strong>Artificial Intelligence</strong><span>Accenture · 2020 · plus AI in Digital Marketing</span></li>
-              <li><strong>Google Analytics Academy</strong><span>Google · 2020</span></li>
-            </ul>
+          <article class="tl-item reveal">
+            <div class="tl-date mono">Jul 2023 to Jan 2026</div>
+            <div class="tl-card">
+              <h3>Consultant (Technical)</h3>
+              <p class="tl-org">Value Creed · Hyderabad</p>
+              <ul>
+                <li>Delivered 80+ solutions for a physical liquids Allegro CTRM client, from external trade feeds to trade-book assignment and shipment fee warnings.</li>
+                <li>Built a REST integration between Horizon and Lloyd's List Intelligence for compliance vessel screening.</li>
+                <li>Created the double-entry ShipTech interface, live vessel-rating downloads, and automated shipment and trade-book updates.</li>
+                <li>Built an Excel-to-Allegro trade importer, a Société Générale SFTP trade loader and an ICE price-index import.</li>
+                <li>Developed a zero-out remaining quantity tool that fixed critical NGL scheduling issues, and made a key trade report 75% faster.</li>
+                <li>Delivered early Salesforce work: custom objects, approval processes, Lightning pages and Apex/SOQL automation.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tl-item reveal">
+            <div class="tl-date mono">Jan 2022 to Jun 2023</div>
+            <div class="tl-card">
+              <h3>Associate Consultant</h3>
+              <p class="tl-org">Value Creed · Hyderabad</p>
+              <ul>
+                <li>Built .NET class events, views, data models and valuation reports for natural gas trades.</li>
+                <li>Automated invoice generation with Crystal Reports and scheduled SSRS jobs.</li>
+                <li>Wrote SQL for sales and ERCOT settlement reporting, and a trade-entry freeze tied to invoice status.</li>
+                <li>Supported an Allegro upgrade, customising the Credit Exposure and Credit Analysis modules.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tl-item reveal">
+            <div class="tl-date mono">Jun 2020 to Dec 2020</div>
+            <div class="tl-card">
+              <h3>Internships</h3>
+              <p class="tl-org">CodeSpeedy · Technocolabs · Microsoft</p>
+              <ul>
+                <li><strong>C++ Programmer Intern</strong> at CodeSpeedy: data-structure and algorithm solutions, plus published technical articles.</li>
+                <li><strong>Web Developer</strong> at Technocolabs, and the <strong>Microsoft Engineering Virtual Internship</strong>.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tl-item reveal">
+            <div class="tl-date mono">2018 to 2022</div>
+            <div class="tl-card">
+              <h3>B.Tech, Computer Science Engineering</h3>
+              <p class="tl-org">SRM Institute of Science and Technology · CGPA 9.2</p>
+              <p>Technical Lead for Developer Student Clubs and the CHiPSET club, speaker at the TEXUS '19 national techfest, Quiz Club President, and NSS volunteer.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="awards">
+          <div class="award reveal" data-spotlight>
+            <svg class="icon"><use href="#i-award"/></svg>
+            <span class="award-year">2026</span>
+            <p>Best Performance<br>of the Year</p>
           </div>
-          <div class="reveal">
-            <h3 class="subhead">Leadership &amp; volunteering</h3>
-            <ul class="pill-list">
-              <li><strong>Technical Lead, Web &amp; PR</strong><span>Developer Student Clubs, SRM Ramapuram · 2020 to 2022 · led hackathons, study jams and outreach for social-impact projects</span></li>
-              <li><strong>Technical Lead</strong><span>CHiPSET technical club · 2019 to 2023</span></li>
-              <li><strong>Speaker, TEXUS '19</strong><span>National-level techfest with 50+ events and 7,000+ students from 10+ institutions</span></li>
-              <li><strong>Student Volunteer</strong><span>National Service Scheme · 2018 to 2022 · ran 5+ tree-planting drives and voter-awareness campaigns</span></li>
-              <li><strong>Quiz Club President</strong><span>Led the college quiz club and its events</span></li>
-            </ul>
+          <div class="award reveal" data-spotlight>
+            <svg class="icon"><use href="#i-award"/></svg>
+            <span class="award-year">2025</span>
+            <p>Best Performance<br>of the Year</p>
+          </div>
+          <div class="award reveal" data-spotlight>
+            <svg class="icon"><use href="#i-award"/></svg>
+            <span class="award-year">2024</span>
+            <p>Best Emerging<br>Player</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section class="section section-alt" id="projects">
-      <div class="container">
-        <div class="section-head center reveal">
-          <p class="kicker">Projects</p>
-          <h2>Selected work</h2>
-          <p class="section-sub">From enterprise integrations to side projects that real people use.</p>
+    <!-- ============ WORK ============ -->
+    <section class="section work" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow mono reveal"><span>04</span> Selected work</p>
+          <h2 class="title">Problems solved,<br><em>shipped to production.</em></h2>
         </div>
+
         <div class="projects">
-          <article class="project project--feature reveal">
-            <div class="project-tag">Compliance · Integration</div>
+          <article class="project project--feature reveal" data-tilt data-spotlight>
+            <div class="project-top mono"><span>01</span><span>Compliance · Integration</span></div>
             <h3>Automated vessel screening</h3>
-            <p>Connected Allegro Horizon to Lloyd's List Intelligence through a REST integration, so the compliance team can screen vessels from inside the trading system instead of switching tools.</p>
-            <ul class="tags"><li>Allegro Horizon</li><li>C#</li><li>REST API</li><li>SQL</li></ul>
+            <p>Connected Allegro Horizon to Lloyd's List Intelligence through a REST integration, so the compliance team screens vessels from inside the trading system instead of switching tools.</p>
+            <ul class="tags mono"><li>Allegro Horizon</li><li>C#</li><li>REST API</li><li>SQL</li></ul>
+            <div class="project-visual" aria-hidden="true">
+              <span class="pv-node">Horizon</span><span class="pv-link"></span><span class="pv-node">Lloyd's API</span>
+            </div>
           </article>
-          <article class="project reveal">
-            <div class="project-tag">Trade capture</div>
+          <article class="project reveal" data-tilt data-spotlight>
+            <div class="project-top mono"><span>02</span><span>Trade capture</span></div>
             <h3>Trade import pipeline</h3>
-            <p>Excel-to-Allegro trade importer, an SFTP loader for Société Générale trades, and ICE price-index imports for Minute Marker deals.</p>
-            <ul class="tags"><li>.NET</li><li>SFTP</li><li>ICE</li></ul>
+            <p>An Excel-to-Allegro trade importer, an SFTP loader for Société Générale trades, and ICE price-index imports for Minute Marker deals.</p>
+            <ul class="tags mono"><li>.NET</li><li>SFTP</li><li>ICE</li></ul>
           </article>
-          <article class="project reveal">
-            <div class="project-tag">Logistics</div>
-            <h3>Shiptech interface</h3>
+          <article class="project reveal" data-tilt data-spotlight>
+            <div class="project-top mono"><span>03</span><span>Logistics</span></div>
+            <h3>ShipTech interface</h3>
             <p>Live vessel-rating downloads, a double-entry interface for external data, and automated shipment and trade-book updates.</p>
-            <ul class="tags"><li>Trade Execution</li><li>Scheduling</li></ul>
+            <ul class="tags mono"><li>Trade Execution</li><li>Scheduling</li></ul>
           </article>
-          <article class="project reveal">
-            <div class="project-tag">Performance</div>
+          <article class="project reveal" data-tilt data-spotlight>
+            <div class="project-top mono"><span>04</span><span>Performance</span></div>
             <h3>75% faster trade report</h3>
             <p>Rewrote the query logic behind a heavily used trade report, cutting retrieval time by three quarters for daily users.</p>
-            <ul class="tags"><li>SQL</li><li>Oracle</li><li>Reporting</li></ul>
+            <ul class="tags mono"><li>SQL</li><li>Oracle</li><li>Reporting</li></ul>
           </article>
-          <article class="project reveal">
-            <div class="project-tag">Side project</div>
+          <article class="project reveal" data-tilt data-spotlight>
+            <div class="project-top mono"><span>05</span><span>Salesforce</span></div>
+            <h3>CRM automation &amp; releases</h3>
+            <p>Custom objects, approval processes and Apex automation for business users, released safely through Gearset pipelines with Azure DevOps test coverage.</p>
+            <ul class="tags mono"><li>Apex</li><li>Flow</li><li>Gearset</li></ul>
+          </article>
+          <article class="project reveal" data-tilt data-spotlight>
+            <div class="project-top mono"><span>06</span><span>Side project</span></div>
             <h3>Shubho Trivia</h3>
             <p>A general-knowledge quiz game for Google Assistant, published and played by an active monthly audience.</p>
-            <ul class="tags"><li>Google Assistant</li><li>Conversational UI</li></ul>
+            <ul class="tags mono"><li>Google Assistant</li><li>Conversational UI</li></ul>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- SKILLS -->
-    <section class="section" id="skills">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="kicker">Skills</p>
-          <h2>Toolkit</h2>
+    <!-- ============ TOOLKIT ============ -->
+    <section class="section toolkit" id="toolkit">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow mono reveal"><span>05</span> Toolkit</p>
+          <h2 class="title">Languages<br><em>&amp; tools.</em></h2>
         </div>
-        <div class="skills-grid">
-          <div class="skill-group reveal">
+
+        <div class="logos">
+          <div class="logo-group">
+            <h3 class="mono">Languages</h3>
+            <ul class="logo-grid">
+              <li class="logo" data-spotlight><img src="assets/img/stack/c.svg" alt="" width="44" height="44" loading="lazy"><span>C</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/cplusplus.svg" alt="" width="44" height="44" loading="lazy"><span>C++</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/csharp.svg" alt="" width="44" height="44" loading="lazy"><span>C#</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/dotnetcore.svg" alt="" width="44" height="44" loading="lazy"><span>.NET</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/python.svg" alt="" width="44" height="44" loading="lazy"><span>Python</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/javascript.svg" alt="" width="44" height="44" loading="lazy"><span>JavaScript</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/html5.svg" alt="" width="44" height="44" loading="lazy"><span>HTML5</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/css3.svg" alt="" width="44" height="44" loading="lazy"><span>CSS3</span></li>
+            </ul>
+          </div>
+          <div class="logo-group">
+            <h3 class="mono">Platforms &amp; data</h3>
+            <ul class="logo-grid">
+              <li class="logo" data-spotlight><img src="assets/img/stack/salesforce.svg" alt="" width="44" height="44" loading="lazy"><span>Salesforce</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/oracle.svg" alt="" width="44" height="44" loading="lazy"><span>Oracle DB</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/mysql.svg" alt="" width="44" height="44" loading="lazy"><span>MySQL</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/microsoftsqlserver.svg" alt="" width="44" height="44" loading="lazy"><span>SQL Server</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/azuredevops.svg" alt="" width="44" height="44" loading="lazy"><span>Azure DevOps</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/googlecloud.svg" alt="" width="44" height="44" loading="lazy"><span>Google Cloud</span></li>
+            </ul>
+          </div>
+          <div class="logo-group">
+            <h3 class="mono">Tools</h3>
+            <ul class="logo-grid">
+              <li class="logo" data-spotlight><img src="assets/img/stack/git.svg" alt="" width="44" height="44" loading="lazy"><span>Git</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/vscode.svg" alt="" width="44" height="44" loading="lazy"><span>VS Code</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/visualstudio.svg" alt="" width="44" height="44" loading="lazy"><span>Visual Studio</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/react.svg" alt="" width="44" height="44" loading="lazy"><span>React</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/bootstrap.svg" alt="" width="44" height="44" loading="lazy"><span>Bootstrap</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/linux.svg" alt="" width="44" height="44" loading="lazy"><span>Linux</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/bash.svg" alt="" width="44" height="44" loading="lazy"><span>Bash</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/kalilinux.svg" alt="" width="44" height="44" loading="lazy"><span>Kali Linux</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="stack-row reveal">
             <h3>Allegro ETRM</h3>
             <ul class="chips"><li>Allegro Horizon</li><li>Trade Execution</li><li>Logistics &amp; Scheduling</li><li>Credit</li><li>Horizon Event Framework</li><li>Extensions &amp; batch jobs</li><li>RightAngle</li></ul>
           </div>
-          <div class="skill-group reveal">
+          <div class="stack-row reveal">
             <h3>Salesforce</h3>
-            <ul class="chips"><li>Apex classes &amp; triggers</li><li>SOQL / SOSL</li><li>Asynchronous Apex</li><li>Flow Builder</li><li>Lightning App Builder</li><li>Approval processes</li><li>Profiles &amp; permission sets</li><li>Reports &amp; dashboards</li></ul>
+            <ul class="chips"><li>Apex classes &amp; triggers</li><li>SOQL / SOSL</li><li>Asynchronous Apex</li><li>Flow Builder</li><li>Lightning App Builder</li><li>Approval processes</li><li>Profiles &amp; permission sets</li></ul>
           </div>
-          <div class="skill-group reveal">
+          <div class="stack-row reveal">
             <h3>Engineering</h3>
             <ul class="chips"><li>C#</li><li>.NET Framework</li><li>ASP.NET MVC</li><li>REST APIs</li><li>C++</li><li>Python</li></ul>
           </div>
-          <div class="skill-group reveal">
-            <h3>Data &amp; reporting</h3>
+          <div class="stack-row reveal">
+            <h3>Data</h3>
             <ul class="chips"><li>Advanced SQL</li><li>Stored procedures</li><li>Query optimisation</li><li>SQL Server</li><li>Oracle</li><li>MySQL</li><li>SSRS</li><li>Crystal Reports</li></ul>
           </div>
-          <div class="skill-group reveal">
+          <div class="stack-row reveal">
             <h3>Integrations</h3>
             <ul class="chips"><li>ERP / SAP</li><li>ShipTech</li><li>Lloyd's List Intelligence</li><li>ICE pricing</li><li>SFTP</li><li>Salesforce APIs</li><li>Data migration</li></ul>
           </div>
-          <div class="skill-group reveal">
+          <div class="stack-row reveal">
             <h3>Delivery</h3>
-            <ul class="chips"><li>Agile SDLC</li><li>UAT / SIT</li><li>Regression testing</li><li>Gearset CI/CD</li><li>Azure DevOps</li><li>ServiceNow</li><li>Technical design docs</li></ul>
+            <ul class="chips"><li>Agile SDLC</li><li>UAT / SIT</li><li>Regression testing</li><li>Gearset CI/CD</li><li>Azure DevOps</li><li>ServiceNow</li></ul>
+          </div>
+        </div>
+
+        <div class="learning">
+          <div class="reveal">
+            <h3 class="mono">Certifications</h3>
+            <ul>
+              <li>EC-Council Certified Security Analyst (ECSA)</li>
+              <li>Data Structures · Algorithmic Toolbox · Python Data Structures</li>
+              <li>Learn C# Programming from Scratch, Eduonix</li>
+              <li>Artificial Intelligence, Accenture</li>
+              <li>Google Analytics Academy</li>
+              <li>LinkedIn Learning: Python, Java, CSS</li>
+            </ul>
+          </div>
+          <div class="reveal">
+            <h3 class="mono">Community</h3>
+            <ul>
+              <li>Technical Lead, Web &amp; PR, Developer Student Clubs</li>
+              <li>Technical Lead, CHiPSET club</li>
+              <li>Speaker, TEXUS '19 (7,000+ students)</li>
+              <li>Student Volunteer, National Service Scheme</li>
+              <li>Quiz Club President</li>
+            </ul>
+          </div>
+          <div class="reveal">
+            <h3 class="mono">Languages</h3>
+            <ul>
+              <li>English, full professional</li>
+              <li>Hindi, full professional</li>
+              <li>French, limited working</li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- MOMENTS -->
-    <section class="section section-alt" id="moments">
-      <div class="container">
-        <div class="section-head center reveal">
-          <p class="kicker">Beyond work</p>
-          <h2>Moments along the way</h2>
-          <p class="section-sub">Clubs, conferences and the people who made the journey memorable.</p>
+    <!-- ============ MOMENTS (horizontal) ============ -->
+    <section class="moments" id="moments">
+      <div class="moments-pin">
+        <div class="moments-head wrap">
+          <p class="eyebrow mono"><span>06</span> Beyond work</p>
+          <h2 class="title">Moments<br><em>along the way.</em></h2>
         </div>
-        <div class="gallery">
-          <button class="gallery-item reveal" data-full="assets/img/gallery/chipset-event.jpg"><img loading="lazy" src="assets/img/gallery/chipset-event.jpg" alt="CHiPSET event day"><span>CHiPSET event day</span></button>
-          <button class="gallery-item reveal" data-full="assets/img/gallery/quiz-club-president.jpg"><img loading="lazy" src="assets/img/gallery/quiz-club-president.jpg" alt="As Quiz Club President"><span>Quiz Club President</span></button>
-          <button class="gallery-item reveal" data-full="assets/img/gallery/technical-director.jpg"><img loading="lazy" src="assets/img/gallery/technical-director.jpg" alt="Felicitated as Technical Director"><span>Felicitated as Technical Director</span></button>
-          <button class="gallery-item reveal" data-full="assets/img/gallery/devfest-attendee.jpg"><img loading="lazy" src="assets/img/gallery/devfest-attendee.jpg" alt="At DevFest Bangalore 2019"><span>DevFest Bangalore 2019</span></button>
-          <button class="gallery-item reveal" data-full="assets/img/gallery/club-speech.jpg"><img loading="lazy" src="assets/img/gallery/club-speech.jpg" alt="Speaking at a club event"><span>Club address</span></button>
-          <button class="gallery-item reveal" data-full="assets/img/gallery/quiz-club-speech.jpg"><img loading="lazy" src="assets/img/gallery/quiz-club-speech.jpg" alt="Speaking at a Quiz Club event"><span>Quiz Club event</span></button>
-          <button class="gallery-item reveal" data-full="assets/img/gallery/devfest-bangalore.jpg"><img loading="lazy" src="assets/img/gallery/devfest-bangalore.jpg" alt="DevFest Bangalore venue"><span>DevFest Bangalore</span></button>
-          <button class="gallery-item reveal" data-full="assets/img/gallery/campus-editorial.jpg"><img loading="lazy" src="assets/img/gallery/campus-editorial.jpg" alt="Campus life editorial shoot"><span>Campus life editorial</span></button>
+        <div class="moments-track">
+          <button class="moment" data-full="assets/img/gallery/chipset-event.jpg"><img loading="lazy" src="assets/img/gallery/chipset-event.jpg" alt="CHiPSET event day"><span class="mono">CHiPSET event day</span></button>
+          <button class="moment" data-full="assets/img/gallery/quiz-club-president.jpg"><img loading="lazy" src="assets/img/gallery/quiz-club-president.jpg" alt="As Quiz Club President"><span class="mono">Quiz Club President</span></button>
+          <button class="moment" data-full="assets/img/gallery/technical-director.jpg"><img loading="lazy" src="assets/img/gallery/technical-director.jpg" alt="Felicitated as Technical Director"><span class="mono">Felicitated as Technical Director</span></button>
+          <button class="moment" data-full="assets/img/gallery/devfest-attendee.jpg"><img loading="lazy" src="assets/img/gallery/devfest-attendee.jpg" alt="At DevFest Bangalore 2019"><span class="mono">DevFest Bangalore 2019</span></button>
+          <button class="moment" data-full="assets/img/gallery/club-speech.jpg"><img loading="lazy" src="assets/img/gallery/club-speech.jpg" alt="Speaking at a club event"><span class="mono">Club address</span></button>
+          <button class="moment" data-full="assets/img/gallery/quiz-club-speech.jpg"><img loading="lazy" src="assets/img/gallery/quiz-club-speech.jpg" alt="Speaking at a Quiz Club event"><span class="mono">Quiz Club event</span></button>
+          <button class="moment" data-full="assets/img/gallery/devfest-bangalore.jpg"><img loading="lazy" src="assets/img/gallery/devfest-bangalore.jpg" alt="DevFest Bangalore group photo"><span class="mono">DevFest Bangalore</span></button>
+          <button class="moment" data-full="assets/img/gallery/campus-editorial.jpg"><img loading="lazy" src="assets/img/gallery/campus-editorial.jpg" alt="Campus life editorial shoot"><span class="mono">Campus life editorial</span></button>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="contact-card reveal">
-          <div>
-            <p class="kicker">Contact</p>
-            <h2>Let's build something reliable together.</h2>
-            <p class="section-sub">Whether it's an Allegro rollout, a Salesforce build, an integration that needs untangling, or a role on your team, I'd be glad to hear from you.</p>
-          </div>
-          <div class="contact-links">
-            <a class="contact-link" href="mailto:shubhamgiri2000office@gmail.com">
-              <svg class="icon"><use href="#i-mail"/></svg>
-              <span><small>Email</small>shubhamgiri2000office@gmail.com</span>
-            </a>
-            <a class="contact-link" href="https://www.linkedin.com/in/shubham-giri-linked/" target="_blank" rel="noopener">
-              <svg class="icon"><use href="#i-linkedin"/></svg>
-              <span><small>LinkedIn</small>in/shubham-giri-linked</span>
-            </a>
-            <a class="contact-link" href="https://github.com/iamshubhamg" target="_blank" rel="noopener">
-              <svg class="icon"><use href="#i-github"/></svg>
-              <span><small>GitHub</small>@iamshubhamg</span>
-            </a>
-            <a class="contact-link" href="assets/Shubham-Giri-Resume-2026.pdf" download>
-              <svg class="icon"><use href="#i-download"/></svg>
-              <span><small>Résumé</small>Download PDF (2026)</span>
-            </a>
-            <a class="contact-link" href="https://www.hackerrank.com/iamshubhamg" target="_blank" rel="noopener">
-              <svg class="icon"><use href="#i-code"/></svg>
-              <span><small>HackerRank</small>@iamshubhamg</span>
-            </a>
-          </div>
-        </div>
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="contact-glow" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="eyebrow mono reveal"><span>07</span> Contact</p>
+        <h2 class="contact-title">Let's build something<br><em>reliable together.</em></h2>
+        <p class="contact-sub reveal">An Allegro rollout, a Salesforce build, an integration that needs untangling, or a role on your team. I'd be glad to hear about it.</p>
+
+        <a class="mail-cta reveal" href="mailto:shubhamgiri2000office@gmail.com" data-magnetic>
+          <span class="mail-cta-label">Say hello</span>
+          <span class="mail-cta-addr">shubhamgiri2000office@gmail.com</span>
+          <span class="mail-cta-icon"><svg class="icon"><use href="#i-arrow-ne"/></svg></span>
+        </a>
+
+        <ul class="socials reveal">
+          <li><a href="https://www.linkedin.com/in/shubham-giri-linked/" target="_blank" rel="noopener" data-magnetic><svg class="icon"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
+          <li><a href="https://github.com/iamshubhamg" target="_blank" rel="noopener" data-magnetic><svg class="icon"><use href="#i-github"/></svg>GitHub</a></li>
+          <li><a href="https://www.hackerrank.com/iamshubhamg" target="_blank" rel="noopener" data-magnetic><svg class="icon"><use href="#i-code"/></svg>HackerRank</a></li>
+          <li><a href="assets/Shubham-Giri-Resume-2026.pdf" download data-magnetic><svg class="icon"><use href="#i-download"/></svg>Résumé (PDF)</a></li>
+        </ul>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© <span id="year">2026</span> Shubham Giri</p>
+    <div class="wrap footer-inner mono">
+      <span>© <span id="year">2026</span> Shubham Giri</span>
+      <span>Designed &amp; built with care in Hyderabad</span>
       <a href="#top" class="to-top">Back to top ↑</a>
     </div>
   </footer>
@@ -471,9 +569,13 @@
   <dialog class="lightbox" aria-label="Image viewer">
     <button class="lightbox-close" aria-label="Close">×</button>
     <img src="" alt="">
-    <p class="lightbox-caption"></p>
+    <p class="lightbox-caption mono"></p>
   </dialog>
 
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/vendor/tsparticles.slim.bundle.min.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>
