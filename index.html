@@ -21,14 +21,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261201">
   <script>
     (function () {
       var h = document.documentElement;
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       h.classList.add('js', reduce ? 'no-motion' : 'motion');
-      // Safety net: never leave the preloader up if scripts fail to load.
-      setTimeout(function () { var p = document.querySelector('.preloader'); if (p && !h.classList.contains('loaded')) { p.style.display = 'none'; } }, 7000);
+      // Safety net: if the site script fails or an old cached copy runs, drop the loader
+      // and fall back to the static, fully visible page.
+      setTimeout(function () {
+        if (window.__SITE_JS_VERSION === '20261201') return;
+        h.classList.remove('motion');
+        h.classList.add('no-motion');
+        var p = document.querySelector('.preloader');
+        if (p) p.style.display = 'none';
+      }, 3000);
     })();
   </script>
 
@@ -92,6 +99,7 @@
         <li><a href="#journey"><span>03</span>Journey</a></li>
         <li><a href="#work"><span>04</span>Work</a></li>
         <li><a href="#toolkit"><span>05</span>Toolkit</a></li>
+        <li class="nav-menu-cta"><a href="#contact" class="btn btn-primary"><span>Let's connect</span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
       </ul>
       <a href="#contact" class="nav-cta" data-magnetic>Let's connect</a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
@@ -105,29 +113,16 @@
       <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
       <div class="hero-spot" aria-hidden="true"></div>
       <div class="hero-grid-bg" aria-hidden="true"></div>
-      <div class="core" aria-hidden="true" data-hero-fade>
-        <div class="core-scene">
-          <div class="core-sphere">
-            <i></i><i></i><i></i><i></i><i></i><i></i>
-          </div>
-          <div class="core-glow"></div>
-        </div>
-        <div class="orbit orbit-1"><span>Allegro</span></div>
-        <div class="orbit orbit-2"><span>Salesforce</span></div>
-        <div class="orbit orbit-3"><span>C# · .NET</span></div>
-        <div class="orbit orbit-4"><span>SQL</span></div>
-      </div>
 
       <div class="hero-inner">
-        <p class="hero-tag mono" data-hero-fade><span class="live-dot"></span>Senior Consultant (Technical)<span class="tag-org"> at Value Creed</span></p>
-
-        <h1 class="hero-name" aria-label="Shubham Giri">
-          <span class="line" aria-hidden="true"><span class="split">Shubham</span></span>
-          <span class="line" aria-hidden="true"><span class="split outline">Giri</span><span class="name-dot">.</span></span>
-        </h1>
-
-        <div class="hero-bottom">
+        <div class="hero-grid">
           <div class="hero-copy">
+            <p class="hero-tag mono" data-hero-fade><span class="live-dot"></span>Senior Consultant (Technical)<span class="tag-org"> at Value Creed</span></p>
+
+            <h1 class="hero-name" aria-label="Shubham Giri">
+              <span class="line"><span class="split">Shubham</span> <span class="split accent">Giri</span><span class="name-dot">.</span></span>
+            </h1>
+
             <p class="hero-role" data-hero-fade>
               I engineer
               <span class="role-rotator" aria-live="polite">
@@ -147,10 +142,24 @@
             </div>
           </div>
 
+          <div class="core" aria-hidden="true" data-hero-fade>
+            <div class="core-ring core-ring--outer"></div>
+            <div class="core-ring core-ring--inner"></div>
+            <div class="core-scene">
+              <div class="core-sphere">
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="core-glow"></div>
+            </div>
+            <span class="core-tag core-tag--1">Allegro</span>
+            <span class="core-tag core-tag--2">Salesforce</span>
+            <span class="core-tag core-tag--3">C# · .NET</span>
+            <span class="core-tag core-tag--4">SQL</span>
+          </div>
         </div>
 
         <div class="hero-meta mono" data-hero-fade>
-          <span>Hyderabad, IN · <time class="local-time">--:--</time> IST</span>
+          <span>Hyderabad, IN<span class="clock" hidden> · <time class="local-time"></time> IST</span></span>
           <a href="#about" class="scroll-cue">Scroll <span class="scroll-line"></span></a>
           <span>Open to ETRM &amp; Salesforce work</span>
         </div>
@@ -201,10 +210,10 @@
             </p>
 
             <dl class="stats">
-              <div class="stat reveal"><dt>Years building<br>enterprise systems</dt><dd><span data-count="5">0</span>+</dd></div>
-              <div class="stat reveal"><dt>Solutions shipped for<br>one CTRM client</dt><dd><span data-count="80">0</span>+</dd></div>
-              <div class="stat reveal"><dt>Faster trade report<br>after a SQL redesign</dt><dd><span data-count="75">0</span>%</dd></div>
-              <div class="stat reveal"><dt>Company awards<br>in three years</dt><dd><span data-count="3">0</span></dd></div>
+              <div class="stat reveal"><dt>Years building<br>enterprise systems</dt><dd><span data-count="5">5</span>+</dd></div>
+              <div class="stat reveal"><dt>Solutions shipped for<br>one CTRM client</dt><dd><span data-count="80">80</span>+</dd></div>
+              <div class="stat reveal"><dt>Faster trade report<br>after a SQL redesign</dt><dd><span data-count="75">75</span>%</dd></div>
+              <div class="stat reveal"><dt>Company awards<br>in three years</dt><dd><span data-count="3">3</span></dd></div>
             </dl>
           </div>
         </div>
@@ -223,8 +232,14 @@
           <article class="tile tile--lg reveal" data-spotlight>
             <div class="tile-icon"><svg class="icon"><use href="#i-bolt"/></svg></div>
             <h3>ETRM / CTRM consulting</h3>
-            <p>Customising Allegro and RightAngle to match how a trading desk really works, across trade capture, scheduling, valuation, credit and settlement.</p>
-            <ul class="tile-tags mono"><li>Trade Execution</li><li>Logistics</li><li>Credit</li><li>Valuation</li></ul>
+            <p>Customising Allegro and RightAngle to match how a trading desk really works, across the full trade lifecycle.</p>
+            <ol class="lifecycle" aria-label="Trade lifecycle I work across">
+              <li><span class="mono">01</span>Trade capture</li>
+              <li><span class="mono">02</span>Scheduling &amp; logistics</li>
+              <li><span class="mono">03</span>Valuation</li>
+              <li><span class="mono">04</span>Credit &amp; risk</li>
+              <li><span class="mono">05</span>Settlement &amp; invoicing</li>
+            </ol>
           </article>
           <article class="tile reveal" data-spotlight>
             <div class="tile-icon"><svg class="icon"><use href="#i-cloud"/></svg></div>
@@ -416,7 +431,7 @@
         <div class="logos">
           <div class="logo-group">
             <h3 class="mono">Languages</h3>
-            <ul class="logo-grid">
+            <ul class="logo-grid" style="--n:8">
               <li class="logo" data-spotlight><img src="assets/img/stack/c.svg" alt="" width="44" height="44" loading="lazy"><span>C</span></li>
               <li class="logo" data-spotlight><img src="assets/img/stack/cplusplus.svg" alt="" width="44" height="44" loading="lazy"><span>C++</span></li>
               <li class="logo" data-spotlight><img src="assets/img/stack/csharp.svg" alt="" width="44" height="44" loading="lazy"><span>C#</span></li>
@@ -429,7 +444,7 @@
           </div>
           <div class="logo-group">
             <h3 class="mono">Platforms &amp; data</h3>
-            <ul class="logo-grid">
+            <ul class="logo-grid" style="--n:6">
               <li class="logo" data-spotlight><img src="assets/img/stack/salesforce.svg" alt="" width="44" height="44" loading="lazy"><span>Salesforce</span></li>
               <li class="logo" data-spotlight><img src="assets/img/stack/oracle.svg" alt="" width="44" height="44" loading="lazy"><span>Oracle DB</span></li>
               <li class="logo" data-spotlight><img src="assets/img/stack/mysql.svg" alt="" width="44" height="44" loading="lazy"><span>MySQL</span></li>
@@ -440,7 +455,7 @@
           </div>
           <div class="logo-group">
             <h3 class="mono">Tools</h3>
-            <ul class="logo-grid">
+            <ul class="logo-grid" style="--n:8">
               <li class="logo" data-spotlight><img src="assets/img/stack/git.svg" alt="" width="44" height="44" loading="lazy"><span>Git</span></li>
               <li class="logo" data-spotlight><img src="assets/img/stack/vscode.svg" alt="" width="44" height="44" loading="lazy"><span>VS Code</span></li>
               <li class="logo" data-spotlight><img src="assets/img/stack/visualstudio.svg" alt="" width="44" height="44" loading="lazy"><span>Visual Studio</span></li>
@@ -519,17 +534,17 @@
       <div class="moments-pin">
         <div class="moments-head wrap">
           <p class="eyebrow mono"><span>06</span> Beyond work</p>
-          <h2 class="title">Moments<br><em>along the way.</em></h2>
+          <h2 class="title title--sm">Moments <em>along the way.</em></h2>
         </div>
         <div class="moments-track">
-          <button class="moment" data-full="assets/img/gallery/chipset-event.jpg"><img loading="lazy" src="assets/img/gallery/chipset-event.jpg" alt="CHiPSET event day"><span class="mono">CHiPSET event day</span></button>
-          <button class="moment" data-full="assets/img/gallery/quiz-club-president.jpg"><img loading="lazy" src="assets/img/gallery/quiz-club-president.jpg" alt="As Quiz Club President"><span class="mono">Quiz Club President</span></button>
-          <button class="moment" data-full="assets/img/gallery/technical-director.jpg"><img loading="lazy" src="assets/img/gallery/technical-director.jpg" alt="Felicitated as Technical Director"><span class="mono">Felicitated as Technical Director</span></button>
-          <button class="moment" data-full="assets/img/gallery/devfest-attendee.jpg"><img loading="lazy" src="assets/img/gallery/devfest-attendee.jpg" alt="At DevFest Bangalore 2019"><span class="mono">DevFest Bangalore 2019</span></button>
-          <button class="moment" data-full="assets/img/gallery/club-speech.jpg"><img loading="lazy" src="assets/img/gallery/club-speech.jpg" alt="Speaking at a club event"><span class="mono">Club address</span></button>
-          <button class="moment" data-full="assets/img/gallery/quiz-club-speech.jpg"><img loading="lazy" src="assets/img/gallery/quiz-club-speech.jpg" alt="Speaking at a Quiz Club event"><span class="mono">Quiz Club event</span></button>
-          <button class="moment" data-full="assets/img/gallery/devfest-bangalore.jpg"><img loading="lazy" src="assets/img/gallery/devfest-bangalore.jpg" alt="DevFest Bangalore group photo"><span class="mono">DevFest Bangalore</span></button>
-          <button class="moment" data-full="assets/img/gallery/campus-editorial.jpg"><img loading="lazy" src="assets/img/gallery/campus-editorial.jpg" alt="Campus life editorial shoot"><span class="mono">Campus life editorial</span></button>
+          <button class="moment" data-full="assets/img/gallery/chipset-event.jpg"><img loading="lazy" src="assets/img/gallery/chipset-event.jpg" width="900" height="623" alt="CHiPSET event day"><span class="mono">CHiPSET event day</span></button>
+          <button class="moment" data-full="assets/img/gallery/quiz-club-president.jpg"><img loading="lazy" src="assets/img/gallery/quiz-club-president.jpg" width="900" height="629" alt="As Quiz Club President"><span class="mono">Quiz Club President</span></button>
+          <button class="moment" data-full="assets/img/gallery/technical-director.jpg"><img loading="lazy" src="assets/img/gallery/technical-director.jpg" width="900" height="600" alt="Felicitated as Technical Director"><span class="mono">Felicitated as Technical Director</span></button>
+          <button class="moment" data-full="assets/img/gallery/devfest-attendee.jpg"><img loading="lazy" src="assets/img/gallery/devfest-attendee.jpg" width="900" height="744" alt="At DevFest Bangalore 2019"><span class="mono">DevFest Bangalore 2019</span></button>
+          <button class="moment" data-full="assets/img/gallery/club-speech.jpg"><img loading="lazy" src="assets/img/gallery/club-speech.jpg" width="380" height="475" alt="Speaking at a club event"><span class="mono">Club address</span></button>
+          <button class="moment" data-full="assets/img/gallery/quiz-club-speech.jpg"><img loading="lazy" src="assets/img/gallery/quiz-club-speech.jpg" width="900" height="600" alt="Speaking at a Quiz Club event"><span class="mono">Quiz Club event</span></button>
+          <button class="moment" data-full="assets/img/gallery/devfest-bangalore.jpg"><img loading="lazy" src="assets/img/gallery/devfest-bangalore.jpg" width="900" height="675" alt="DevFest Bangalore group photo"><span class="mono">DevFest Bangalore</span></button>
+          <button class="moment" data-full="assets/img/gallery/campus-editorial.jpg"><img loading="lazy" src="assets/img/gallery/campus-editorial.jpg" width="900" height="601" alt="Campus life editorial shoot"><span class="mono">Campus life editorial</span></button>
         </div>
       </div>
     </section>
@@ -568,14 +583,14 @@
 
   <dialog class="lightbox" aria-label="Image viewer">
     <button class="lightbox-close" aria-label="Close">×</button>
-    <img src="" alt="">
+    <img alt="">
     <p class="lightbox-caption mono"></p>
   </dialog>
 
-  <script src="assets/vendor/gsap.min.js" defer></script>
-  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/vendor/tsparticles.slim.bundle.min.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/vendor/gsap.min.js?v=20261201" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js?v=20261201" defer></script>
+  <script src="assets/vendor/lenis.min.js?v=20261201" defer></script>
+  <script src="assets/vendor/tsparticles.slim.bundle.min.js?v=20261201" defer></script>
+  <script src="assets/js/main.js?v=20261201" defer></script>
 </body>
 </html>
