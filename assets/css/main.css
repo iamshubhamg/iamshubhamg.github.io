@@ -350,6 +350,21 @@ em { font-style: normal; }
 .learning h3 { color: var(--a1); font-weight: 400; font-size: 12px; margin-bottom: 18px; letter-spacing: .04em; }
 .learning li { color: var(--muted); padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .96rem; }
 
+/* Logos */
+.logos { display: grid; gap: 40px; margin-bottom: 88px; }
+.logo-group h3 { color: var(--a1); font-weight: 400; font-size: 12px; margin-bottom: 18px; letter-spacing: .04em; }
+.logo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 12px; }
+.logo {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  padding: 26px 12px 20px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface);
+  transition: transform .5s var(--ease), border-color .4s, box-shadow .4s;
+}
+.logo img { width: 44px; height: 44px; object-fit: contain; filter: grayscale(.15); transition: filter .4s, transform .5s var(--ease); }
+.logo span { font-size: 13px; color: var(--muted); font-weight: 500; transition: color .3s; }
+.logo:hover { transform: translateY(-6px); border-color: var(--line-strong); box-shadow: 0 18px 40px -20px var(--glow); }
+.logo:hover img { filter: none; transform: scale(1.12); }
+.logo:hover span { color: var(--text); }
+
 /* Moments (horizontal pinned scroll) */
 .moments { position: relative; padding: clamp(80px, 10vw, 140px) 0; background: var(--bg-2); border-block: 1px solid var(--line); overflow: hidden; }
 .moments-pin { display: flex; flex-direction: column; gap: 56px; }
@@ -453,6 +468,9 @@ em { font-style: normal; }
   .pv-link { width: 60px; }
   .stack-row { grid-template-columns: 1fr; gap: 14px; }
   .stats { grid-template-columns: 1fr; }
+  .logo-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .logo { padding: 20px 8px 16px; }
+  .logo img { width: 36px; height: 36px; }
   .stat:nth-child(odd), .stat:nth-child(even) { padding: 22px 0; border-right: 0; }
   .moment { width: 78vw; }
   .moment:nth-child(even) { margin-top: 0; }

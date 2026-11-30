@@ -26,3 +26,5 @@ Visitors who prefer reduced motion get a static version: no preloader, particles
 ## Preview locally
 
 Run `python3 -m http.server` in the repo root and open http://localhost:8000.
+
+Tech logos come from [Devicon](https://devicon.dev) (MIT) and [Simple Icons](https://simpleicons.org) (CC0).

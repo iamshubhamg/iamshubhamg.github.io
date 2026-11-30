@@ -332,6 +332,11 @@
   });
   gsap.set('.reveal', { opacity: 0 });
 
+  // Logo tiles pop in with a stagger
+  $$('.logo-grid').forEach(function (grid) {
+    gsap.from(grid.children, { y: 30, opacity: 0, scale: .9, duration: .8, ease: 'back.out(1.6)', stagger: .05, clearProps: 'transform,opacity', scrollTrigger: { trigger: grid, start: 'top 88%' } });
+  });
+
   // Section titles: line mask reveal
   $$('.title, .contact-title').forEach(function (t) {
     gsap.fromTo(t, { clipPath: 'inset(0 0 100% 0)', y: 40 }, { clipPath: 'inset(0 0 0% 0)', y: 0, duration: 1.3, ease: 'power4.out', scrollTrigger: { trigger: t, start: 'top 85%' } });
