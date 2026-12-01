@@ -22,7 +22,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/main.css?v=20261204">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261211">
+  <link rel="stylesheet" href="assets/css/fx.css?v=20261211">
   <script>
     (function () {
       var h = document.documentElement;
@@ -37,7 +38,7 @@
       // Safety net: if the site script fails or an old cached copy runs, drop the loader
       // and fall back to the static, fully visible page.
       setTimeout(function () {
-        if (window.__SITE_JS_VERSION === '20261204') return;
+        if (window.__SITE_JS_VERSION === '20261211') return;
         h.classList.remove('motion');
         h.classList.add('no-motion');
         var p = document.querySelector('.preloader');
@@ -76,8 +77,23 @@
   <div class="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" aria-hidden="true"></div>
 
+  <!-- Ambient light: two slow colour fields that shift hue per section, a faint grid and a cursor aura -->
+  <div class="ambient" aria-hidden="true"><span class="amb amb--1"></span><span class="amb amb--2"></span><span class="amb-grid"></span><span class="cursor-aura"></span></div>
+
   <!-- Icons -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="st-a1"/><stop offset="1" class="st-a2"/></linearGradient>
+      <linearGradient id="gGold" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".45" stop-color="#fbbf24"/><stop offset="1" stop-color="#d97706"/></linearGradient>
+      <linearGradient id="gFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="st-tc" stop-opacity=".35"/><stop offset="1" class="st-tc" stop-opacity="0"/></linearGradient>
+      <linearGradient id="gFadeB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="st-a4" stop-opacity=".32"/><stop offset="1" class="st-a4" stop-opacity="0"/></linearGradient>
+      <linearGradient id="gSweepB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="st-a4" stop-opacity="0"/><stop offset="1" class="st-a4" stop-opacity=".5"/></linearGradient>
+      <linearGradient id="gSweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="st-tc" stop-opacity="0"/><stop offset="1" class="st-tc" stop-opacity=".45"/></linearGradient>
+    </defs>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5h9v5.5a4.5 4.5 0 0 1-9 0V3.5z" fill="currentColor" fill-opacity=".25"/><path d="M7.5 5.5H5a3 3 0 0 0 3 4.2M16.5 5.5H19a3 3 0 0 1-3 4.2M12 13.5V17M8.5 20.5h7M9.5 17h5v3.5h-5z"/></g></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 2.9 6.26 6.85.74-5.1 4.63 1.42 6.74L12 16.9l-6.07 3.47 1.42-6.74L2.25 9l6.85-.74z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></g></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5S9.4 5.1 12 2.5z"/></g></symbol>
     <symbol id="i-headphones" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></g></symbol>
     <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 12-4 16-9 16z"/><path d="M4 20c4-6 7-8 11-10"/></g></symbol>
     <symbol id="i-bike" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17 9 10h6l3.5 7M9 10 8 7H6M15 10l-1.5-3H17"/></g></symbol>
@@ -158,20 +174,35 @@
             </div>
           </div>
 
-          <div class="core" aria-hidden="true" data-hero-fade>
-            <div class="core-ring core-ring--outer"></div>
-            <div class="core-ring core-ring--inner"></div>
-            <div class="core-scene">
-              <div class="core-sphere">
-                <i></i><i></i><i></i><i></i><i></i><i></i>
+          <div class="hero-visual" data-hero-fade>
+            <div class="hv-stage">
+              <span class="hv-blob" aria-hidden="true"></span>
+              <div class="hv-code" data-layer="0.4" aria-hidden="true">
+                <div class="hv-code-bar"><i></i><i></i><i></i><span>shubham.ts</span></div>
+                <pre><code><span class="k">const</span> <span class="v">shubham</span> = {
+  role: <span class="s">'Senior Consultant'</span>,
+  stack: [<span class="s">'Salesforce'</span>, <span class="s">'Allegro'</span>],
+  ships: <span class="s">'to production'</span>,
+  coffee: <span class="n">Infinity</span>,
+};<span class="hv-caret"></span></code></pre>
               </div>
-              <div class="core-glow"></div>
+              <figure class="hv-card" data-layer="1">
+                <div class="hv-photo"><img src="assets/img/profile.jpg" alt="Portrait of Shubham Giri" width="640" height="640"></div>
+                <figcaption>
+                  <strong>Shubham Giri</strong>
+                  <span>Senior Consultant (Technical)</span>
+                  <span class="hv-status mono"><span class="live-dot"></span>Open to Salesforce &amp; ETRM work</span>
+                </figcaption>
+              </figure>
+              <button class="hv-hello" type="button" data-layer="1.6" aria-label="Say hi to Shubham">
+                <span class="hv-wave" aria-hidden="true">👋</span><span class="hv-hello-text" aria-live="polite">Hi, I'm Shubham!</span>
+              </button>
+              <span class="hv-sticker hv-sticker--1" data-layer="2" aria-hidden="true"><i></i>Allegro</span>
+              <span class="hv-sticker hv-sticker--2" data-layer="2.2" aria-hidden="true"><i></i>Salesforce</span>
+              <span class="hv-sticker hv-sticker--3" data-layer="1.8" aria-hidden="true"><i></i>C# · .NET</span>
+              <span class="hv-sticker hv-sticker--4" data-layer="2.4" aria-hidden="true"><i></i>SQL</span>
             </div>
-            <div class="core-avatar"><img src="assets/img/profile.jpg" alt="" width="640" height="640"></div>
-            <span class="core-tag core-tag--1">Allegro</span>
-            <span class="core-tag core-tag--2">Salesforce</span>
-            <span class="core-tag core-tag--3">C# · .NET</span>
-            <span class="core-tag core-tag--4">SQL</span>
+            <p class="hv-hint mono" aria-hidden="true">psst, the stickers move</p>
           </div>
         </div>
 
@@ -185,14 +216,23 @@
 
     <!-- ============ MARQUEE ============ -->
     <div class="marquee" aria-hidden="true">
+      <div class="marquee-inner">
       <div class="marquee-track">
         <span>Salesforce</span><b>✦</b><span>Allegro Horizon</span><b>✦</b><span>Apex · SOQL</span><b>✦</b><span>C# / .NET</span><b>✦</b><span>Flow Builder</span><b>✦</b><span>RightAngle</span><b>✦</b><span>Lightning App Builder</span><b>✦</b><span>Advanced SQL</span><b>✦</b><span>Gearset CI/CD</span><b>✦</b><span>ShipTech</span><b>✦</b><span>REST APIs</span><b>✦</b><span>ICE Pricing</span><b>✦</b>
         <span>Salesforce</span><b>✦</b><span>Allegro Horizon</span><b>✦</b><span>Apex · SOQL</span><b>✦</b><span>C# / .NET</span><b>✦</b><span>Flow Builder</span><b>✦</b><span>RightAngle</span><b>✦</b><span>Lightning App Builder</span><b>✦</b><span>Advanced SQL</span><b>✦</b><span>Gearset CI/CD</span><b>✦</b><span>ShipTech</span><b>✦</b><span>REST APIs</span><b>✦</b><span>ICE Pricing</span><b>✦</b>
+      </div>
+      <div class="marquee-track marquee-track--rev">
+        <span>Trade capture</span><b>◆</b><span>Scheduling &amp; logistics</span><b>◆</b><span>Valuation</span><b>◆</b><span>Credit &amp; risk</span><b>◆</b><span>Settlement</span><b>◆</b><span>Data model</span><b>◆</b><span>Flows &amp; approvals</span><b>◆</b><span>Apex triggers</span><b>◆</b><span>Security &amp; sharing</span><b>◆</b><span>Releases</span><b>◆</b>
+        <span>Trade capture</span><b>◆</b><span>Scheduling &amp; logistics</span><b>◆</b><span>Valuation</span><b>◆</b><span>Credit &amp; risk</span><b>◆</b><span>Settlement</span><b>◆</b><span>Data model</span><b>◆</b><span>Flows &amp; approvals</span><b>◆</b><span>Apex triggers</span><b>◆</b><span>Security &amp; sharing</span><b>◆</b><span>Releases</span><b>◆</b>
+      </div>
       </div>
     </div>
 
     <!-- ============ ABOUT ============ -->
     <section class="section about" id="about">
+      <span class="sec-num" aria-hidden="true">01</span>
+      <div class="deco deco--about-cube" data-depth="-0.35" aria-hidden="true"><div class="deco-float"><div class="cube3d"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+      <div class="deco deco--dots deco--about-dots" data-depth="0.2" aria-hidden="true"></div>
       <div class="wrap">
         <p class="eyebrow mono reveal"><span>01</span> About</p>
         <p class="statement" data-scrub-words>
@@ -202,10 +242,22 @@
 
         <div class="about-grid">
           <figure class="profile-card reveal">
-            <div class="profile-avatar">
-              <img src="assets/img/profile.jpg" alt="Portrait of Shubham Giri" width="640" height="640" loading="lazy">
+            <div class="holo">
+              <span class="holo-ring holo-ring--a" aria-hidden="true"></span>
+              <span class="holo-ring holo-ring--b" aria-hidden="true"></span>
+              <span class="holo-ring holo-ring--c" aria-hidden="true"></span>
+              <div class="holo-orbit" aria-hidden="true">
+                <span style="--i:0"><svg class="icon"><use href="#i-cloud"/></svg></span>
+                <span style="--i:1"><svg class="icon"><use href="#i-bolt"/></svg></span>
+                <span style="--i:2"><svg class="icon"><use href="#i-code"/></svg></span>
+                <span style="--i:3"><svg class="icon"><use href="#i-db"/></svg></span>
+              </div>
+              <div class="profile-avatar">
+                <img src="assets/img/profile.jpg" alt="Portrait of Shubham Giri" width="640" height="640" loading="lazy">
+                <span class="holo-scan" aria-hidden="true"></span>
+              </div>
             </div>
-            <figcaption>
+            <figcaption class="hud">
               <strong class="profile-name">Shubham Giri</strong>
               <span class="profile-handle mono">iamshubhamg</span>
               <span class="profile-role">Senior Consultant (Technical) at Value Creed</span>
@@ -239,12 +291,28 @@
               </ul>
             </div>
 
-            <dl class="stats">
-              <div class="stat reveal"><dt>Years building<br>enterprise systems</dt><dd><span data-count="5">5</span>+</dd></div>
-              <div class="stat reveal"><dt>Solutions shipped for<br>one CTRM client</dt><dd><span data-count="80">80</span>+</dd></div>
-              <div class="stat reveal"><dt>Faster trade report<br>after a SQL redesign</dt><dd><span data-count="75">75</span>%</dd></div>
-              <div class="stat reveal"><dt>Company awards<br>in three years</dt><dd><span data-count="3">3</span></dd></div>
-            </dl>
+            <ul class="stats">
+              <li class="stat reveal" data-spotlight>
+                <span class="stat-viz stat-viz--years" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                <p class="stat-num"><span data-count="5">5</span>+</p>
+                <p class="stat-label">Years building<br>enterprise systems</p>
+              </li>
+              <li class="stat reveal" data-spotlight>
+                <span class="stat-viz stat-viz--dots" aria-hidden="true"></span>
+                <p class="stat-num"><span data-count="80">80</span>+</p>
+                <p class="stat-label">Solutions shipped for<br>one CTRM client</p>
+              </li>
+              <li class="stat reveal" data-spotlight>
+                <svg class="stat-viz stat-viz--ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="ring-track" cx="32" cy="32" r="26"/><circle class="ring-bar" cx="32" cy="32" r="26" pathLength="100"/><path class="ring-bolt" d="M34 20 26 34h6l-2 10 8-14h-6z"/></svg>
+                <p class="stat-num"><span data-count="75">75</span>%</p>
+                <p class="stat-label">Faster trade report<br>after a SQL redesign</p>
+              </li>
+              <li class="stat stat--gold reveal" data-spotlight>
+                <span class="stat-viz stat-viz--stars" aria-hidden="true"><svg class="icon"><use href="#i-trophy"/></svg><svg class="icon"><use href="#i-trophy"/></svg><svg class="icon"><use href="#i-trophy"/></svg></span>
+                <p class="stat-num"><span data-count="3">3</span></p>
+                <p class="stat-label">Company awards<br>in three years</p>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
@@ -252,6 +320,9 @@
 
     <!-- ============ EXPERTISE ============ -->
     <section class="section expertise" id="expertise">
+      <span class="sec-num" aria-hidden="true">02</span>
+      <div class="deco deco--ico" data-depth="-0.3" aria-hidden="true"><div class="deco-float"><svg viewBox="0 0 200 200"><path d="M100 10 178 55v90l-78 45-78-45V55Z"/><path d="M100 10 60 100h80ZM22 55l38 45M178 55l-38 45M60 100l-38 45M140 100l38 45M60 100l40 90 40-90M22 145h156M100 10v0"/></svg></div></div>
+      <div class="deco deco--dots deco--exp-dots" data-depth="0.25" aria-hidden="true"></div>
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow mono reveal"><span>02</span> Expertise</p>
@@ -259,7 +330,22 @@
         </div>
 
         <div class="bento">
-          <article class="tile tile--lg tile--sf reveal" data-spotlight>
+          <article class="tile tile--lg tile--sf reveal" data-spotlight data-tilt>
+            <div class="tile-art" aria-hidden="true">
+              <svg class="art" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid meet">
+                <ellipse class="ln-dash spin-slow" cx="205" cy="96" rx="170" ry="44"/>
+                <ellipse class="pkt pkt--slow" cx="205" cy="96" rx="170" ry="44" pathLength="100"/>
+                <path class="fill-soft" d="M122 142H288a38 38 0 0 0 6-75.6A56 56 0 0 0 187 46a42 42 0 0 0-72 27.5A34.3 34.3 0 0 0 122 142Z"/>
+                <path class="acc draw" pathLength="100" d="M122 142H288a38 38 0 0 0 6-75.6A56 56 0 0 0 187 46a42 42 0 0 0-72 27.5A34.3 34.3 0 0 0 122 142Z"/>
+                <path class="ln" d="M150 116 186 88 228 108 262 90M186 88 206 126 228 108M150 116 206 126"/>
+                <path class="pkt" pathLength="100" d="M150 116 186 88 228 108 262 90"/>
+                <path class="pkt pkt--d2" pathLength="100" d="M150 116 206 126 228 108"/>
+                <circle class="node" cx="150" cy="116" r="4.5"/><circle class="node node--hi" cx="186" cy="88" r="6"/><circle class="node" cx="228" cy="108" r="4.5"/><circle class="node" cx="262" cy="90" r="4.5"/><circle class="node" cx="206" cy="126" r="3.5"/>
+                <circle class="ping" cx="186" cy="88" r="10"/>
+                <text class="txt" x="24" y="30">OBJECTS</text><text class="txt" x="24" y="44" opacity=".6">FLOWS · APEX</text>
+                <text class="txt" x="376" y="152" text-anchor="end">LIGHTNING</text>
+              </svg>
+            </div>
             <div class="tile-icon"><svg class="icon"><use href="#i-cloud"/></svg></div>
             <h3>Salesforce development</h3>
             <p>Configuration where it fits, code where it counts. Admin and developer work across the whole platform.</p>
@@ -271,7 +357,18 @@
               <li><span class="mono">05</span>Gearset CI/CD releases</li>
             </ol>
           </article>
-          <article class="tile tile--lg reveal" data-spotlight>
+          <article class="tile tile--lg tile--etrm reveal" data-spotlight data-tilt>
+            <div class="tile-art" aria-hidden="true">
+              <svg class="art" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid meet">
+                <path class="ln-dash" d="M20 40H380M20 80H380M20 120H380"/>
+                <path class="area" d="M40 104L40,104 L72,96 L104,116 L136,78 L168,108 L200,66 L232,58 L264,86 L296,46 L328,36 L360,28 L360 150 L40 150Z"/>
+                <g class="candle up grow" style="--d:0"><path d="M40 96V138"/><rect x="34" y="104" width="12" height="24" rx="2"/></g><g class="candle up grow" style="--d:1"><path d="M72 90V126"/><rect x="66" y="96" width="12" height="22" rx="2"/></g><g class="candle dn grow" style="--d:2"><path d="M104 84V124"/><rect x="98" y="100" width="12" height="16" rx="2"/></g><g class="candle up grow" style="--d:3"><path d="M136 70V112"/><rect x="130" y="78" width="12" height="26" rx="2"/></g><g class="candle dn grow" style="--d:4"><path d="M168 74V120"/><rect x="162" y="86" width="12" height="22" rx="2"/></g><g class="candle up grow" style="--d:5"><path d="M200 60V100"/><rect x="194" y="66" width="12" height="26" rx="2"/></g><g class="candle up grow" style="--d:6"><path d="M232 52V94"/><rect x="226" y="58" width="12" height="22" rx="2"/></g><g class="candle dn grow" style="--d:7"><path d="M264 56V100"/><rect x="258" y="66" width="12" height="20" rx="2"/></g><g class="candle up grow" style="--d:8"><path d="M296 40V82"/><rect x="290" y="46" width="12" height="24" rx="2"/></g><g class="candle up grow" style="--d:9"><path d="M328 30V72"/><rect x="322" y="36" width="12" height="24" rx="2"/></g><g class="candle up grow" style="--d:10"><path d="M360 22V60"/><rect x="354" y="28" width="12" height="22" rx="2"/></g>
+                <polyline class="acc draw" pathLength="100" points="40,104 72,96 104,116 136,78 168,108 200,66 232,58 264,86 296,46 328,36 360,28"/>
+                <circle class="node node--hi" cx="360" cy="28" r="5"/><circle class="ping" cx="360" cy="28" r="10"/>
+                <text class="txt" x="24" y="24">CRUDE</text><text class="txt" x="76" y="24" opacity=".6">NG</text><text class="txt" x="104" y="24" opacity=".6">PWR</text><text class="txt" x="140" y="24" opacity=".6">NGL</text>
+                <text class="txt" x="380" y="164" text-anchor="end">TRADE → RISK → SETTLE</text>
+              </svg>
+            </div>
             <div class="tile-icon"><svg class="icon"><use href="#i-bolt"/></svg></div>
             <h3>ETRM / CTRM consulting</h3>
             <p>Customising Allegro and RightAngle to match how a trading desk really works, across the full trade lifecycle.</p>
@@ -283,22 +380,61 @@
               <li><span class="mono">05</span>Settlement &amp; invoicing</li>
             </ol>
           </article>
-          <article class="tile reveal" data-spotlight>
+          <article class="tile tile--sm tile--int reveal" data-spotlight data-tilt>
+            <div class="tile-art tile-art--sm" aria-hidden="true">
+              <svg class="art" viewBox="0 0 220 90">
+                <path class="ln" d="M44 45C90 0 130 0 176 45M44 45H176M44 45C90 90 130 90 176 45"/>
+                <path class="pkt" pathLength="100" d="M44 45C90 0 130 0 176 45"/>
+                <path class="pkt pkt--d2" pathLength="100" d="M44 45H176"/>
+                <path class="pkt pkt--d3 pkt--rev" pathLength="100" d="M44 45C90 90 130 90 176 45"/>
+                <circle class="node node--hi" cx="38" cy="45" r="11"/><circle class="node" cx="182" cy="45" r="11"/>
+                <circle class="ping" cx="38" cy="45" r="16"/>
+                <text class="txt" x="38" y="48" text-anchor="middle">SF</text><text class="txt" x="182" y="48" text-anchor="middle">ERP</text>
+              </svg>
+            </div>
             <div class="tile-icon"><svg class="icon"><use href="#i-plug"/></svg></div>
             <h3>Systems integration</h3>
             <p>Salesforce APIs, ERP/SAP, ShipTech, Lloyd's List Intelligence, ICE pricing and SFTP feeds.</p>
           </article>
-          <article class="tile reveal" data-spotlight>
+          <article class="tile tile--sm tile--code reveal" data-spotlight data-tilt>
+            <div class="tile-art tile-art--sm" aria-hidden="true">
+              <svg class="art" viewBox="0 0 220 90">
+                <rect class="ln win" x="14" y="10" width="192" height="72" rx="8"/>
+                <path class="ln" d="M14 24H206"/>
+                <circle class="dot-r" cx="24" cy="17" r="2.5"/><circle class="dot-y" cx="32" cy="17" r="2.5"/><circle class="dot-g" cx="40" cy="17" r="2.5"/>
+                <rect class="bar-a type" style="--d:0" x="26" y="34" width="54" height="5" rx="2.5"/><rect class="bar-b type" style="--d:1" x="86" y="34" width="70" height="5" rx="2.5"/>
+                <rect class="bar-c type" style="--d:2" x="38" y="48" width="96" height="5" rx="2.5"/>
+                <rect class="bar-a type" style="--d:3" x="38" y="62" width="40" height="5" rx="2.5"/><rect class="bar-b type" style="--d:4" x="84" y="62" width="58" height="5" rx="2.5"/>
+                <rect class="caret blink" x="148" y="60" width="2" height="9"/>
+              </svg>
+            </div>
             <div class="tile-icon"><svg class="icon"><use href="#i-code"/></svg></div>
             <h3>Code that lasts</h3>
             <p>Apex on Salesforce; C#, .NET and ASP.NET MVC for Allegro extensions, batch jobs and Horizon events.</p>
           </article>
-          <article class="tile reveal" data-spotlight>
+          <article class="tile tile--sm tile--data reveal" data-spotlight data-tilt>
+            <div class="tile-art tile-art--sm" aria-hidden="true">
+              <svg class="art" viewBox="0 0 220 90">
+                <path class="ln-dash" d="M20 30H200M20 54H200"/><path class="ln" d="M20 78H200"/>
+                <rect class="bar grow" style="--d:0" x="30" y="56" width="16" height="22" rx="3"/><rect class="bar grow" style="--d:1" x="58" y="44" width="16" height="34" rx="3"/><rect class="bar grow" style="--d:2" x="86" y="50" width="16" height="28" rx="3"/><rect class="bar grow" style="--d:3" x="114" y="32" width="16" height="46" rx="3"/><rect class="bar grow" style="--d:4" x="142" y="38" width="16" height="40" rx="3"/><rect class="bar grow" style="--d:5" x="170" y="20" width="16" height="58" rx="3"/>
+                <polyline class="acc2 draw" pathLength="100" points="38,48 66,36 94,42 122,24 150,30 178,12"/>
+              </svg>
+            </div>
             <div class="tile-icon"><svg class="icon"><use href="#i-db"/></svg></div>
             <h3>Data &amp; reporting</h3>
             <p>Salesforce reports and dashboards, advanced SQL and tuning, SSRS and Crystal Reports.</p>
           </article>
-          <article class="tile reveal" data-spotlight>
+          <article class="tile tile--sm tile--qa reveal" data-spotlight data-tilt>
+            <div class="tile-art tile-art--sm" aria-hidden="true">
+              <svg class="art" viewBox="0 0 220 90">
+                <circle class="ln-dash spin" cx="110" cy="45" r="38"/>
+                <circle class="ping" cx="110" cy="45" r="30"/>
+                <path class="fill-soft" d="M110 14 86 23v17c0 16 10 26 24 31 14-5 24-15 24-31V23Z"/>
+                <path class="acc" d="M110 14 86 23v17c0 16 10 26 24 31 14-5 24-15 24-31V23Z"/>
+                <path class="acc draw check" pathLength="100" d="m99 43 8 8 15-16"/>
+                <text class="txt" x="20" y="22">UAT</text><text class="txt" x="20" y="36" opacity=".6">SIT</text><text class="txt" x="200" y="80" text-anchor="end">SLA 24H</text>
+              </svg>
+            </div>
             <div class="tile-icon"><svg class="icon"><use href="#i-check"/></svg></div>
             <h3>Quality &amp; delivery</h3>
             <p>Agile delivery, UAT/SIT and regression testing, Azure DevOps test cases, ServiceNow support within a 24-hour SLA.</p>
@@ -309,6 +445,9 @@
 
     <!-- ============ JOURNEY ============ -->
     <section class="section journey" id="journey">
+      <span class="sec-num" aria-hidden="true">03</span>
+      <div class="deco deco--gyro-sm" data-depth="-0.3" aria-hidden="true"><div class="deco-float"><div class="gyro-scene"><i></i><i></i><i></i></div></div></div>
+      <div class="deco deco--plus" data-depth="0.2" aria-hidden="true"></div>
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow mono reveal"><span>03</span> Journey</p>
@@ -320,7 +459,7 @@
 
           <article class="tl-item reveal">
             <div class="tl-date mono"><span class="chip-live">Now</span>Jan 2026 to present</div>
-            <div class="tl-card">
+            <div class="tl-card hud" data-spotlight><span class="tl-ghost" aria-hidden="true">’26</span>
               <h3>Senior Consultant (Technical)</h3>
               <p class="tl-org">Value Creed · Hyderabad</p>
               <p>Delivering Allegro ETRM and Salesforce solutions for global energy trading clients, from requirements through design, build, release and support.</p>
@@ -335,7 +474,7 @@
 
           <article class="tl-item reveal">
             <div class="tl-date mono">Jul 2023 to Jan 2026</div>
-            <div class="tl-card">
+            <div class="tl-card hud" data-spotlight><span class="tl-ghost" aria-hidden="true">’23</span>
               <h3>Consultant (Technical)</h3>
               <p class="tl-org">Value Creed · Hyderabad</p>
               <ul>
@@ -351,7 +490,7 @@
 
           <article class="tl-item reveal">
             <div class="tl-date mono">Jan 2022 to Jun 2023</div>
-            <div class="tl-card">
+            <div class="tl-card hud" data-spotlight><span class="tl-ghost" aria-hidden="true">’22</span>
               <h3>Associate Consultant</h3>
               <p class="tl-org">Value Creed · Hyderabad</p>
               <ul>
@@ -365,7 +504,7 @@
 
           <article class="tl-item reveal">
             <div class="tl-date mono">Jun 2020 to Dec 2020</div>
-            <div class="tl-card">
+            <div class="tl-card hud" data-spotlight><span class="tl-ghost" aria-hidden="true">’20</span>
               <h3>Internships</h3>
               <p class="tl-org">CodeSpeedy · Technocolabs · Microsoft</p>
               <ul>
@@ -377,7 +516,7 @@
 
           <article class="tl-item reveal">
             <div class="tl-date mono">2018 to 2022</div>
-            <div class="tl-card">
+            <div class="tl-card hud" data-spotlight><span class="tl-ghost" aria-hidden="true">’18</span>
               <h3>B.Tech, Computer Science Engineering</h3>
               <p class="tl-org">SRM Institute of Science and Technology · CGPA 9.2</p>
               <p>Technical Lead for Developer Student Clubs and the CHiPSET club, speaker at the TEXUS '19 national techfest, Quiz Club President, and NSS volunteer.</p>
@@ -386,18 +525,18 @@
         </div>
 
         <div class="awards">
-          <div class="award reveal" data-spotlight>
-            <svg class="icon"><use href="#i-award"/></svg>
+          <div class="award reveal" data-spotlight data-tilt>
+            <div class="medal" aria-hidden="true"><svg viewBox="0 0 100 100"><g class="medal-rays"><path d="M50 4v10M50 86v10M4 50h10M86 50h10M17.5 17.5l7 7M75.5 75.5l7 7M82.5 17.5l-7 7M24.5 75.5l-7 7"/></g><circle class="medal-halo" cx="50" cy="50" r="36"/><g class="trophy"><path class="tr-handle" d="M33 30h-7a8 8 0 0 0 9 13M67 30h7a8 8 0 0 1-9 13"/><path class="tr-cup" d="M32 24h36v14c0 11-8 20-18 20s-18-9-18-20z"/><path class="tr-shine" d="M39 29v9c0 5 2 9 5 11"/><rect class="tr-cup" x="46" y="57" width="8" height="10" rx="1"/><rect class="tr-base" x="36" y="67" width="28" height="7" rx="2"/><rect class="tr-plinth" x="32" y="74" width="36" height="6" rx="2"/><path class="tr-star" d="m50 31 2.4 4.9 5.4.8-3.9 3.8.9 5.4L50 43.4l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/></g></svg></div>
             <span class="award-year">2026</span>
             <p>Best Performance<br>of the Year</p>
           </div>
-          <div class="award reveal" data-spotlight>
-            <svg class="icon"><use href="#i-award"/></svg>
+          <div class="award reveal" data-spotlight data-tilt>
+            <div class="medal" aria-hidden="true"><svg viewBox="0 0 100 100"><g class="medal-rays"><path d="M50 4v10M50 86v10M4 50h10M86 50h10M17.5 17.5l7 7M75.5 75.5l7 7M82.5 17.5l-7 7M24.5 75.5l-7 7"/></g><circle class="medal-halo" cx="50" cy="50" r="36"/><g class="trophy"><path class="tr-handle" d="M33 30h-7a8 8 0 0 0 9 13M67 30h7a8 8 0 0 1-9 13"/><path class="tr-cup" d="M32 24h36v14c0 11-8 20-18 20s-18-9-18-20z"/><path class="tr-shine" d="M39 29v9c0 5 2 9 5 11"/><rect class="tr-cup" x="46" y="57" width="8" height="10" rx="1"/><rect class="tr-base" x="36" y="67" width="28" height="7" rx="2"/><rect class="tr-plinth" x="32" y="74" width="36" height="6" rx="2"/><path class="tr-star" d="m50 31 2.4 4.9 5.4.8-3.9 3.8.9 5.4L50 43.4l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/></g></svg></div>
             <span class="award-year">2025</span>
             <p>Best Performance<br>of the Year</p>
           </div>
-          <div class="award reveal" data-spotlight>
-            <svg class="icon"><use href="#i-award"/></svg>
+          <div class="award reveal" data-spotlight data-tilt>
+            <div class="medal" aria-hidden="true"><svg viewBox="0 0 100 100"><g class="medal-rays"><path d="M50 4v10M50 86v10M4 50h10M86 50h10M17.5 17.5l7 7M75.5 75.5l7 7M82.5 17.5l-7 7M24.5 75.5l-7 7"/></g><circle class="medal-halo" cx="50" cy="50" r="36"/><g class="trophy"><path class="tr-handle" d="M33 30h-7a8 8 0 0 0 9 13M67 30h7a8 8 0 0 1-9 13"/><path class="tr-cup" d="M32 24h36v14c0 11-8 20-18 20s-18-9-18-20z"/><path class="tr-shine" d="M39 29v9c0 5 2 9 5 11"/><rect class="tr-cup" x="46" y="57" width="8" height="10" rx="1"/><rect class="tr-base" x="36" y="67" width="28" height="7" rx="2"/><rect class="tr-plinth" x="32" y="74" width="36" height="6" rx="2"/><path class="tr-star" d="m50 31 2.4 4.9 5.4.8-3.9 3.8.9 5.4L50 43.4l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/></g></svg></div>
             <span class="award-year">2024</span>
             <p>Best Emerging<br>Player</p>
           </div>
@@ -407,6 +546,8 @@
 
     <!-- ============ WORK ============ -->
     <section class="section work" id="work">
+      <span class="sec-num" aria-hidden="true">04</span>
+      <div class="deco deco--torus" data-depth="-0.3" aria-hidden="true"><div class="deco-float"><svg viewBox="0 0 220 220"><ellipse cx="110" cy="110" rx="100" ry="36"/><ellipse cx="110" cy="110" rx="100" ry="36" transform="rotate(60 110 110)"/><ellipse cx="110" cy="110" rx="100" ry="36" transform="rotate(120 110 110)"/><circle cx="110" cy="110" r="8"/></svg></div></div>
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow mono reveal"><span>04</span> Selected work</p>
@@ -423,34 +564,80 @@
         <div class="projects">
           <article class="project project--feature project--sf reveal" data-domain="salesforce" data-tilt data-spotlight>
             <div class="project-top mono"><span>Salesforce</span><span>Automation · CRM</span></div>
+            <div class="project-art project-art--lg" aria-hidden="true"><svg class="art" viewBox="0 0 460 220" preserveAspectRatio="xMidYMid meet">
+<path class="ln-dash" d="M0 40H460M0 110H460M0 180H460"/>
+<path class="ln" d="M110 110H150M178 110"/>
+<path class="ln" d="M166 94V62H236M166 126V158H236M326 62H356V110M346 158H356V110M356 110H376"/>
+<path class="ln" d="M110 110H140"/>
+<path class="pkt" pathLength="100" d="M110 110H140"/>
+<path class="pkt pkt--d2" pathLength="100" d="M166 94V62H236"/>
+<path class="pkt pkt--d3" pathLength="100" d="M166 126V158H236"/>
+<path class="pkt pkt--d4" pathLength="100" d="M326 62H356V110H376"/>
+<path class="pkt pkt--d2" pathLength="100" d="M346 158H356V110H376"/>
+<rect class="node" x="20" y="92" width="90" height="36" rx="18"/><text class="txt txt--hi" x="65" y="114" text-anchor="middle">TRIGGER</text>
+<path class="node node--hi" d="M166 84 192 110 166 136 140 110Z"/><text class="txt" x="166" y="113" text-anchor="middle">IF</text>
+<rect class="node" x="236" y="44" width="90" height="36" rx="10"/><text class="txt txt--hi" x="281" y="66" text-anchor="middle">APEX</text>
+<rect class="node" x="236" y="140" width="110" height="36" rx="10"/><text class="txt txt--hi" x="291" y="162" text-anchor="middle">APPROVAL</text>
+<rect class="node node--hi" x="376" y="92" width="70" height="36" rx="18"/><text class="txt txt--hi" x="411" y="114" text-anchor="middle">GEARSET</text>
+<circle class="ping" cx="411" cy="110" r="30"/>
+<text class="txt" x="446" y="206" text-anchor="end">✓ DEPLOYED TO PROD</text>
+<text class="txt" x="20" y="24">RECORD-TRIGGERED FLOW</text></svg></div>
             <h3>CRM automation, end to end</h3>
             <p>CRM enhancements for business users across several departments, built from custom objects, record types,
               validation rules, triggered flows and approval processes, with Apex where the logic got complex.</p>
             <ul class="tags mono"><li>Flow Builder</li><li>Apex</li><li>Approval processes</li><li>Lightning App Builder</li></ul>
-            <div class="project-visual" aria-hidden="true">
-              <span class="pv-node">Flow</span><span class="pv-link"></span><span class="pv-node">Apex</span><span class="pv-link"></span><span class="pv-node">Gearset</span>
-            </div>
           </article>
           <article class="project reveal" data-domain="salesforce" data-tilt data-spotlight>
             <div class="project-top mono"><span>Salesforce</span><span>Apex</span></div>
+            <div class="project-art" aria-hidden="true"><svg class="art" viewBox="0 0 320 110" preserveAspectRatio="xMidYMid meet">
+<text class="brace" x="36" y="90">{</text><text class="brace" x="262" y="90">}</text>
+<rect class="bar-a type" style="--d:0" x="80" y="30" width="44" height="6" rx="3"/><rect class="bar-b type" style="--d:1" x="130" y="30" width="84" height="6" rx="3"/>
+<rect class="bar-c type" style="--d:2" x="96" y="48" width="120" height="6" rx="3"/>
+<rect class="bar-a type" style="--d:3" x="96" y="66" width="60" height="6" rx="3"/><rect class="bar-b type" style="--d:4" x="162" y="66" width="44" height="6" rx="3"/>
+<rect class="bar-c type" style="--d:5" x="80" y="84" width="70" height="6" rx="3"/>
+<rect class="caret blink" x="156" y="82" width="2" height="10"/>
+<text class="txt" x="300" y="22" text-anchor="end">TRIGGER · BEFORE INSERT</text></svg></div>
             <h3>Custom business logic in Apex</h3>
             <p>Apex classes and triggers with SOQL/SOSL and asynchronous processing for the rules that declarative tools can't handle cleanly.</p>
             <ul class="tags mono"><li>Apex triggers</li><li>SOQL / SOSL</li><li>Async Apex</li></ul>
           </article>
           <article class="project reveal" data-domain="salesforce" data-tilt data-spotlight>
             <div class="project-top mono"><span>Salesforce</span><span>DevOps</span></div>
+            <div class="project-art" aria-hidden="true"><svg class="art" viewBox="0 0 320 110" preserveAspectRatio="xMidYMid meet">
+<path class="ln" d="M50 50H270"/>
+<path class="pkt pkt--slow" pathLength="100" d="M50 50H270"/>
+<circle class="node node--hi" cx="50" cy="50" r="15"/><circle class="node" cx="160" cy="50" r="15"/><circle class="node" cx="270" cy="50" r="15"/>
+<path class="acc check-pop" style="--d:0" d="m44 50 4 4 8-8"/><path class="acc check-pop" style="--d:1" d="m154 50 4 4 8-8"/><path class="acc check-pop" style="--d:2" d="m264 50 4 4 8-8"/>
+<circle class="ping" cx="270" cy="50" r="20"/>
+<text class="txt" x="50" y="86" text-anchor="middle">DEV</text><text class="txt" x="160" y="86" text-anchor="middle">UAT</text><text class="txt" x="270" y="86" text-anchor="middle">PROD</text></svg></div>
             <h3>Gearset release pipeline</h3>
             <p>Set up CI/CD for Salesforce releases with Gearset, backed by end-to-end test scenarios in Azure DevOps, UAT/SIT and deployment plans.</p>
             <ul class="tags mono"><li>Gearset</li><li>Azure DevOps</li><li>UAT / SIT</li></ul>
           </article>
           <article class="project reveal" data-domain="salesforce" data-tilt data-spotlight>
             <div class="project-top mono"><span>Salesforce</span><span>Security</span></div>
+            <div class="project-art" aria-hidden="true"><svg class="art" viewBox="0 0 320 110" preserveAspectRatio="xMidYMid meet">
+<circle class="ln-dash spin" cx="160" cy="55" r="46"/>
+<circle class="ln-dash spin-r" cx="160" cy="55" r="32"/>
+<circle class="fill-soft" cx="160" cy="55" r="20"/>
+<rect class="acc" x="151" y="52" width="18" height="14" rx="3"/><path class="acc" d="M155 52v-5a5 5 0 0 1 10 0v5"/>
+<g class="spin"><circle class="dot-ok" cx="114" cy="55" r="4"/><circle class="dot-ok" cx="206" cy="55" r="4"/><circle class="dot-no" cx="160" cy="9" r="4"/></g>
+<g class="spin-r"><circle class="dot-ok" cx="160" cy="87" r="3.5"/><circle class="dot-ok" cx="128" cy="55" r="3.5"/></g>
+<text class="txt" x="20" y="24">PROFILES</text><text class="txt" x="20" y="38" opacity=".6">PERMISSION SETS</text><text class="txt" x="300" y="98" text-anchor="end">SHARING RULES</text></svg></div>
             <h3>Access &amp; security model</h3>
             <p>Profiles, permission sets, sharing rules and record types, so each team sees and edits exactly what it should.</p>
             <ul class="tags mono"><li>Permission sets</li><li>Sharing rules</li><li>Profiles</li></ul>
           </article>
           <article class="project reveal" data-domain="salesforce" data-tilt data-spotlight>
             <div class="project-top mono"><span>Salesforce</span><span>Analytics</span></div>
+            <div class="project-art" aria-hidden="true"><svg class="art" viewBox="0 0 320 110" preserveAspectRatio="xMidYMid meet">
+<circle class="ln" cx="70" cy="55" r="30"/>
+<circle class="donut d1" cx="70" cy="55" r="30" pathLength="100"/>
+<circle class="donut d2" cx="70" cy="55" r="30" pathLength="100"/>
+<circle class="donut d3" cx="70" cy="55" r="30" pathLength="100"/>
+<path class="ln" d="M140 92H300"/>
+<rect class="bar grow" style="--d:0" x="148" y="62" width="16" height="30" rx="3"/><rect class="bar grow" style="--d:1" x="174" y="48" width="16" height="44" rx="3"/><rect class="bar grow" style="--d:2" x="200" y="56" width="16" height="36" rx="3"/><rect class="bar grow" style="--d:3" x="226" y="34" width="16" height="58" rx="3"/><rect class="bar grow" style="--d:4" x="252" y="40" width="16" height="52" rx="3"/><rect class="bar grow" style="--d:5" x="278" y="22" width="16" height="70" rx="3"/>
+<polyline class="acc2 draw" pathLength="100" points="156,56 182,42 208,50 234,28 260,34 286,16"/></svg></div>
             <h3>Reports &amp; dashboards</h3>
             <p>Salesforce data management, reports and dashboards that give business users a clear view of their pipeline and processes.</p>
             <ul class="tags mono"><li>Reports</li><li>Dashboards</li><li>Data management</li></ul>
@@ -458,33 +645,78 @@
 
           <article class="project project--feature reveal" data-domain="etrm" data-tilt data-spotlight>
             <div class="project-top mono"><span>Allegro ETRM</span><span>Compliance · Integration</span></div>
+            <div class="project-art project-art--lg" aria-hidden="true"><svg class="art" viewBox="0 0 420 220" preserveAspectRatio="xMidYMid meet">
+<g class="radar">
+<circle class="ln" cx="310" cy="112" r="96"/><circle class="ln" cx="310" cy="112" r="64"/><circle class="ln" cx="310" cy="112" r="32"/>
+<path class="ln-dash" d="M214 112H406M310 16V208"/>
+<path class="sweep" d="M310 112 310 16A96 96 0 0 1 393 64Z"/>
+<circle class="blip" cx="356" cy="78" r="4"/><circle class="blip blip--d2" cx="268" cy="150" r="4"/><circle class="blip blip--d3" cx="330" cy="170" r="4"/>
+<circle class="blip blip--flag" cx="262" cy="70" r="5"/><circle class="ping ping--flag" cx="262" cy="70" r="12"/>
+<text class="txt txt--flag" x="248" y="58" text-anchor="end">FLAG</text>
+</g>
+<rect class="node" x="18" y="40" width="150" height="132" rx="12"/>
+<text class="txt txt--hi" x="34" y="64">LLI · SCREENING</text>
+<path class="ln" d="M18 76H168"/>
+<text class="txt" x="34" y="98">VESSEL 01</text><text class="txt txt--ok" x="152" y="98" text-anchor="end">✓ CLEAR</text>
+<text class="txt" x="34" y="122">VESSEL 02</text><text class="txt txt--ok" x="152" y="122" text-anchor="end">✓ CLEAR</text>
+<text class="txt" x="34" y="146">VESSEL 03</text><text class="txt txt--flag" x="152" y="146" text-anchor="end">⚑ REVIEW</text>
+<path class="ln" d="M168 106H214"/><path class="pkt pkt--rev" pathLength="100" d="M168 106H214"/>
+<text class="txt" x="20" y="24">HORIZON ⇄ REST API</text></svg></div>
             <h3>Automated vessel screening</h3>
             <p>Connected Allegro Horizon to Lloyd's List Intelligence through a REST integration, so the compliance team screens vessels from inside the trading system instead of switching tools.</p>
             <ul class="tags mono"><li>Allegro Horizon</li><li>C#</li><li>REST API</li><li>SQL</li></ul>
-            <div class="project-visual" aria-hidden="true">
-              <span class="pv-node">Horizon</span><span class="pv-link"></span><span class="pv-node">Lloyd's API</span>
-            </div>
           </article>
           <article class="project reveal" data-domain="etrm" data-tilt data-spotlight>
             <div class="project-top mono"><span>Allegro ETRM</span><span>Trade capture</span></div>
+            <div class="project-art" aria-hidden="true"><svg class="art" viewBox="0 0 320 112" preserveAspectRatio="xMidYMid meet">
+<rect class="ln" x="24" y="18" width="96" height="74" rx="6"/>
+<path class="ln" d="M24 36H120M24 54H120M24 72H120M56 18V92M88 18V92"/>
+<rect class="row-sweep" x="25" y="37" width="94" height="17"/>
+<path class="ln" d="M132 55H214"/><path class="pkt" pathLength="100" d="M132 55H214"/><path class="pkt pkt--d2" pathLength="100" d="M132 55H214"/>
+<path class="acc" d="M206 49l8 6-8 6"/>
+<ellipse class="node" cx="262" cy="30" rx="30" ry="9"/>
+<path class="acc" d="M232 30v50c0 5 13.4 9 30 9s30-4 30-9V30M232 55c0 5 13.4 9 30 9s30-4 30-9"/>
+<text class="txt" x="24" y="106">XLSX · SFTP · ICE</text><text class="txt txt--hi" x="292" y="106" text-anchor="end">ALLEGRO</text></svg></div>
             <h3>Trade import pipeline</h3>
             <p>An Excel-to-Allegro trade importer, an SFTP loader for Société Générale trades, and ICE price-index imports for Minute Marker deals.</p>
             <ul class="tags mono"><li>.NET</li><li>SFTP</li><li>ICE</li></ul>
           </article>
           <article class="project reveal" data-domain="etrm" data-tilt data-spotlight>
             <div class="project-top mono"><span>Allegro ETRM</span><span>Logistics</span></div>
+            <div class="project-art" aria-hidden="true"><svg class="art" viewBox="0 0 320 112" preserveAspectRatio="xMidYMid meet">
+<path class="route" d="M92 62C140 14 220 14 270 40"/>
+<circle class="node node--hi" cx="272" cy="40" r="5"/><circle class="ping" cx="272" cy="40" r="10"/>
+<text class="txt" x="272" y="24" text-anchor="middle">PORT</text>
+<g class="bob"><path class="fill-soft" d="M46 70h80l-12 16H58Z"/><path class="acc" d="M46 70h80l-12 16H58ZM66 70V56h30v14M74 56v-8h12v8"/></g>
+<path class="wave" d="M0 92q20-8 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0"/>
+<path class="wave wave--2" d="M0 102q20-8 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0"/>
+<text class="txt" x="300" y="84" text-anchor="end">RATING ↓ LIVE</text></svg></div>
             <h3>ShipTech interface</h3>
             <p>Live vessel-rating downloads, a double-entry interface for external data, and automated shipment and trade-book updates.</p>
             <ul class="tags mono"><li>Trade Execution</li><li>Scheduling</li></ul>
           </article>
           <article class="project reveal" data-domain="etrm" data-tilt data-spotlight>
             <div class="project-top mono"><span>Allegro ETRM</span><span>Performance</span></div>
+            <div class="project-art" aria-hidden="true"><svg class="art" viewBox="0 0 320 110" preserveAspectRatio="xMidYMid meet">
+<path class="ln gauge-track" d="M90 96a70 70 0 0 1 140 0"/>
+<path class="gauge-bar" pathLength="100" d="M90 96a70 70 0 0 1 140 0"/>
+<g class="ticks"><path class="ln" d="M90 96h8M222 96h8M160 26v8M110.5 46.5l5.7 5.7M209.5 46.5l-5.7 5.7"/></g>
+<g class="needle"><path class="needle-p" d="M160 96 106 96"/><circle class="node node--hi" cx="160" cy="96" r="6"/></g>
+<text class="big-num" x="300" y="98" text-anchor="end">−75%</text>
+<text class="txt" x="24" y="24">QUERY TIME</text></svg></div>
             <h3>75% faster trade report</h3>
             <p>Rewrote the query logic behind a heavily used trade report, cutting retrieval time by three quarters for daily users.</p>
             <ul class="tags mono"><li>SQL</li><li>Oracle</li><li>Reporting</li></ul>
           </article>
           <article class="project reveal" data-domain="etrm" data-tilt data-spotlight>
             <div class="project-top mono"><span>Allegro ETRM</span><span>Scheduling</span></div>
+            <div class="project-art" aria-hidden="true"><svg class="art" viewBox="0 0 320 112" preserveAspectRatio="xMidYMid meet">
+<rect class="ln" x="120" y="14" width="80" height="84" rx="10"/>
+<clipPath id="tankClip"><rect x="121" y="15" width="78" height="82" rx="9"/></clipPath>
+<g clip-path="url(#tankClip)"><g class="liquid"><path class="liquid-p" d="M100 40q15-6 30 0t30 0 30 0 30 0 30 0V120H100Z"/></g></g>
+<path class="ln-dash" d="M206 34h14M206 56h14M206 78h14"/>
+<text class="txt" x="24" y="40">REMAINING</text><text class="txt txt--hi readout" x="24" y="58">0.000 BBL</text>
+<text class="txt" x="296" y="96" text-anchor="end">NGL SCHEDULE</text></svg></div>
             <h3>Zero-out remaining quantity</h3>
             <p>A scheduling tool that cleared remaining shipment quantities automatically and fixed critical NGL scheduling issues.</p>
             <ul class="tags mono"><li>Allegro Horizon</li><li>C#</li><li>Logistics</li></ul>
@@ -492,6 +724,10 @@
 
           <article class="project project--wide reveal" data-domain="side" data-tilt data-spotlight>
             <div class="project-top mono"><span>Side project</span><span>Conversational</span></div>
+            <div class="project-art" aria-hidden="true"><svg class="art" viewBox="0 0 320 112" preserveAspectRatio="xMidYMid meet">
+<g class="bob"><rect class="node" x="40" y="20" width="96" height="52" rx="18"/><path class="node" d="M64 72l-6 14 18-14"/><text class="q" x="88" y="56" text-anchor="middle">?</text></g>
+<g class="bob bob--d2"><rect class="node node--hi" x="186" y="34" width="96" height="52" rx="18"/><path class="node node--hi" d="M256 86l8 14-20-14"/><text class="q q--a" x="234" y="70" text-anchor="middle">A</text></g>
+<path class="spark" d="M160 14l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path class="spark spark--d2" d="M300 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path class="spark spark--d3" d="M20 90l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></div>
             <h3>Shubho Trivia</h3>
             <p>A general-knowledge quiz game for Google Assistant, published and played by an active monthly audience.</p>
             <ul class="tags mono"><li>Google Assistant</li><li>Conversational UI</li></ul>
@@ -502,10 +738,21 @@
 
     <!-- ============ TOOLKIT ============ -->
     <section class="section toolkit" id="toolkit">
+      <span class="sec-num" aria-hidden="true">05</span>
+      <div class="deco deco--dots deco--tk-dots" data-depth="0.25" aria-hidden="true"></div>
       <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow mono reveal"><span>05</span> Toolkit</p>
-          <h2 class="title">The stack<br><em>behind the work.</em></h2>
+        <div class="section-head section-head--split">
+          <div class="section-head-copy">
+            <p class="eyebrow mono reveal"><span>05</span> Toolkit</p>
+            <h2 class="title">The stack<br><em>behind the work.</em></h2>
+          </div>
+          <div class="orbit" aria-hidden="true">
+            <span class="orbit-glow"></span>
+            <div class="orbit-ring orbit-ring--1" style="--n:4"><span class="orb" style="--i:0"><img src="assets/img/stack/salesforce.svg" alt="" width="40" height="40" loading="lazy"></span><span class="orb" style="--i:1"><img src="assets/img/stack/apex.svg" alt="" width="40" height="40" loading="lazy"></span><span class="orb" style="--i:2"><img src="assets/img/stack/flow.svg" alt="" width="40" height="40" loading="lazy"></span><span class="orb" style="--i:3"><img src="assets/img/stack/soql.svg" alt="" width="40" height="40" loading="lazy"></span></div>
+            <div class="orbit-ring orbit-ring--2" style="--n:6"><span class="orb" style="--i:0"><img src="assets/img/stack/allegro.svg" alt="" width="40" height="40" loading="lazy"></span><span class="orb" style="--i:1"><img src="assets/img/stack/csharp.svg" alt="" width="40" height="40" loading="lazy"></span><span class="orb" style="--i:2"><img src="assets/img/stack/dotnetcore.svg" alt="" width="40" height="40" loading="lazy"></span><span class="orb" style="--i:3"><img src="assets/img/stack/microsoftsqlserver.svg" alt="" width="40" height="40" loading="lazy"></span><span class="orb" style="--i:4"><img src="assets/img/stack/oracle.svg" alt="" width="40" height="40" loading="lazy"></span><span class="orb" style="--i:5"><img src="assets/img/stack/restapi.svg" alt="" width="40" height="40" loading="lazy"></span></div>
+            <div class="orbit-ring orbit-ring--3" style="--n:8"><span class="orb" style="--i:0"><img src="assets/img/stack/git.svg" alt="" width="40" height="40" loading="lazy"></span><span class="orb" style="--i:1"><img src="assets/img/stack/azuredevops.svg" alt="" width="40" height="40" loading="lazy"></span><span class="orb" style="--i:2"><img src="assets/img/stack/gearset.svg" alt="" width="40" height="40" loading="lazy"></span><span class="orb" style="--i:3"><img src="assets/img/stack/python.svg" alt="" width="40" height="40" loading="lazy"></span><span class="orb" style="--i:4"><img src="assets/img/stack/javascript.svg" alt="" width="40" height="40" loading="lazy"></span><span class="orb" style="--i:5"><img src="assets/img/stack/linux.svg" alt="" width="40" height="40" loading="lazy"></span><span class="orb" style="--i:6"><img src="assets/img/stack/sap.svg" alt="" width="40" height="40" loading="lazy"></span><span class="orb" style="--i:7"><img src="assets/img/stack/googlecloud.svg" alt="" width="40" height="40" loading="lazy"></span></div>
+            <div class="orbit-core"><span>SG</span></div>
+          </div>
         </div>
 
         <div class="logos">
@@ -575,34 +822,35 @@
         </div>
 
         <div class="stack">
-          <div class="stack-row reveal">
+          <div class="stack-row reveal" data-spotlight>
             <h3>Salesforce</h3>
             <ul class="chips"><li>Custom objects &amp; fields</li><li>Record types &amp; page layouts</li><li>Validation rules</li><li>Triggered &amp; custom flows</li><li>Approval processes</li><li>Apex classes &amp; triggers</li><li>SOQL / SOSL</li><li>Asynchronous Apex</li><li>Lightning App Builder</li><li>Reports &amp; dashboards</li><li>Profiles, permission sets &amp; sharing</li><li>Gearset CI/CD</li></ul>
           </div>
-          <div class="stack-row reveal">
+          <div class="stack-row reveal" data-spotlight>
             <h3>Allegro ETRM</h3>
             <ul class="chips"><li>Allegro Horizon</li><li>Trade Execution</li><li>Logistics &amp; Scheduling</li><li>Credit</li><li>Horizon Event Framework</li><li>Extensions &amp; batch jobs</li><li>RightAngle</li></ul>
           </div>
-          <div class="stack-row reveal">
+          <div class="stack-row reveal" data-spotlight>
             <h3>Engineering</h3>
             <ul class="chips"><li>C#</li><li>.NET Framework</li><li>ASP.NET MVC</li><li>REST APIs</li><li>C++</li><li>Python</li></ul>
           </div>
-          <div class="stack-row reveal">
+          <div class="stack-row reveal" data-spotlight>
             <h3>Data</h3>
             <ul class="chips"><li>Advanced SQL</li><li>Stored procedures</li><li>Query optimisation</li><li>SQL Server</li><li>Oracle</li><li>MySQL</li><li>SSRS</li><li>Crystal Reports</li></ul>
           </div>
-          <div class="stack-row reveal">
+          <div class="stack-row reveal" data-spotlight>
             <h3>Integrations</h3>
             <ul class="chips"><li>ERP / SAP</li><li>ShipTech</li><li>Lloyd's List Intelligence</li><li>ICE pricing</li><li>SFTP</li><li>Salesforce APIs</li><li>Data migration</li></ul>
           </div>
-          <div class="stack-row reveal">
+          <div class="stack-row reveal" data-spotlight>
             <h3>Delivery</h3>
             <ul class="chips"><li>Agile SDLC</li><li>UAT / SIT</li><li>Regression testing</li><li>Gearset CI/CD</li><li>Azure DevOps</li><li>ServiceNow</li></ul>
           </div>
         </div>
 
         <div class="learning">
-          <div class="reveal">
+          <div class="learn-card reveal" data-spotlight>
+            <span class="learn-icon"><svg class="icon"><use href="#i-award"/></svg></span>
             <h3 class="mono">Certifications</h3>
             <ul>
               <li>EC-Council Certified Security Analyst (ECSA)</li>
@@ -613,7 +861,8 @@
               <li>LinkedIn Learning: Python, Java, CSS</li>
             </ul>
           </div>
-          <div class="reveal">
+          <div class="learn-card reveal" data-spotlight>
+            <span class="learn-icon"><svg class="icon"><use href="#i-users"/></svg></span>
             <h3 class="mono">Community</h3>
             <ul>
               <li>Technical Lead, Web &amp; PR, Developer Student Clubs</li>
@@ -623,7 +872,8 @@
               <li>Quiz Club President</li>
             </ul>
           </div>
-          <div class="reveal">
+          <div class="learn-card reveal" data-spotlight>
+            <span class="learn-icon"><svg class="icon"><use href="#i-globe"/></svg></span>
             <h3 class="mono">Languages</h3>
             <ul>
               <li>English, full professional</li>
@@ -637,20 +887,21 @@
 
     <!-- ============ MOMENTS (album grid) ============ -->
     <section class="moments" id="moments">
+      <span class="sec-num sec-num--moments" aria-hidden="true">06</span>
       <div class="moments-inner wrap">
         <div class="moments-head">
           <p class="eyebrow mono"><span>06</span> Beyond work</p>
           <h2 class="title title--sm">Moments <em>along the way.</em></h2>
         </div>
         <div class="moments-grid">
-          <button class="moment" data-full="assets/img/gallery/chipset-event.jpg"><img loading="lazy" src="assets/img/gallery/chipset-event.jpg" width="900" height="623" alt="CHiPSET event day"><span class="mono">CHiPSET event day</span></button>
+          <button class="moment moment--big" data-full="assets/img/gallery/chipset-event.jpg"><img loading="lazy" src="assets/img/gallery/chipset-event.jpg" width="900" height="623" alt="CHiPSET event day"><span class="mono">CHiPSET event day</span></button>
           <button class="moment" data-full="assets/img/gallery/quiz-club-president.jpg"><img loading="lazy" src="assets/img/gallery/quiz-club-president.jpg" width="900" height="629" alt="As Quiz Club President"><span class="mono">Quiz Club President</span></button>
           <button class="moment" data-full="assets/img/gallery/technical-director.jpg"><img loading="lazy" src="assets/img/gallery/technical-director.jpg" width="900" height="600" alt="Felicitated as Technical Director"><span class="mono">Felicitated as Technical Director</span></button>
-          <button class="moment" data-full="assets/img/gallery/devfest-attendee.jpg"><img loading="lazy" src="assets/img/gallery/devfest-attendee.jpg" width="900" height="744" alt="At DevFest Bangalore 2019"><span class="mono">DevFest Bangalore 2019</span></button>
-          <button class="moment" data-full="assets/img/gallery/club-speech.jpg"><img loading="lazy" src="assets/img/gallery/club-speech.jpg" width="380" height="475" alt="Speaking at a club event"><span class="mono">Club address</span></button>
-          <button class="moment" data-full="assets/img/gallery/quiz-club-speech.jpg"><img loading="lazy" src="assets/img/gallery/quiz-club-speech.jpg" width="900" height="600" alt="Speaking at a Quiz Club event"><span class="mono">Quiz Club event</span></button>
-          <button class="moment" data-full="assets/img/gallery/devfest-bangalore.jpg"><img loading="lazy" src="assets/img/gallery/devfest-bangalore.jpg" width="900" height="675" alt="DevFest Bangalore group photo"><span class="mono">DevFest Bangalore</span></button>
-          <button class="moment" data-full="assets/img/gallery/campus-editorial.jpg"><img loading="lazy" src="assets/img/gallery/campus-editorial.jpg" width="900" height="601" alt="Campus life editorial shoot"><span class="mono">Campus life editorial</span></button>
+          <button class="moment moment--tall" data-full="assets/img/gallery/devfest-attendee.jpg"><img loading="lazy" src="assets/img/gallery/devfest-attendee.jpg" width="900" height="744" alt="At DevFest Bangalore 2019"><span class="mono">DevFest Bangalore 2019</span></button>
+          <button class="moment moment--tall" data-full="assets/img/gallery/club-speech.jpg"><img loading="lazy" src="assets/img/gallery/club-speech.jpg" width="380" height="475" alt="Speaking at a club event"><span class="mono">Club address</span></button>
+          <button class="moment moment--wide" data-full="assets/img/gallery/quiz-club-speech.jpg"><img loading="lazy" src="assets/img/gallery/quiz-club-speech.jpg" width="900" height="600" alt="Speaking at a Quiz Club event"><span class="mono">Quiz Club event</span></button>
+          <button class="moment moment--wide" data-full="assets/img/gallery/devfest-bangalore.jpg"><img loading="lazy" src="assets/img/gallery/devfest-bangalore.jpg" width="900" height="675" alt="DevFest Bangalore group photo"><span class="mono">DevFest Bangalore</span></button>
+          <button class="moment moment--wide" data-full="assets/img/gallery/campus-editorial.jpg"><img loading="lazy" src="assets/img/gallery/campus-editorial.jpg" width="900" height="601" alt="Campus life editorial shoot"><span class="mono">Campus life editorial</span></button>
         </div>
       </div>
     </section>
@@ -658,6 +909,8 @@
     <!-- ============ CONTACT ============ -->
     <section class="section contact" id="contact">
       <div class="contact-glow" aria-hidden="true"></div>
+      <div id="contact-particles" class="contact-particles" aria-hidden="true"></div>
+      <div class="gyro" aria-hidden="true"><div class="gyro-scene"><i></i><i></i><i></i><i></i></div><span class="gyro-core"></span></div>
       <div class="wrap">
         <p class="eyebrow mono reveal"><span>07</span> Contact</p>
         <h2 class="contact-title">Let's build something<br><em>reliable together.</em></h2>
@@ -695,10 +948,11 @@
     <p class="lightbox-caption mono"></p>
   </dialog>
 
-  <script src="assets/vendor/gsap.min.js?v=20261204" defer></script>
-  <script src="assets/vendor/ScrollTrigger.min.js?v=20261204" defer></script>
-  <script src="assets/vendor/lenis.min.js?v=20261204" defer></script>
-  <script src="assets/vendor/tsparticles.slim.bundle.min.js?v=20261204" defer></script>
-  <script src="assets/js/main.js?v=20261204" defer></script>
+  <script src="assets/vendor/gsap.min.js?v=20261211" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js?v=20261211" defer></script>
+  <script src="assets/vendor/lenis.min.js?v=20261211" defer></script>
+  <script src="assets/vendor/tsparticles.slim.bundle.min.js?v=20261211" defer></script>
+  <script src="assets/js/main.js?v=20261211" defer></script>
+  <script src="assets/js/fx.js?v=20261211" defer></script>
 </body>
 </html>
