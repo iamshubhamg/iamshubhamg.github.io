@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '20261201';
+  var VERSION = '20261202';
   window.__SITE_JS_VERSION = VERSION;
 
   var root = document.documentElement;
@@ -153,18 +153,78 @@
   if (dialog && typeof dialog.showModal === 'function') {
     var dImg = $('img', dialog);
     var dCap = $('.lightbox-caption', dialog);
-    $$('.moment').forEach(function (item) {
+    var shots = $$('.moment');
+    var shotIndex = 0;
+    var showShot = function (i) {
+      shotIndex = (i + shots.length) % shots.length;
+      var item = shots[shotIndex];
+      dImg.src = item.getAttribute('data-full');
+      dImg.alt = $('img', item).alt;
+      dCap.textContent = $('span', item).textContent + '  ·  ' + (shotIndex + 1) + ' / ' + shots.length;
+    };
+    shots.forEach(function (item, i) {
       item.addEventListener('click', function () {
-        dImg.src = item.getAttribute('data-full');
-        dImg.alt = $('img', item).alt;
-        dCap.textContent = $('span', item).textContent;
+        showShot(i);
         dialog.showModal();
         if (lenis) lenis.stop();
       });
     });
+    $('.lightbox-prev', dialog).addEventListener('click', function () { showShot(shotIndex - 1); });
+    $('.lightbox-next', dialog).addEventListener('click', function () { showShot(shotIndex + 1); });
+    dialog.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') showShot(shotIndex - 1);
+      if (e.key === 'ArrowRight') showShot(shotIndex + 1);
+    });
     dialog.addEventListener('close', function () { if (lenis) lenis.start(); dImg.removeAttribute('src'); });
     $('.lightbox-close', dialog).addEventListener('click', function () { dialog.close(); });
     dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+  }
+
+  // Work filters
+  var filterBtns = $$('.work-filters .chip-btn');
+  var projects = $$('.projects .project');
+  function layoutProjects() {
+    // A card left alone on a row spans the full width, so the grid never has a gap.
+    var visible = projects.filter(function (p) { return !p.hidden; });
+    var run = [];
+    var flush = function () { if (run.length % 2 === 1) run[run.length - 1].classList.add('project--wide'); run = []; };
+    visible.forEach(function (p) {
+      p.classList.remove('project--wide');
+      if (p.classList.contains('project--feature')) { flush(); } else { run.push(p); }
+    });
+    flush();
+  }
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var f = btn.getAttribute('data-filter');
+      filterBtns.forEach(function (b) { var on = b === btn; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      projects.forEach(function (p) { p.hidden = !(f === 'all' || p.getAttribute('data-domain') === f); });
+      layoutProjects();
+      if (motion) {
+        var shown = projects.filter(function (p) { return !p.hidden; });
+        gsap.fromTo(shown, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'power3.out', stagger: .05, overwrite: true });
+      }
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    });
+  });
+  layoutProjects();
+
+  // Theme toggle (the initial theme is set in <head> before first paint)
+  var themeBtn = $('.theme-toggle');
+  var themeListeners = [];
+  function currentTheme() { return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+  function syncThemeButton() {
+    if (themeBtn) themeBtn.setAttribute('aria-label', currentTheme() === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+  }
+  syncThemeButton();
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = currentTheme() === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      syncThemeButton();
+      themeListeners.forEach(function (fn) { fn(next); });
+    });
   }
 
   // Spotlight cards
@@ -254,8 +314,17 @@
   }
 
   // Particle network
+  var particlesStarted = false;
+  function particlePalette() {
+    return currentTheme() === 'light'
+      ? { dots: ['#0284c7', '#7c3aed', '#64748b'], link: '#0284c7', grab: '#0284c7', linkOpacity: .16 }
+      : { dots: ['#38bdf8', '#a78bfa', '#e2e8f0'], link: '#7dd3fc', grab: '#38bdf8', linkOpacity: .14 };
+  }
+  themeListeners.push(function () { if (particlesStarted) startParticles(); });
   function startParticles() {
     if (typeof window.tsParticles === 'undefined' || typeof window.loadSlim !== 'function') return;
+    particlesStarted = true;
+    var pal = particlePalette();
     loadSlim(tsParticles).then(function () {
       return tsParticles.load('particles', {
         fullScreen: { enable: false },
@@ -265,16 +334,16 @@
         pauseOnBlur: true,
         particles: {
           number: { value: isSmall ? 30 : 70, density: { enable: true, area: 1000 } },
-          color: { value: ['#38bdf8', '#a78bfa', '#e2e8f0'] },
+          color: { value: pal.dots },
           opacity: { value: { min: .2, max: .65 } },
           size: { value: { min: .8, max: 2 } },
-          links: { enable: true, distance: isSmall ? 110 : 150, color: '#7dd3fc', opacity: .14, width: 1 },
+          links: { enable: true, distance: isSmall ? 110 : 150, color: pal.link, opacity: pal.linkOpacity, width: 1 },
           move: { enable: true, speed: .5, outModes: { default: 'out' } }
         },
         interactivity: {
           detectsOn: 'window',
           events: { onHover: { enable: finePointer, mode: 'grab' }, onClick: { enable: true, mode: 'push' }, resize: true },
-          modes: { grab: { distance: 190, links: { opacity: .5, color: '#38bdf8' } }, push: { quantity: 3 } }
+          modes: { grab: { distance: 190, links: { opacity: .5, color: pal.grab } }, push: { quantity: 3 } }
         }
       });
     }).catch(function () {});
@@ -316,20 +385,24 @@
   gsap.to('.hero-copy', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('.core', { yPercent: -12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
-  // Moments: pinned horizontal scroll on desktop (created before later triggers so offsets are right)
-  var mm = gsap.matchMedia();
-  mm.add('(min-width: 901px) and (min-height: 520px)', function () {
-    var section = $('.moments');
-    var trackEl = $('.moments-track');
-    section.classList.add('is-pinned');
-    $$('.moment img', section).forEach(function (img) { img.loading = 'eager'; });
-    var dist = function () { return Math.max(0, trackEl.scrollWidth - window.innerWidth); };
-    gsap.to(trackEl, {
-      x: function () { return -dist(); },
-      ease: 'none',
-      scrollTrigger: { trigger: section, start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1 }
-    });
-    return function () { section.classList.remove('is-pinned'); };
+  // Face reveal: as you scroll past the name, the globe folds away and the photo opens up inside the rings
+  gsap.set('.core-avatar', { scale: .35, opacity: 0, rotate: -25, clipPath: 'circle(0% at 50% 50%)' });
+  // Desktop: scrubbed with the scroll. Small screens: the globe sits above the name and would scroll away
+  // mid-reveal, so the reveal plays as soon as scrolling starts (and rewinds at the very top).
+  var faceTl = window.matchMedia('(min-width: 901px)').matches
+    ? gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: function () { return '+=' + Math.round(window.innerHeight * .32); }, scrub: .8 } })
+    : gsap.timeline({ paused: true, defaults: { duration: .9 }, scrollTrigger: { trigger: '.hero', start: 'top+=24 top', toggleActions: 'play none none reverse' } });
+  faceTl.to('.core-scene', { scale: .55, opacity: 0, rotate: 40, ease: 'power2.in', duration: .6 }, 0)
+    .to('.core-avatar', { scale: 1, opacity: 1, rotate: 0, clipPath: 'circle(50% at 50% 50%)', ease: 'power3.out', duration: .8 }, .2)
+    .to('.core-ring--inner', { scale: 1.08, borderColor: 'rgba(56,189,248,.35)', ease: 'none', duration: .8 }, .2)
+    .to('.core-tag', { scale: .9, opacity: .75, stagger: .05, duration: .5 }, .3);
+
+  // Moments: album grid fades in row by row
+  gsap.set('.moment', { y: 28, opacity: 0 });
+  ScrollTrigger.batch('.moment', {
+    start: 'top 92%',
+    once: true,
+    onEnter: function (batch) { gsap.to(batch, { y: 0, opacity: 1, duration: .8, ease: 'power3.out', stagger: .08, clearProps: 'transform,opacity' }); }
   });
 
   // Reveals
@@ -353,7 +426,6 @@
     gsap.to(words, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 50%', scrub: true } });
   });
 
-  gsap.to('.portrait-frame img', { yPercent: -6, ease: 'none', scrollTrigger: { trigger: '.portrait', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   counters.forEach(function (el) {
     var target = +el.getAttribute('data-count');
