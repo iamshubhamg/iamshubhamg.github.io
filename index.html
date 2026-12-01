@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/main.css?v=20261202">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261204">
   <script>
     (function () {
       var h = document.documentElement;
@@ -37,7 +37,7 @@
       // Safety net: if the site script fails or an old cached copy runs, drop the loader
       // and fall back to the static, fully visible page.
       setTimeout(function () {
-        if (window.__SITE_JS_VERSION === '20261202') return;
+        if (window.__SITE_JS_VERSION === '20261204') return;
         h.classList.remove('motion');
         h.classList.add('no-motion');
         var p = document.querySelector('.preloader');
@@ -78,6 +78,10 @@
 
   <!-- Icons -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-headphones" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></g></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 12-4 16-9 16z"/><path d="M4 20c4-6 7-8 11-10"/></g></symbol>
+    <symbol id="i-bike" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17 9 10h6l3.5 7M9 10 8 7H6M15 10l-1.5-3H17"/></g></symbol>
+    <symbol id="i-coffee" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zM17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></g></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></symbol>
     <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
@@ -96,6 +100,7 @@
   </svg>
 
   <!-- Header -->
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <header class="site-header" id="top">
     <nav class="nav" aria-label="Primary">
       <a class="brand" href="#top" aria-label="Shubham Giri, back to top">
@@ -222,10 +227,17 @@
               Lloyd's List Intelligence, ICE and SFTP feeds.
             </p>
             <p class="reveal">
-              I like owning the whole journey, from the first requirements conversation with a trader to the end-of-day
-              run that proves it works. Away from the keyboard, you'll find me with music on, tending my garden, or out
-              on a long road trip by bike.
+              I like owning the whole journey, from the first requirements conversation to the release that proves it works.
             </p>
+            <div class="offclock reveal">
+              <p class="mono">Off the clock</p>
+              <ul>
+                <li><svg class="icon"><use href="#i-headphones"/></svg>Music</li>
+                <li><svg class="icon"><use href="#i-leaf"/></svg>Gardening</li>
+                <li><svg class="icon"><use href="#i-bike"/></svg>Road trips</li>
+                <li><svg class="icon"><use href="#i-coffee"/></svg>Good coffee</li>
+              </ul>
+            </div>
 
             <dl class="stats">
               <div class="stat reveal"><dt>Years building<br>enterprise systems</dt><dd><span data-count="5">5</span>+</dd></div>
@@ -683,10 +695,10 @@
     <p class="lightbox-caption mono"></p>
   </dialog>
 
-  <script src="assets/vendor/gsap.min.js?v=20261202" defer></script>
-  <script src="assets/vendor/ScrollTrigger.min.js?v=20261202" defer></script>
-  <script src="assets/vendor/lenis.min.js?v=20261202" defer></script>
-  <script src="assets/vendor/tsparticles.slim.bundle.min.js?v=20261202" defer></script>
-  <script src="assets/js/main.js?v=20261202" defer></script>
+  <script src="assets/vendor/gsap.min.js?v=20261204" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js?v=20261204" defer></script>
+  <script src="assets/vendor/lenis.min.js?v=20261204" defer></script>
+  <script src="assets/vendor/tsparticles.slim.bundle.min.js?v=20261204" defer></script>
+  <script src="assets/js/main.js?v=20261204" defer></script>
 </body>
 </html>

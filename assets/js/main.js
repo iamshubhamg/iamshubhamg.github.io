@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '20261202';
+  var VERSION = '20261204';
   window.__SITE_JS_VERSION = VERSION;
 
   var root = document.documentElement;
@@ -380,6 +380,21 @@
       .from('.hero-particles', { opacity: 0, duration: 1.2, ease: 'power2.out' }, '<');
   }
   intro();
+
+  // Scroll progress bar
+  gsap.to('.scroll-progress span', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: .3 } });
+
+  // Globe leans toward the cursor
+  if (finePointer) {
+    var scene = $('.core-scene');
+    var leanX = gsap.quickTo(scene, 'rotationY', { duration: .9, ease: 'power3.out' });
+    var leanY = gsap.quickTo(scene, 'rotationX', { duration: .9, ease: 'power3.out' });
+    $('.hero').addEventListener('pointermove', function (e) {
+      leanX((e.clientX / window.innerWidth - .5) * 28);
+      leanY(-(e.clientY / window.innerHeight - .5) * 20);
+    });
+    $('.hero').addEventListener('pointerleave', function () { leanX(0); leanY(0); });
+  }
 
   // Hero parallax
   gsap.to('.hero-copy', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
