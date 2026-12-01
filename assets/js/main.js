@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '20261202';
+  var VERSION = '20261203';
   window.__SITE_JS_VERSION = VERSION;
 
   var root = document.documentElement;
@@ -209,6 +209,37 @@
   });
   layoutProjects();
 
+  // Friendly bits: emoji bursts, wiggles and draggable stickers
+  var burstPics = ['sparkles', 'star', 'heart', 'zap', 'cloud'];
+  function burst(x, y, count) {
+    if (!motion) return;
+    for (var i = 0; i < (count || 14); i++) {
+      var img = document.createElement('img');
+      img.src = 'assets/img/3d/' + burstPics[i % burstPics.length] + '.webp';
+      img.alt = '';
+      img.className = 'burst';
+      img.style.left = (x - 17) + 'px';
+      img.style.top = (y - 17) + 'px';
+      document.body.appendChild(img);
+      var ang = Math.random() * Math.PI * 2;
+      var dist = 70 + Math.random() * 130;
+      gsap.fromTo(img, { scale: .2, opacity: 1, rotate: 0 }, {
+        x: Math.cos(ang) * dist, y: Math.sin(ang) * dist - 40, scale: .6 + Math.random() * .7, rotate: (Math.random() - .5) * 220,
+        duration: .9 + Math.random() * .5, ease: 'power3.out',
+        onComplete: (function (el) { return function () { gsap.to(el, { y: '+=60', opacity: 0, duration: .5, ease: 'power1.in', onComplete: function () { el.remove(); } }); }; })(img)
+      });
+    }
+  }
+  function centerOf(el) { var r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
+  $$('.wave-btn, .cs').forEach(function (btn) {
+    btn.addEventListener('click', function () { var c = centerOf(btn); burst(c[0], c[1], btn.classList.contains('cs--heart') ? 18 : 14); });
+  });
+  $$('.eyebrow-sticker').forEach(function (img) {
+    img.addEventListener('click', function () {
+      img.classList.remove('is-wiggle'); void img.offsetWidth; img.classList.add('is-wiggle');
+    });
+  });
+
   // Theme toggle (the initial theme is set in <head> before first paint)
   var themeBtn = $('.theme-toggle');
   var themeListeners = [];
@@ -384,6 +415,47 @@
   // Hero parallax
   gsap.to('.hero-copy', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('.core', { yPercent: -12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+  // Hero stickers: pop in, follow the mouse a little, and can be flung around
+  gsap.from('.hero-sticker', { scale: 0, opacity: 0, duration: .9, ease: 'back.out(2)', stagger: .12, delay: $('.preloader') ? 2.2 : .6 });
+  var hint = $('.drag-hint');
+  $$('.hs-drag').forEach(function (el) {
+    var startX = 0, startY = 0, ox = 0, oy = 0, dragging = false;
+    el.addEventListener('pointerdown', function (e) {
+      dragging = true; el.setPointerCapture(e.pointerId);
+      startX = e.clientX; startY = e.clientY;
+      ox = gsap.getProperty(el, 'x'); oy = gsap.getProperty(el, 'y');
+      gsap.killTweensOf(el);
+      gsap.to(el, { scale: 1.15, duration: .25 });
+      if (hint) hint.classList.add('is-gone');
+    });
+    el.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      gsap.set(el, { x: ox + e.clientX - startX, y: oy + e.clientY - startY, rotate: (e.clientX - startX) * .08 });
+    });
+    var end = function (e) {
+      if (!dragging) return;
+      dragging = false;
+      var moved = Math.abs(e.clientX - startX) + Math.abs(e.clientY - startY);
+      if (moved < 6) { var c = centerOf(el); burst(c[0], c[1], 10); }
+      gsap.to(el, { x: 0, y: 0, rotate: 0, scale: 1, duration: 1.2, ease: 'elastic.out(1, .45)' });
+    };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+  });
+  if (finePointer) {
+    var heroEl = $('.hero');
+    var stickers = $$('.hero-sticker');
+    heroEl.addEventListener('pointermove', function (e) {
+      var nx = e.clientX / window.innerWidth - .5, ny = e.clientY / window.innerHeight - .5;
+      stickers.forEach(function (s) { var d = +s.getAttribute('data-depth') || 10; s.style.translate = (nx * d) + 'px ' + (ny * d) + 'px'; });
+    });
+  }
+
+  // Section stickers pop when their section arrives
+  $$('.eyebrow-sticker, .tile-sticker, .cs').forEach(function (el) {
+    gsap.from(el, { scale: 0, rotate: -30, duration: .9, ease: 'back.out(2.2)', scrollTrigger: { trigger: el, start: 'top 92%' } });
+  });
 
   // Face reveal: as you scroll past the name, the globe folds away and the photo opens up inside the rings
   gsap.set('.core-avatar', { scale: .35, opacity: 0, rotate: -25, clipPath: 'circle(0% at 50% 50%)' });
