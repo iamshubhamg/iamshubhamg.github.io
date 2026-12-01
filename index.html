@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shubham Giri | Senior Technical Consultant, ETRM &amp; Salesforce</title>
-  <meta name="description" content="Shubham Giri is a Senior Technical Consultant building Allegro ETRM, RightAngle and Salesforce solutions, C#/.NET integrations and data systems for global energy trading companies.">
+  <meta name="description" content="Shubham Giri is a Senior Technical Consultant and Salesforce developer: Apex, Flow and Lightning solutions for business teams, plus Allegro ETRM, C#/.NET integrations and SQL for global energy trading companies.">
   <meta name="author" content="Shubham Giri">
-  <meta name="theme-color" content="#05060a">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05060a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
   <link rel="canonical" href="https://iamshubhamg.github.io/">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Shubham Giri | Senior Technical Consultant, ETRM &amp; Salesforce">
-  <meta property="og:description" content="I engineer the systems behind smarter energy trading: Allegro ETRM, Salesforce, .NET and the integrations that tie them together.">
+  <meta property="og:description" content="Salesforce developer and Allegro ETRM consultant: Apex, Flow, Lightning, C#/.NET and SQL, from requirements to release.">
   <meta property="og:url" content="https://iamshubhamg.github.io/">
   <meta property="og:image" content="https://iamshubhamg.github.io/assets/img/profile.jpg">
   <meta name="twitter:card" content="summary">
@@ -21,16 +22,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/main.css?v=20261201">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261202">
   <script>
     (function () {
       var h = document.documentElement;
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       h.classList.add('js', reduce ? 'no-motion' : 'motion');
+      var theme = null;
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      h.setAttribute('data-theme', theme);
       // Safety net: if the site script fails or an old cached copy runs, drop the loader
       // and fall back to the static, fully visible page.
       setTimeout(function () {
-        if (window.__SITE_JS_VERSION === '20261201') return;
+        if (window.__SITE_JS_VERSION === '20261202') return;
         h.classList.remove('motion');
         h.classList.add('no-motion');
         var p = document.querySelector('.preloader');
@@ -71,6 +78,8 @@
 
   <!-- Icons -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></symbol>
     <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
     <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
     <symbol id="i-plug" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0V8zM12 18v4"/></symbol>
@@ -101,6 +110,7 @@
         <li><a href="#toolkit"><span>05</span>Toolkit</a></li>
         <li class="nav-menu-cta"><a href="#contact" class="btn btn-primary"><span>Let's connect</span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
       </ul>
+      <button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme"><svg class="icon icon-sun"><use href="#i-sun"/></svg><svg class="icon icon-moon"><use href="#i-moon"/></svg></button>
       <a href="#contact" class="nav-cta" data-magnetic>Let's connect</a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
     </nav>
@@ -126,15 +136,16 @@
             <p class="hero-role" data-hero-fade>
               I engineer
               <span class="role-rotator" aria-live="polite">
-                <span class="role is-active">Allegro ETRM solutions</span>
-                <span class="role">Salesforce platforms</span>
+                <span class="role is-active">Salesforce solutions</span>
+                <span class="role">Allegro ETRM systems</span>
+                <span class="role">Apex &amp; Flow automation</span>
                 <span class="role">.NET integrations</span>
                 <span class="role">data traders can trust</span>
               </span>
             </p>
             <p class="hero-intro" data-hero-fade>
-              Five years at the intersection of energy trading and software. I design, build and integrate
-              the systems that help global energy companies automate workflows, manage risk and trade with confidence.
+              Five years across two platforms. On <strong>Salesforce</strong> I build Apex, Flow and Lightning solutions
+              for business teams. On <strong>Allegro ETRM</strong> I build the trading, logistics and risk systems that energy companies run on.
             </p>
             <div class="hero-ctas" data-hero-fade>
               <a href="#work" class="btn btn-primary" data-magnetic><span>View projects</span><svg class="icon"><use href="#i-arrow"/></svg></a>
@@ -151,6 +162,7 @@
               </div>
               <div class="core-glow"></div>
             </div>
+            <div class="core-avatar"><img src="assets/img/profile.jpg" alt="" width="640" height="640"></div>
             <span class="core-tag core-tag--1">Allegro</span>
             <span class="core-tag core-tag--2">Salesforce</span>
             <span class="core-tag core-tag--3">C# · .NET</span>
@@ -161,7 +173,7 @@
         <div class="hero-meta mono" data-hero-fade>
           <span>Hyderabad, IN<span class="clock" hidden> · <time class="local-time"></time> IST</span></span>
           <a href="#about" class="scroll-cue">Scroll <span class="scroll-line"></span></a>
-          <span>Open to ETRM &amp; Salesforce work</span>
+          <span>Open to Salesforce &amp; ETRM work</span>
         </div>
       </div>
     </section>
@@ -169,8 +181,8 @@
     <!-- ============ MARQUEE ============ -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>Allegro Horizon</span><b>✦</b><span>Salesforce</span><b>✦</b><span>RightAngle</span><b>✦</b><span>C# / .NET</span><b>✦</b><span>Apex · SOQL</span><b>✦</b><span>Advanced SQL</span><b>✦</b><span>REST APIs</span><b>✦</b><span>ShipTech</span><b>✦</b><span>Lloyd's Intelligence</span><b>✦</b><span>ICE Pricing</span><b>✦</b>
-        <span>Allegro Horizon</span><b>✦</b><span>Salesforce</span><b>✦</b><span>RightAngle</span><b>✦</b><span>C# / .NET</span><b>✦</b><span>Apex · SOQL</span><b>✦</b><span>Advanced SQL</span><b>✦</b><span>REST APIs</span><b>✦</b><span>ShipTech</span><b>✦</b><span>Lloyd's Intelligence</span><b>✦</b><span>ICE Pricing</span><b>✦</b>
+        <span>Salesforce</span><b>✦</b><span>Allegro Horizon</span><b>✦</b><span>Apex · SOQL</span><b>✦</b><span>C# / .NET</span><b>✦</b><span>Flow Builder</span><b>✦</b><span>RightAngle</span><b>✦</b><span>Lightning App Builder</span><b>✦</b><span>Advanced SQL</span><b>✦</b><span>Gearset CI/CD</span><b>✦</b><span>ShipTech</span><b>✦</b><span>REST APIs</span><b>✦</b><span>ICE Pricing</span><b>✦</b>
+        <span>Salesforce</span><b>✦</b><span>Allegro Horizon</span><b>✦</b><span>Apex · SOQL</span><b>✦</b><span>C# / .NET</span><b>✦</b><span>Flow Builder</span><b>✦</b><span>RightAngle</span><b>✦</b><span>Lightning App Builder</span><b>✦</b><span>Advanced SQL</span><b>✦</b><span>Gearset CI/CD</span><b>✦</b><span>ShipTech</span><b>✦</b><span>REST APIs</span><b>✦</b><span>ICE Pricing</span><b>✦</b>
       </div>
     </div>
 
@@ -179,29 +191,35 @@
       <div class="wrap">
         <p class="eyebrow mono reveal"><span>01</span> About</p>
         <p class="statement" data-scrub-words>
-          I sit where energy trading meets software. For five years I've turned complex trading, scheduling and
-          compliance requirements into systems that traders and operations teams rely on every single day.
+          I work in two worlds: Salesforce for the teams that sell and serve, and Allegro ETRM for the desks that trade energy.
+          In both, I turn messy business requirements into systems people rely on every day.
         </p>
 
         <div class="about-grid">
-          <figure class="portrait reveal" data-tilt>
-            <div class="portrait-frame">
+          <figure class="profile-card reveal">
+            <div class="profile-avatar">
               <img src="assets/img/profile.jpg" alt="Portrait of Shubham Giri" width="640" height="640" loading="lazy">
             </div>
-            <figcaption class="mono">Shubham Giri<br><span>Senior Consultant (Technical)</span></figcaption>
+            <figcaption>
+              <strong class="profile-name">Shubham Giri</strong>
+              <span class="profile-handle mono">iamshubhamg</span>
+              <span class="profile-role">Senior Consultant (Technical) at Value Creed</span>
+              <span class="profile-loc mono">Hyderabad, India</span>
+            </figcaption>
           </figure>
 
           <div class="about-text">
             <p class="reveal">
-              Since joining Value Creed's ETRM practice in 2022, I've grown from Associate Consultant to Senior Consultant.
-              Most of my work lives inside <strong>Allegro Horizon</strong> for physical liquids, natural gas and power
-              clients: customising Trade Execution, Logistics and Credit, writing advanced SQL against the Horizon data
-              model, and building C#/.NET integrations with ShipTech, Lloyd's List Intelligence, ICE and SFTP feeds.
+              On <strong>Salesforce</strong>, I design data models with custom objects, record types and page layouts.
+              I automate processes with Flow Builder, validation rules and approval processes. Where config isn't enough,
+              I write Apex classes, triggers, SOQL/SOSL and asynchronous jobs. Access is locked down through profiles,
+              permission sets and sharing rules, and every release ships through Gearset CI/CD with test scenarios in Azure DevOps.
             </p>
             <p class="reveal">
-              I also deliver on <strong>Salesforce</strong> and <strong>RightAngle</strong>: Apex classes and triggers,
-              SOQL/SOSL, Flow automation, approval processes and Gearset CI/CD releases, with security handled through
-              profiles, permission sets and sharing rules.
+              On <strong>Allegro ETRM</strong>, I've worked in Value Creed's practice since 2022, growing from Associate Consultant to Senior
+              Consultant. I customise Allegro Horizon and RightAngle for physical liquids, natural gas and power clients,
+              write advanced SQL against the Horizon data model, and build C#/.NET integrations with ShipTech,
+              Lloyd's List Intelligence, ICE and SFTP feeds.
             </p>
             <p class="reveal">
               I like owning the whole journey, from the first requirements conversation with a trader to the end-of-day
@@ -225,10 +243,22 @@
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow mono reveal"><span>02</span> Expertise</p>
-          <h2 class="title">Domain depth.<br><em>Engineering range.</em></h2>
+          <h2 class="title">Two domains.<br><em>Equal depth.</em></h2>
         </div>
 
         <div class="bento">
+          <article class="tile tile--lg tile--sf reveal" data-spotlight>
+            <div class="tile-icon"><svg class="icon"><use href="#i-cloud"/></svg></div>
+            <h3>Salesforce development</h3>
+            <p>Configuration where it fits, code where it counts. Admin and developer work across the whole platform.</p>
+            <ol class="lifecycle" aria-label="Salesforce work I deliver">
+              <li><span class="mono">01</span>Data model &amp; record types</li>
+              <li><span class="mono">02</span>Flows, validation &amp; approvals</li>
+              <li><span class="mono">03</span>Apex, triggers &amp; SOQL</li>
+              <li><span class="mono">04</span>Security &amp; sharing</li>
+              <li><span class="mono">05</span>Gearset CI/CD releases</li>
+            </ol>
+          </article>
           <article class="tile tile--lg reveal" data-spotlight>
             <div class="tile-icon"><svg class="icon"><use href="#i-bolt"/></svg></div>
             <h3>ETRM / CTRM consulting</h3>
@@ -242,29 +272,24 @@
             </ol>
           </article>
           <article class="tile reveal" data-spotlight>
-            <div class="tile-icon"><svg class="icon"><use href="#i-cloud"/></svg></div>
-            <h3>Salesforce development</h3>
-            <p>Apex, SOQL/SOSL, asynchronous processing and Flow automation, shipped through Gearset CI/CD.</p>
-          </article>
-          <article class="tile reveal" data-spotlight>
             <div class="tile-icon"><svg class="icon"><use href="#i-plug"/></svg></div>
             <h3>Systems integration</h3>
-            <p>ERP/SAP, ShipTech, Lloyd's List Intelligence, ICE pricing, Salesforce APIs and SFTP feeds.</p>
+            <p>Salesforce APIs, ERP/SAP, ShipTech, Lloyd's List Intelligence, ICE pricing and SFTP feeds.</p>
           </article>
           <article class="tile reveal" data-spotlight>
             <div class="tile-icon"><svg class="icon"><use href="#i-code"/></svg></div>
-            <h3>.NET engineering</h3>
-            <p>Allegro extensions, batch jobs and Horizon Event Framework logic in C#, .NET and ASP.NET MVC.</p>
+            <h3>Code that lasts</h3>
+            <p>Apex on Salesforce; C#, .NET and ASP.NET MVC for Allegro extensions, batch jobs and Horizon events.</p>
           </article>
           <article class="tile reveal" data-spotlight>
             <div class="tile-icon"><svg class="icon"><use href="#i-db"/></svg></div>
             <h3>Data &amp; reporting</h3>
-            <p>Advanced SQL, stored procedures and tuning on SQL Server and Oracle, with SSRS and Crystal Reports.</p>
+            <p>Salesforce reports and dashboards, advanced SQL and tuning, SSRS and Crystal Reports.</p>
           </article>
-          <article class="tile tile--wide reveal" data-spotlight>
+          <article class="tile reveal" data-spotlight>
             <div class="tile-icon"><svg class="icon"><use href="#i-check"/></svg></div>
             <h3>Quality &amp; delivery</h3>
-            <p>Agile delivery with UAT/SIT and regression testing, Azure DevOps test management, technical design docs, and ServiceNow support within a 24-hour SLA.</p>
+            <p>Agile delivery, UAT/SIT and regression testing, Azure DevOps test cases, ServiceNow support within a 24-hour SLA.</p>
           </article>
         </div>
       </div>
@@ -376,9 +401,51 @@
           <h2 class="title">Problems solved,<br><em>shipped to production.</em></h2>
         </div>
 
+        <div class="work-filters" role="tablist" aria-label="Filter projects">
+          <button class="chip-btn is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button class="chip-btn" role="tab" aria-selected="false" data-filter="salesforce">Salesforce</button>
+          <button class="chip-btn" role="tab" aria-selected="false" data-filter="etrm">Allegro ETRM</button>
+          <button class="chip-btn" role="tab" aria-selected="false" data-filter="side">Side projects</button>
+        </div>
+
         <div class="projects">
-          <article class="project project--feature reveal" data-tilt data-spotlight>
-            <div class="project-top mono"><span>01</span><span>Compliance · Integration</span></div>
+          <article class="project project--feature project--sf reveal" data-domain="salesforce" data-tilt data-spotlight>
+            <div class="project-top mono"><span>Salesforce</span><span>Automation · CRM</span></div>
+            <h3>CRM automation, end to end</h3>
+            <p>CRM enhancements for business users across several departments, built from custom objects, record types,
+              validation rules, triggered flows and approval processes, with Apex where the logic got complex.</p>
+            <ul class="tags mono"><li>Flow Builder</li><li>Apex</li><li>Approval processes</li><li>Lightning App Builder</li></ul>
+            <div class="project-visual" aria-hidden="true">
+              <span class="pv-node">Flow</span><span class="pv-link"></span><span class="pv-node">Apex</span><span class="pv-link"></span><span class="pv-node">Gearset</span>
+            </div>
+          </article>
+          <article class="project reveal" data-domain="salesforce" data-tilt data-spotlight>
+            <div class="project-top mono"><span>Salesforce</span><span>Apex</span></div>
+            <h3>Custom business logic in Apex</h3>
+            <p>Apex classes and triggers with SOQL/SOSL and asynchronous processing for the rules that declarative tools can't handle cleanly.</p>
+            <ul class="tags mono"><li>Apex triggers</li><li>SOQL / SOSL</li><li>Async Apex</li></ul>
+          </article>
+          <article class="project reveal" data-domain="salesforce" data-tilt data-spotlight>
+            <div class="project-top mono"><span>Salesforce</span><span>DevOps</span></div>
+            <h3>Gearset release pipeline</h3>
+            <p>Set up CI/CD for Salesforce releases with Gearset, backed by end-to-end test scenarios in Azure DevOps, UAT/SIT and deployment plans.</p>
+            <ul class="tags mono"><li>Gearset</li><li>Azure DevOps</li><li>UAT / SIT</li></ul>
+          </article>
+          <article class="project reveal" data-domain="salesforce" data-tilt data-spotlight>
+            <div class="project-top mono"><span>Salesforce</span><span>Security</span></div>
+            <h3>Access &amp; security model</h3>
+            <p>Profiles, permission sets, sharing rules and record types, so each team sees and edits exactly what it should.</p>
+            <ul class="tags mono"><li>Permission sets</li><li>Sharing rules</li><li>Profiles</li></ul>
+          </article>
+          <article class="project reveal" data-domain="salesforce" data-tilt data-spotlight>
+            <div class="project-top mono"><span>Salesforce</span><span>Analytics</span></div>
+            <h3>Reports &amp; dashboards</h3>
+            <p>Salesforce data management, reports and dashboards that give business users a clear view of their pipeline and processes.</p>
+            <ul class="tags mono"><li>Reports</li><li>Dashboards</li><li>Data management</li></ul>
+          </article>
+
+          <article class="project project--feature reveal" data-domain="etrm" data-tilt data-spotlight>
+            <div class="project-top mono"><span>Allegro ETRM</span><span>Compliance · Integration</span></div>
             <h3>Automated vessel screening</h3>
             <p>Connected Allegro Horizon to Lloyd's List Intelligence through a REST integration, so the compliance team screens vessels from inside the trading system instead of switching tools.</p>
             <ul class="tags mono"><li>Allegro Horizon</li><li>C#</li><li>REST API</li><li>SQL</li></ul>
@@ -386,32 +453,33 @@
               <span class="pv-node">Horizon</span><span class="pv-link"></span><span class="pv-node">Lloyd's API</span>
             </div>
           </article>
-          <article class="project reveal" data-tilt data-spotlight>
-            <div class="project-top mono"><span>02</span><span>Trade capture</span></div>
+          <article class="project reveal" data-domain="etrm" data-tilt data-spotlight>
+            <div class="project-top mono"><span>Allegro ETRM</span><span>Trade capture</span></div>
             <h3>Trade import pipeline</h3>
             <p>An Excel-to-Allegro trade importer, an SFTP loader for Société Générale trades, and ICE price-index imports for Minute Marker deals.</p>
             <ul class="tags mono"><li>.NET</li><li>SFTP</li><li>ICE</li></ul>
           </article>
-          <article class="project reveal" data-tilt data-spotlight>
-            <div class="project-top mono"><span>03</span><span>Logistics</span></div>
+          <article class="project reveal" data-domain="etrm" data-tilt data-spotlight>
+            <div class="project-top mono"><span>Allegro ETRM</span><span>Logistics</span></div>
             <h3>ShipTech interface</h3>
             <p>Live vessel-rating downloads, a double-entry interface for external data, and automated shipment and trade-book updates.</p>
             <ul class="tags mono"><li>Trade Execution</li><li>Scheduling</li></ul>
           </article>
-          <article class="project reveal" data-tilt data-spotlight>
-            <div class="project-top mono"><span>04</span><span>Performance</span></div>
+          <article class="project reveal" data-domain="etrm" data-tilt data-spotlight>
+            <div class="project-top mono"><span>Allegro ETRM</span><span>Performance</span></div>
             <h3>75% faster trade report</h3>
             <p>Rewrote the query logic behind a heavily used trade report, cutting retrieval time by three quarters for daily users.</p>
             <ul class="tags mono"><li>SQL</li><li>Oracle</li><li>Reporting</li></ul>
           </article>
-          <article class="project reveal" data-tilt data-spotlight>
-            <div class="project-top mono"><span>05</span><span>Salesforce</span></div>
-            <h3>CRM automation &amp; releases</h3>
-            <p>Custom objects, approval processes and Apex automation for business users, released safely through Gearset pipelines with Azure DevOps test coverage.</p>
-            <ul class="tags mono"><li>Apex</li><li>Flow</li><li>Gearset</li></ul>
+          <article class="project reveal" data-domain="etrm" data-tilt data-spotlight>
+            <div class="project-top mono"><span>Allegro ETRM</span><span>Scheduling</span></div>
+            <h3>Zero-out remaining quantity</h3>
+            <p>A scheduling tool that cleared remaining shipment quantities automatically and fixed critical NGL scheduling issues.</p>
+            <ul class="tags mono"><li>Allegro Horizon</li><li>C#</li><li>Logistics</li></ul>
           </article>
-          <article class="project reveal" data-tilt data-spotlight>
-            <div class="project-top mono"><span>06</span><span>Side project</span></div>
+
+          <article class="project project--wide reveal" data-domain="side" data-tilt data-spotlight>
+            <div class="project-top mono"><span>Side project</span><span>Conversational</span></div>
             <h3>Shubho Trivia</h3>
             <p>A general-knowledge quiz game for Google Assistant, published and played by an active monthly audience.</p>
             <ul class="tags mono"><li>Google Assistant</li><li>Conversational UI</li></ul>
@@ -425,10 +493,36 @@
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow mono reveal"><span>05</span> Toolkit</p>
-          <h2 class="title">Languages<br><em>&amp; tools.</em></h2>
+          <h2 class="title">The stack<br><em>behind the work.</em></h2>
         </div>
 
         <div class="logos">
+          <div class="logo-group">
+            <h3 class="mono">Salesforce platform</h3>
+            <ul class="logo-grid" style="--n:8">
+              <li class="logo" data-spotlight><img src="assets/img/stack/salesforce.svg" alt="" width="44" height="44" loading="lazy"><span>Salesforce</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/apex.svg" alt="" width="44" height="44" loading="lazy"><span>Apex</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/lwc.svg" alt="" width="44" height="44" loading="lazy"><span>Lightning App Builder</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/flow.svg" alt="" width="44" height="44" loading="lazy"><span>Flow Builder</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/soql.svg" alt="" width="44" height="44" loading="lazy"><span>SOQL / SOSL</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/sfreports.svg" alt="" width="44" height="44" loading="lazy"><span>Reports &amp; Dashboards</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/gearset.svg" alt="" width="44" height="44" loading="lazy"><span>Gearset CI/CD</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/azuredevops.svg" alt="" width="44" height="44" loading="lazy"><span>Azure DevOps</span></li>
+            </ul>
+          </div>
+          <div class="logo-group">
+            <h3 class="mono">ETRM &amp; integrations</h3>
+            <ul class="logo-grid" style="--n:8">
+              <li class="logo" data-spotlight><img src="assets/img/stack/allegro.svg" alt="" width="44" height="44" loading="lazy"><span>Allegro Horizon</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/rightangle.svg" alt="" width="44" height="44" loading="lazy"><span>RightAngle</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/sap.svg" alt="" width="44" height="44" loading="lazy"><span>SAP / ERP</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/ice.svg" alt="" width="44" height="44" loading="lazy"><span>ICE pricing</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/vessel.svg" alt="" width="44" height="44" loading="lazy"><span>ShipTech</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/lloyds.svg" alt="" width="44" height="44" loading="lazy"><span>Lloyd's Intelligence</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/sftp.svg" alt="" width="44" height="44" loading="lazy"><span>SFTP feeds</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/restapi.svg" alt="" width="44" height="44" loading="lazy"><span>REST APIs</span></li>
+            </ul>
+          </div>
           <div class="logo-group">
             <h3 class="mono">Languages</h3>
             <ul class="logo-grid" style="--n:8">
@@ -443,13 +537,13 @@
             </ul>
           </div>
           <div class="logo-group">
-            <h3 class="mono">Platforms &amp; data</h3>
+            <h3 class="mono">Data &amp; reporting</h3>
             <ul class="logo-grid" style="--n:6">
-              <li class="logo" data-spotlight><img src="assets/img/stack/salesforce.svg" alt="" width="44" height="44" loading="lazy"><span>Salesforce</span></li>
               <li class="logo" data-spotlight><img src="assets/img/stack/oracle.svg" alt="" width="44" height="44" loading="lazy"><span>Oracle DB</span></li>
-              <li class="logo" data-spotlight><img src="assets/img/stack/mysql.svg" alt="" width="44" height="44" loading="lazy"><span>MySQL</span></li>
               <li class="logo" data-spotlight><img src="assets/img/stack/microsoftsqlserver.svg" alt="" width="44" height="44" loading="lazy"><span>SQL Server</span></li>
-              <li class="logo" data-spotlight><img src="assets/img/stack/azuredevops.svg" alt="" width="44" height="44" loading="lazy"><span>Azure DevOps</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/mysql.svg" alt="" width="44" height="44" loading="lazy"><span>MySQL</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/ssrs.svg" alt="" width="44" height="44" loading="lazy"><span>SSRS</span></li>
+              <li class="logo" data-spotlight><img src="assets/img/stack/crystal.svg" alt="" width="44" height="44" loading="lazy"><span>Crystal Reports</span></li>
               <li class="logo" data-spotlight><img src="assets/img/stack/googlecloud.svg" alt="" width="44" height="44" loading="lazy"><span>Google Cloud</span></li>
             </ul>
           </div>
@@ -470,12 +564,12 @@
 
         <div class="stack">
           <div class="stack-row reveal">
-            <h3>Allegro ETRM</h3>
-            <ul class="chips"><li>Allegro Horizon</li><li>Trade Execution</li><li>Logistics &amp; Scheduling</li><li>Credit</li><li>Horizon Event Framework</li><li>Extensions &amp; batch jobs</li><li>RightAngle</li></ul>
+            <h3>Salesforce</h3>
+            <ul class="chips"><li>Custom objects &amp; fields</li><li>Record types &amp; page layouts</li><li>Validation rules</li><li>Triggered &amp; custom flows</li><li>Approval processes</li><li>Apex classes &amp; triggers</li><li>SOQL / SOSL</li><li>Asynchronous Apex</li><li>Lightning App Builder</li><li>Reports &amp; dashboards</li><li>Profiles, permission sets &amp; sharing</li><li>Gearset CI/CD</li></ul>
           </div>
           <div class="stack-row reveal">
-            <h3>Salesforce</h3>
-            <ul class="chips"><li>Apex classes &amp; triggers</li><li>SOQL / SOSL</li><li>Asynchronous Apex</li><li>Flow Builder</li><li>Lightning App Builder</li><li>Approval processes</li><li>Profiles &amp; permission sets</li></ul>
+            <h3>Allegro ETRM</h3>
+            <ul class="chips"><li>Allegro Horizon</li><li>Trade Execution</li><li>Logistics &amp; Scheduling</li><li>Credit</li><li>Horizon Event Framework</li><li>Extensions &amp; batch jobs</li><li>RightAngle</li></ul>
           </div>
           <div class="stack-row reveal">
             <h3>Engineering</h3>
@@ -529,14 +623,14 @@
       </div>
     </section>
 
-    <!-- ============ MOMENTS (horizontal) ============ -->
+    <!-- ============ MOMENTS (album grid) ============ -->
     <section class="moments" id="moments">
-      <div class="moments-pin">
-        <div class="moments-head wrap">
+      <div class="moments-inner wrap">
+        <div class="moments-head">
           <p class="eyebrow mono"><span>06</span> Beyond work</p>
           <h2 class="title title--sm">Moments <em>along the way.</em></h2>
         </div>
-        <div class="moments-track">
+        <div class="moments-grid">
           <button class="moment" data-full="assets/img/gallery/chipset-event.jpg"><img loading="lazy" src="assets/img/gallery/chipset-event.jpg" width="900" height="623" alt="CHiPSET event day"><span class="mono">CHiPSET event day</span></button>
           <button class="moment" data-full="assets/img/gallery/quiz-club-president.jpg"><img loading="lazy" src="assets/img/gallery/quiz-club-president.jpg" width="900" height="629" alt="As Quiz Club President"><span class="mono">Quiz Club President</span></button>
           <button class="moment" data-full="assets/img/gallery/technical-director.jpg"><img loading="lazy" src="assets/img/gallery/technical-director.jpg" width="900" height="600" alt="Felicitated as Technical Director"><span class="mono">Felicitated as Technical Director</span></button>
@@ -583,14 +677,16 @@
 
   <dialog class="lightbox" aria-label="Image viewer">
     <button class="lightbox-close" aria-label="Close">×</button>
+    <button class="lightbox-nav lightbox-prev" aria-label="Previous photo">‹</button>
+    <button class="lightbox-nav lightbox-next" aria-label="Next photo">›</button>
     <img alt="">
     <p class="lightbox-caption mono"></p>
   </dialog>
 
-  <script src="assets/vendor/gsap.min.js?v=20261201" defer></script>
-  <script src="assets/vendor/ScrollTrigger.min.js?v=20261201" defer></script>
-  <script src="assets/vendor/lenis.min.js?v=20261201" defer></script>
-  <script src="assets/vendor/tsparticles.slim.bundle.min.js?v=20261201" defer></script>
-  <script src="assets/js/main.js?v=20261201" defer></script>
+  <script src="assets/vendor/gsap.min.js?v=20261202" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js?v=20261202" defer></script>
+  <script src="assets/vendor/lenis.min.js?v=20261202" defer></script>
+  <script src="assets/vendor/tsparticles.slim.bundle.min.js?v=20261202" defer></script>
+  <script src="assets/js/main.js?v=20261202" defer></script>
 </body>
 </html>

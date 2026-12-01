@@ -27,4 +27,6 @@ Visitors who prefer reduced motion get a static version: no preloader, particles
 
 Run `python3 -m http.server` in the repo root and open http://localhost:8000.
 
-Tech logos come from [Devicon](https://devicon.dev) (MIT) and [Simple Icons](https://simpleicons.org) (CC0).
+Tech logos come from [Devicon](https://devicon.dev) (MIT) and [Simple Icons](https://simpleicons.org) (CC0). Tools without an open logo (Apex, Flow Builder, Gearset, Allegro, RightAngle and others) use simple generic glyph tiles drawn for this site, not the vendors' trademarks.
+
+The site ships a dark and a light theme. The first visit follows the OS setting; the toggle in the header saves the choice in `localStorage`. When deploying, bump `?v=` in `index.html` and `VERSION` in `assets/js/main.js` together.
