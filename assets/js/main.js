@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '20261204';
+  var VERSION = '20261210';
   window.__SITE_JS_VERSION = VERSION;
 
   var root = document.documentElement;
@@ -259,6 +259,7 @@
     lenis.on('scroll', function (e) { ScrollTrigger.update(); onScroll(e.scroll); });
     gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
     gsap.ticker.lagSmoothing(0);
+    window.__lenis = lenis;
   } else {
     window.addEventListener('scroll', function () { onScroll(window.scrollY); }, { passive: true });
   }
@@ -352,7 +353,7 @@
   // Prepare hidden states (only now that we know the animations will run)
   var nameChars = [];
   $$('.hero-name .split:not(.accent)').forEach(function (el) { nameChars = nameChars.concat(splitChars(el)); });
-  gsap.set('.reveal', { opacity: 0, y: 40 });
+  gsap.set('.reveal', { opacity: 0, y: 56, rotationX: -12, transformPerspective: 1100, transformOrigin: '50% 0%' });
   var counters = $$('[data-count]');
   counters.forEach(function (el) { el.textContent = '0'; });
 
@@ -424,7 +425,7 @@
   ScrollTrigger.batch('.reveal', {
     start: 'top 90%',
     once: true,
-    onEnter: function (batch) { gsap.to(batch, { y: 0, opacity: 1, duration: 1, ease: 'power3.out', stagger: .07, overwrite: true }); }
+    onEnter: function (batch) { gsap.to(batch, { y: 0, rotationX: 0, opacity: 1, duration: 1.1, ease: 'power3.out', stagger: .08, overwrite: 'auto' }); }
   });
 
   $$('.logo-grid').forEach(function (grid) {
