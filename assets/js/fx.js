@@ -104,7 +104,58 @@
     holo.addEventListener('pointerleave', function () { hx(0); hy(0); });
   }
 
+
+  /* Hero: hello bubble, draggable stickers, layered tilt ------------------- */
+  var hello = $('.hv-hello');
+  if (hello) {
+    var lines = [['👋', "Hi, I'm Shubham!"], ['🙏', 'Namaste!'], ['⚡', 'Apex or Allegro?'], ['☕', 'Coffee first?'], ['🚀', "Let's build something"]];
+    var li = 0, txt = $('.hv-hello-text', hello), wave = $('.hv-wave', hello);
+    hello.addEventListener('click', function () {
+      li = (li + 1) % lines.length;
+      wave.textContent = lines[li][0];
+      txt.textContent = lines[li][1];
+      hello.classList.remove('is-pop'); void hello.offsetWidth; hello.classList.add('is-pop');
+    });
+  }
+
+  $$('.hv-sticker').forEach(function (el) {
+    var sx = 0, sy = 0, dx = 0, dy = 0, dragging = false;
+    el.addEventListener('pointerdown', function (e) {
+      dragging = true; el.setPointerCapture(e.pointerId); el.classList.add('is-drag');
+      sx = e.clientX - dx; sy = e.clientY - dy; e.preventDefault();
+    });
+    el.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      dx = e.clientX - sx; dy = e.clientY - sy;
+      el.style.setProperty('--dx', dx + 'px'); el.style.setProperty('--dy', dy + 'px');
+    });
+    var end = function () { if (!dragging) return; dragging = false; el.classList.remove('is-drag'); };
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+    el.addEventListener('dblclick', function () { dx = dy = 0; el.style.setProperty('--dx', '0px'); el.style.setProperty('--dy', '0px'); });
+  });
+
+  var hstage = $('.hv-stage');
+  var heroEl = $('#hero');
+  if (hstage && heroEl && fine && !reduce) {
+    var layers = $$('[data-layer]', hstage);
+    heroEl.addEventListener('pointermove', function (e) {
+      var nx = e.clientX / window.innerWidth - .5, ny = e.clientY / window.innerHeight - .5;
+      layers.forEach(function (l) {
+        var d = parseFloat(l.getAttribute('data-layer')) * 10;
+        l.style.setProperty('--px', (-nx * d).toFixed(1) + 'px');
+        l.style.setProperty('--py', (-ny * d).toFixed(1) + 'px');
+      });
+    });
+    heroEl.addEventListener('pointerleave', function () { layers.forEach(function (l) { l.style.setProperty('--px', '0px'); l.style.setProperty('--py', '0px'); }); });
+  }
+
   if (!motion) return;
+
+  /* Hero visual pops in after the intro */
+  gsap.from('.hv-card', { y: 40, rotate: -10, opacity: 0, duration: 1.2, ease: 'expo.out', delay: 1.9, clearProps: 'all' });
+  gsap.from('.hv-code', { x: 40, opacity: 0, duration: 1.2, ease: 'expo.out', delay: 2.05, clearProps: 'all' });
+  gsap.from('.hv-hello', { scale: 0, opacity: 0, duration: .8, ease: 'back.out(2)', delay: 2.4, clearProps: 'all' });
+  gsap.from('.hv-sticker', { scale: 0, opacity: 0, duration: .7, ease: 'back.out(2.4)', delay: 2.55, stagger: .1, clearProps: 'transform,opacity' });
 
   /* Parallax for floating decor and the big section numbers ---------------- */
   $$('[data-depth]').forEach(function (el) {

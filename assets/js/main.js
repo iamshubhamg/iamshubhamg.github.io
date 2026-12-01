@@ -385,33 +385,9 @@
   // Scroll progress bar
   gsap.to('.scroll-progress span', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: .3 } });
 
-  // Globe leans toward the cursor
-  if (finePointer) {
-    var scene = $('.core-scene');
-    var leanX = gsap.quickTo(scene, 'rotationY', { duration: .9, ease: 'power3.out' });
-    var leanY = gsap.quickTo(scene, 'rotationX', { duration: .9, ease: 'power3.out' });
-    $('.hero').addEventListener('pointermove', function (e) {
-      leanX((e.clientX / window.innerWidth - .5) * 28);
-      leanY(-(e.clientY / window.innerHeight - .5) * 20);
-    });
-    $('.hero').addEventListener('pointerleave', function () { leanX(0); leanY(0); });
-  }
-
-  // Hero parallax
+  // Hero visual: gentle parallax on scroll (the pointer tilt lives in fx.js)
   gsap.to('.hero-copy', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('.core', { yPercent: -12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-
-  // Face reveal: as you scroll past the name, the globe folds away and the photo opens up inside the rings
-  gsap.set('.core-avatar', { scale: .35, opacity: 0, rotate: -25, clipPath: 'circle(0% at 50% 50%)' });
-  // Desktop: scrubbed with the scroll. Small screens: the globe sits above the name and would scroll away
-  // mid-reveal, so the reveal plays as soon as scrolling starts (and rewinds at the very top).
-  var faceTl = window.matchMedia('(min-width: 901px)').matches
-    ? gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: function () { return '+=' + Math.round(window.innerHeight * .32); }, scrub: .8 } })
-    : gsap.timeline({ paused: true, defaults: { duration: .9 }, scrollTrigger: { trigger: '.hero', start: 'top+=24 top', toggleActions: 'play none none reverse' } });
-  faceTl.to('.core-scene', { scale: .55, opacity: 0, rotate: 40, ease: 'power2.in', duration: .6 }, 0)
-    .to('.core-avatar', { scale: 1, opacity: 1, rotate: 0, clipPath: 'circle(50% at 50% 50%)', ease: 'power3.out', duration: .8 }, .2)
-    .to('.core-ring--inner', { scale: 1.08, borderColor: 'rgba(56,189,248,.35)', ease: 'none', duration: .8 }, .2)
-    .to('.core-tag', { scale: .9, opacity: .75, stagger: .05, duration: .5 }, .3);
+  gsap.to('.hero-visual', { yPercent: -8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   // Moments: album grid fades in row by row
   gsap.set('.moment', { y: 28, opacity: 0 });
