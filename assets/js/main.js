@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '20261210';
+  var VERSION = '20261211';
   window.__SITE_JS_VERSION = VERSION;
 
   var root = document.documentElement;
