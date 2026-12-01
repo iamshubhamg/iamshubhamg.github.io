@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/main.css?v=20261203">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261202">
   <script>
     (function () {
       var h = document.documentElement;
@@ -37,7 +37,7 @@
       // Safety net: if the site script fails or an old cached copy runs, drop the loader
       // and fall back to the static, fully visible page.
       setTimeout(function () {
-        if (window.__SITE_JS_VERSION === '20261203') return;
+        if (window.__SITE_JS_VERSION === '20261202') return;
         h.classList.remove('motion');
         h.classList.add('no-motion');
         var p = document.querySelector('.preloader');
@@ -130,7 +130,7 @@
             <p class="hero-tag mono" data-hero-fade><span class="live-dot"></span>Senior Consultant (Technical)<span class="tag-org"> at Value Creed</span></p>
 
             <h1 class="hero-name" aria-label="Shubham Giri">
-              <span class="line"><span class="split">Shubham</span> <span class="split accent">Giri</span><span class="name-dot">.</span><button class="wave-btn" type="button" aria-label="Wave hello"><img class="wave" src="assets/img/3d/wave.webp" width="96" height="96" alt="" draggable="false"></button></span>
+              <span class="line"><span class="split">Shubham</span> <span class="split accent">Giri</span><span class="name-dot">.</span></span>
             </h1>
 
             <p class="hero-role" data-hero-fade>
@@ -163,11 +163,6 @@
               <div class="core-glow"></div>
             </div>
             <div class="core-avatar"><img src="assets/img/profile.jpg" alt="" width="640" height="640"></div>
-            <span class="hero-sticker hs--1" data-depth="18"><span class="hs-drag"><img class="hs-img" src="assets/img/3d/cloud.webp" width="120" height="120" alt="" draggable="false"></span></span>
-            <span class="hero-sticker hs--2" data-depth="-14"><span class="hs-drag"><img class="hs-img" src="assets/img/3d/zap.webp" width="120" height="120" alt="" draggable="false"></span></span>
-            <span class="hero-sticker hs--3" data-depth="22"><span class="hs-drag"><img class="hs-img" src="assets/img/3d/ship.webp" width="120" height="120" alt="" draggable="false"></span></span>
-            <span class="hero-sticker hs--4" data-depth="-20"><span class="hs-drag"><img class="hs-img" src="assets/img/3d/chart.webp" width="120" height="120" alt="" draggable="false"></span></span>
-            <span class="drag-hint mono">drag me ↗</span>
             <span class="core-tag core-tag--1">Allegro</span>
             <span class="core-tag core-tag--2">Salesforce</span>
             <span class="core-tag core-tag--3">C# · .NET</span>
@@ -194,7 +189,7 @@
     <!-- ============ ABOUT ============ -->
     <section class="section about" id="about">
       <div class="wrap">
-        <p class="eyebrow mono reveal"><span>01</span> About<img class="eyebrow-sticker" src="assets/img/3d/coder.webp" width="44" height="44" alt="" loading="lazy" draggable="false"></p>
+        <p class="eyebrow mono reveal"><span>01</span> About</p>
         <p class="statement" data-scrub-words>
           I work in two worlds: Salesforce for the teams that sell and serve, and Allegro ETRM for the desks that trade energy.
           In both, I turn messy business requirements into systems people rely on every day.
@@ -227,17 +222,10 @@
               Lloyd's List Intelligence, ICE and SFTP feeds.
             </p>
             <p class="reveal">
-              I like owning the whole journey, from the first requirements conversation to the release that proves it works.
+              I like owning the whole journey, from the first requirements conversation with a trader to the end-of-day
+              run that proves it works. Away from the keyboard, you'll find me with music on, tending my garden, or out
+              on a long road trip by bike.
             </p>
-            <div class="offclock reveal">
-              <p class="mono">Off the clock</p>
-              <ul>
-                <li><img class="oc-img" src="assets/img/3d/headphone.webp" width="40" height="40" alt="" loading="lazy" draggable="false">Music on loop</li>
-                <li><img class="oc-img" src="assets/img/3d/plant.webp" width="40" height="40" alt="" loading="lazy" draggable="false">Gardening</li>
-                <li><img class="oc-img" src="assets/img/3d/bike.webp" width="40" height="40" alt="" loading="lazy" draggable="false">Long road trips</li>
-                <li><img class="oc-img" src="assets/img/3d/coffee.webp" width="40" height="40" alt="" loading="lazy" draggable="false">Good coffee</li>
-              </ul>
-            </div>
 
             <dl class="stats">
               <div class="stat reveal"><dt>Years building<br>enterprise systems</dt><dd><span data-count="5">5</span>+</dd></div>
@@ -254,13 +242,12 @@
     <section class="section expertise" id="expertise">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow mono reveal"><span>02</span> Expertise<img class="eyebrow-sticker" src="assets/img/3d/puzzle.webp" width="44" height="44" alt="" loading="lazy" draggable="false"></p>
+          <p class="eyebrow mono reveal"><span>02</span> Expertise</p>
           <h2 class="title">Two domains.<br><em>Equal depth.</em></h2>
         </div>
 
         <div class="bento">
           <article class="tile tile--lg tile--sf reveal" data-spotlight>
-            <img class="tile-sticker" src="assets/img/3d/cloud.webp" width="112" height="112" alt="" loading="lazy" draggable="false">
             <div class="tile-icon"><svg class="icon"><use href="#i-cloud"/></svg></div>
             <h3>Salesforce development</h3>
             <p>Configuration where it fits, code where it counts. Admin and developer work across the whole platform.</p>
@@ -273,7 +260,6 @@
             </ol>
           </article>
           <article class="tile tile--lg reveal" data-spotlight>
-            <img class="tile-sticker" src="assets/img/3d/oil.webp" width="112" height="112" alt="" loading="lazy" draggable="false">
             <div class="tile-icon"><svg class="icon"><use href="#i-bolt"/></svg></div>
             <h3>ETRM / CTRM consulting</h3>
             <p>Customising Allegro and RightAngle to match how a trading desk really works, across the full trade lifecycle.</p>
@@ -313,7 +299,7 @@
     <section class="section journey" id="journey">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow mono reveal"><span>03</span> Journey<img class="eyebrow-sticker" src="assets/img/3d/rocket.webp" width="44" height="44" alt="" loading="lazy" draggable="false"></p>
+          <p class="eyebrow mono reveal"><span>03</span> Journey</p>
           <h2 class="title">From first commit<br><em>to senior consultant.</em></h2>
         </div>
 
@@ -411,7 +397,7 @@
     <section class="section work" id="work">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow mono reveal"><span>04</span> Selected work<img class="eyebrow-sticker" src="assets/img/3d/trophy.webp" width="44" height="44" alt="" loading="lazy" draggable="false"></p>
+          <p class="eyebrow mono reveal"><span>04</span> Selected work</p>
           <h2 class="title">Problems solved,<br><em>shipped to production.</em></h2>
         </div>
 
@@ -506,7 +492,7 @@
     <section class="section toolkit" id="toolkit">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow mono reveal"><span>05</span> Toolkit<img class="eyebrow-sticker" src="assets/img/3d/toolbox.webp" width="44" height="44" alt="" loading="lazy" draggable="false"></p>
+          <p class="eyebrow mono reveal"><span>05</span> Toolkit</p>
           <h2 class="title">The stack<br><em>behind the work.</em></h2>
         </div>
 
@@ -641,7 +627,7 @@
     <section class="moments" id="moments">
       <div class="moments-inner wrap">
         <div class="moments-head">
-          <p class="eyebrow mono"><span>06</span> Beyond work<img class="eyebrow-sticker" src="assets/img/3d/camera.webp" width="44" height="44" alt="" loading="lazy" draggable="false"></p>
+          <p class="eyebrow mono"><span>06</span> Beyond work</p>
           <h2 class="title title--sm">Moments <em>along the way.</em></h2>
         </div>
         <div class="moments-grid">
@@ -660,13 +646,8 @@
     <!-- ============ CONTACT ============ -->
     <section class="section contact" id="contact">
       <div class="contact-glow" aria-hidden="true"></div>
-      <div class="contact-stickers" aria-hidden="true">
-        <button class="cs cs--mail" type="button" tabindex="-1"><img class="cs-img" src="assets/img/3d/mailbox.webp" width="140" height="140" alt="" loading="lazy" draggable="false"></button>
-        <button class="cs cs--chat" type="button" tabindex="-1"><img class="cs-img" src="assets/img/3d/speech.webp" width="110" height="110" alt="" loading="lazy" draggable="false"><span class="cs-say mono">Hi!</span></button>
-        <button class="cs cs--heart" type="button" tabindex="-1"><img class="cs-img" src="assets/img/3d/heart.webp" width="80" height="80" alt="" loading="lazy" draggable="false"></button>
-      </div>
       <div class="wrap">
-        <p class="eyebrow mono reveal"><span>07</span> Contact<img class="eyebrow-sticker" src="assets/img/3d/mailbox.webp" width="44" height="44" alt="" loading="lazy" draggable="false"></p>
+        <p class="eyebrow mono reveal"><span>07</span> Contact</p>
         <h2 class="contact-title">Let's build something<br><em>reliable together.</em></h2>
         <p class="contact-sub reveal">An Allegro rollout, a Salesforce build, an integration that needs untangling, or a role on your team. I'd be glad to hear about it.</p>
 
@@ -689,7 +670,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner mono">
       <span>© <span id="year">2026</span> Shubham Giri</span>
-      <span class="made">Made with <img class="foot-img" src="assets/img/3d/coffee.webp" width="22" height="22" alt="" loading="lazy" draggable="false"> in Hyderabad</span>
+      <span>Designed &amp; built with care in Hyderabad</span>
       <a href="#top" class="to-top">Back to top ↑</a>
     </div>
   </footer>
@@ -702,10 +683,10 @@
     <p class="lightbox-caption mono"></p>
   </dialog>
 
-  <script src="assets/vendor/gsap.min.js?v=20261203" defer></script>
-  <script src="assets/vendor/ScrollTrigger.min.js?v=20261203" defer></script>
-  <script src="assets/vendor/lenis.min.js?v=20261203" defer></script>
-  <script src="assets/vendor/tsparticles.slim.bundle.min.js?v=20261203" defer></script>
-  <script src="assets/js/main.js?v=20261203" defer></script>
+  <script src="assets/vendor/gsap.min.js?v=20261202" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js?v=20261202" defer></script>
+  <script src="assets/vendor/lenis.min.js?v=20261202" defer></script>
+  <script src="assets/vendor/tsparticles.slim.bundle.min.js?v=20261202" defer></script>
+  <script src="assets/js/main.js?v=20261202" defer></script>
 </body>
 </html>
